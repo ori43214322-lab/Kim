@@ -614,13 +614,6 @@ if ('serviceWorker' in navigator) {
 <script>
 (function(){
   "use strict";
-  var btn = document.getElementById("installBtn");
-  var done = document.getElementById("instDone");
-  var sheet = document.getElementById("installSheet");
-  var sheetEnv = document.getElementById("sheetEnv");
-  var sheetSteps = document.getElementById("sheetSteps");
-  var sheetNote = document.getElementById("sheetNote");
-  var chromeOpen = document.getElementById("chromeOpen");
   var deferred = null;
 
   var ua = navigator.userAgent || "";
@@ -633,6 +626,7 @@ if ('serviceWorker' in navigator) {
   var isChrome = /Chrome\//.test(ua) && !/SamsungBrowser|Whale|Edg|OPR|NAVER|Daum|KAKAOTALK|Instagram|FBAN|FBAV|Line\//i.test(ua);
   var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
 
+  function byId(id){ return document.getElementById(id); }
   function step(n, html){ return "<li><b>" + n + "</b><span>" + html + "</span></li>"; }
 
   function plan(){
@@ -644,7 +638,7 @@ if ('serviceWorker' in navigator) {
           steps: [step(1, "화면 <strong>아래 가운데 공유 버튼</strong>(⬆️)을 누릅니다."),
                   step(2, "목록을 내려 <strong>‘홈 화면에 추가’</strong>를 누릅니다."),
                   step(3, "오른쪽 위 <strong>‘추가’</strong>를 누르면 홈 화면에 ‘신창파출소’가 생깁니다.")],
-          note: "아이폰은 사파리에서만 홈 화면 설치가 됩니다. 지금 사파리로 열려 있다면 그대로 따라 하세요."
+          note: "아이폰은 사파리에서만 홈 화면 설치가 됩니다."
         };
       }
       return {
@@ -693,63 +687,91 @@ if ('serviceWorker' in navigator) {
   }
 
   function openSheet(){
+    var sheet = byId("installSheet");
+    if (!sheet) return;
     var p = plan();
-    sheetEnv.textContent = p.env;
-    sheetSteps.innerHTML = p.steps.join("");
-    sheetNote.textContent = p.note;
-    if (chromeOpen) chromeOpen.hidden = !p.chrome;
+    var env = byId("sheetEnv"), steps = byId("sheetSteps"), note = byId("sheetNote"), chrome = byId("chromeOpen");
+    if (env) env.textContent = p.env;
+    if (steps) steps.innerHTML = p.steps.join("");
+    if (note) note.textContent = p.note;
+    if (chrome) { if (p.chrome) { chrome.hidden = false; } else { chrome.hidden = true; } }
     sheet.hidden = false;
     document.body.style.overflow = "hidden";
     var x = sheet.querySelector(".sheet-x");
-    if (x && x.focus) x.focus();
+    if (x && x.focus) { try { x.focus(); } catch (e) {} }
   }
+
   function closeSheet(){
-    sheet.hidden = true;
+    var sheet = byId("installSheet");
+    if (sheet) sheet.hidden = true;
     document.body.style.overflow = "";
   }
 
-  if (standalone) {
-    if (done) { done.hidden = false; }
-    if (btn) { btn.textContent = "이미 앱으로 설치되어 있습니다 ✓"; }
+  function init(){
+    var btn = byId("installBtn"), done = byId("instDone");
+
+    if (standalone) {
+      if (done) done.hidden = false;
+      if (btn) btn.textContent = "이미 앱으로 설치되어 있습니다 ✓";
+    }
+
+    if (btn) btn.addEventListener("click", function(ev){
+      if (ev.preventDefault) ev.preventDefault();
+      if (standalone) { openSheet(); return; }
+      if (deferred) {
+        var d = deferred;
+        deferred = null;
+        try {
+          d.prompt();
+          d.userChoice.then(function(){
+            if (btn) btn.hidden = true;
+            if (done) done.hidden = false;
+            closeSheet();
+          }).catch(function(){ openSheet(); });
+        } catch (e) { openSheet(); }
+        return;
+      }
+      openSheet();
+    });
+
+    document.addEventListener("click", function(ev){
+      var t = ev.target;
+      var hit = null;
+      if (t && t.closest) hit = t.closest("[data-close]");
+      if (!hit) return;
+      var sheet = byId("installSheet");
+      if (sheet && !sheet.hidden) {
+        ev.preventDefault();
+        closeSheet();
+      }
+    });
+
+    document.addEventListener("keydown", function(ev){
+      var sheet = byId("installSheet");
+      if (ev.key === "Escape" && sheet && !sheet.hidden) closeSheet();
+    });
+
+    window.__installReady = true;
   }
 
   window.addEventListener("beforeinstallprompt", function(e){
     e.preventDefault();
     deferred = e;
-    if (done) done.hidden = true;
   });
-
-  if (btn) btn.addEventListener("click", function(){
-    if (standalone) { openSheet(); return; }
-    if (deferred) {
-      var d = deferred;
-      deferred = null;
-      d.prompt();
-      d.userChoice.then(function(){
-        if (btn) btn.hidden = true;
-        if (done) done.hidden = false;
-        if (sheet) closeSheet();
-      }).catch(function(){ openSheet(); });
-      return;
-    }
-    openSheet();
-  });
-
-  if (sheet) {
-    sheet.addEventListener("click", function(ev){
-      if (ev.target && ev.target.getAttribute && ev.target.getAttribute("data-close")) closeSheet();
-    });
-    document.addEventListener("keydown", function(ev){
-      if (ev.key === "Escape" && !sheet.hidden) closeSheet();
-    });
-  }
 
   window.addEventListener("appinstalled", function(){
     deferred = null;
+    var btn = byId("installBtn"), done = byId("instDone");
     if (btn) btn.hidden = true;
     if (done) done.hidden = false;
-    if (sheet) closeSheet();
+    closeSheet();
   });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
 })();
 </script>
 </body>
