@@ -723,9 +723,11 @@ if ('serviceWorker' in navigator) {
         deferred = null;
         try {
           d.prompt();
-          d.userChoice.then(function(){
-            if (btn) btn.hidden = true;
-            if (done) done.hidden = false;
+          d.userChoice.then(function(choice){
+            if (choice && choice.outcome === "accepted") {
+              if (btn) btn.hidden = true;
+              if (done) done.hidden = false;
+            }
             closeSheet();
           }).catch(function(){ openSheet(); });
         } catch (e) { openSheet(); }
