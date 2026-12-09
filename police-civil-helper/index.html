@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>파출소 3초 생활민원·안전 도우미</title>
+<style>
+  :root{
+    --navy:#123055;
+    --navy-2:#0b2038;
+    --ivory:#f3efe3;
+    --paper:#fffdf7;
+    --ink:#17243a;
+    --muted:#5c6878;
+    --line:#dcd5c3;
+    --amber:#dfa02a;
+    --amber-ink:#6a4a06;
+    --police:#1b4a86;
+    --district:#116b5f;
+    --fire:#b4372b;
+    --gov:#4c586b;
+    --women:#6d3a8c;
+    --fss:#1d6b3d;
+    --police-ink:#1b4a86;
+    --district-ink:#116b5f;
+    --fire-ink:#b4372b;
+    --gov-ink:#4c586b;
+    --women-ink:#6d3a8c;
+    --fss-ink:#1d6b3d;
+    --shadow:0 1px 0 rgba(23,36,58,.05), 0 10px 24px -14px rgba(23,36,58,.5);
+    --r:14px;
+  }
+  html[data-theme="dark"]{
+    --navy:#0a1a2e;
+    --navy-2:#06101d;
+    --ivory:#0d1522;
+    --paper:#151f2e;
+    --ink:#ece6d8;
+    --muted:#a3adbe;
+    --line:#2b3950;
+    --amber:#f0b545;
+    --amber-ink:#f7d79a;
+    --police:#2a5f9e;
+    --district:#14756a;
+    --fire:#b8402f;
+    --gov:#4f5c72;
+    --women:#74459a;
+    --fss:#1f7448;
+    --police-ink:#8fb6e6;
+    --district-ink:#6ccaba;
+    --fire-ink:#f39a8f;
+    --gov-ink:#b3bfd2;
+    --women-ink:#c8a6e0;
+    --fss-ink:#84d4a3;
+    --shadow:0 1px 0 rgba(0,0,0,.4), 0 12px 26px -16px #000;
+  }
+  *{box-sizing:border-box}
+  html{font-size:16px;-webkit-text-size-adjust:100%}
+  html[data-big="1"]{font-size:18.6px}
+  body{
+    margin:0;background:var(--ivory);color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    line-height:1.55;
+    padding-bottom:calc(5.6rem + env(safe-area-inset-bottom));
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:"Do Hyeon","Pretendard",sans-serif;font-weight:400;letter-spacing:-.01em;margin:0}
+  p{margin:0}
+  button{font:inherit;color:inherit;cursor:pointer}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 1rem}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* ── masthead ─────────────────────────────── */
+  .masthead{background:var(--navy);color:#f6f2e6;position:relative;overflow:hidden}
+  .masthead::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(120% 80% at 85% -10%, rgba(223,160,42,.28), transparent 60%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.045) 0 1px, transparent 1px 84px);
+    pointer-events:none;
+  }
+  .masthead::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:7px;
+    background:repeating-linear-gradient(135deg,var(--amber) 0 14px,#0a1a2c 14px 28px);
+  }
+  .mast-in{position:relative;padding:1.15rem 0 1.7rem}
+  .brandline{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:#cfd8e6}
+  .badge-box{
+    display:inline-flex;align-items:center;gap:.4rem;border:1px solid rgba(255,255,255,.35);
+    border-radius:999px;padding:.18rem .6rem;letter-spacing:.1em
+  }
+  .badge-box i{width:.45rem;height:.45rem;border-radius:50%;background:var(--amber);display:block}
+  h1{font-size:clamp(1.55rem,5.6vw,2.6rem);line-height:1.12;margin:.7rem 0 0;color:#fffdf5}
+  .lede{margin-top:.55rem;max-width:44ch;color:#d5dde9;font-size:.94rem}
+  .mast-tools{display:flex;gap:.45rem;margin-top:1rem;flex-wrap:wrap}
+  .tool{
+    display:inline-flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.3);border-radius:9px;color:#f4f0e4;
+    padding:.4rem .7rem;font-size:.8rem;line-height:1
+  }
+  .tool:hover{background:rgba(255,255,255,.16)}
+  .tool svg{width:1rem;height:1rem}
+  .strip{
+    margin-top:1.15rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    border-top:1px solid rgba(255,255,255,.22);border-left:1px solid rgba(255,255,255,.12);
+  }
+  .strip div{padding:.55rem .7rem;border-right:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}
+  .strip b{display:block;font-family:"JetBrains Mono","Pretendard",monospace;font-size:1.02rem;font-weight:700;color:#fff8e8;letter-spacing:-.02em}
+  .strip span{font-size:.7rem;color:#bcc8da;letter-spacing:.04em}
+
+  /* ── sticky nav ───────────────────────────── */
+  .navbar{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:2px solid var(--navy);box-shadow:0 6px 14px -12px #000}
+  .navbar .wrap{display:flex;gap:.25rem;overflow-x:auto;padding:.4rem 1rem;scrollbar-width:none;min-width:0}
+  .navbar .wrap::-webkit-scrollbar{display:none}
+  .navbar button{
+    flex:0 0 auto;background:none;border:1px solid transparent;border-radius:8px;
+    padding:.45rem .7rem;font-size:.84rem;color:var(--muted);white-space:nowrap
+  }
+  .navbar button.on{background:var(--navy);color:#fbf7ea;border-color:var(--navy)}
+  .navbar button:hover{color:var(--ink)}
+  .navbar button.on:hover{color:#fbf7ea}
+
+  /* ── sections ─────────────────────────────── */
+  section{padding:1.7rem 0 .3rem;scroll-margin-top:4rem}
+  .kicker{font-family:"JetBrains Mono","Pretendard",monospace;font-size:.68rem;letter-spacing:.22em;color:var(--amber-ink);text-transform:uppercase}
+  html[data-theme="dark"] .kicker{color:var(--amber)}
+  .sec-head{margin-bottom:.9rem;border-bottom:1px solid var(--line);padding-bottom:.7rem}
+  .sec-head h2{font-size:clamp(1.2rem,4.4vw,1.65rem);margin:.15rem 0 .25rem}
+  .sec-head .sub{color:var(--muted);font-size:.85rem;max-width:60ch}
+  .hint{color:var(--muted);font-size:.83rem;margin-bottom:.85rem}
+
+  /* ── finder ───────────────────────────────── */
+  .finder-layout{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr)}
+  .tiles{display:grid;gap:.55rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tile{
+    position:relative;display:grid;grid-template-columns:2.1rem minmax(0,1fr);
+    grid-template-rows:auto auto;gap:.1rem .5rem;align-items:center;
+    text-align:left;background:var(--paper);color:var(--ink);
+    border:2px solid var(--navy);border-radius:12px;padding:.65rem .6rem .5rem;
+    box-shadow:0 2px 0 rgba(18,48,85,.16);
+    transition:transform .08s ease, background .12s ease, color .12s ease;
+  }
+  html[data-theme="dark"] .tile{border-color:#3f5876;box-shadow:0 2px 0 #000}
+  .tile:active{transform:translateY(2px);box-shadow:none}
+  .tile .ico{grid-row:1;grid-column:1;width:2.1rem;height:2.1rem;display:grid;place-items:center;color:var(--navy)}
+  html[data-theme="dark"] .tile .ico{color:var(--amber)}
+  .tile svg{width:1.5rem;height:1.5rem}
+  .tile .tt{grid-row:1;grid-column:2;font-weight:700;font-size:.92rem;line-height:1.3;word-break:keep-all;padding-right:1.9rem}
+  .tile .ts{grid-row:2;grid-column:1 / -1;font-size:.72rem;color:var(--muted);line-height:1.35;margin-top:.25rem;word-break:keep-all;padding-right:1.9rem}
+  .tile .ag{
+    position:absolute;top:.4rem;right:.45rem;font-size:.55rem;font-weight:700;letter-spacing:.01em;
+    color:#fff;background:var(--ag);border-radius:4px;padding:.05rem .25rem;line-height:1.5
+  }
+  .tile .cnt{position:absolute;right:.45rem;bottom:.35rem;font-family:"JetBrains Mono",monospace;font-size:.6rem;color:var(--muted)}
+  .tile[aria-pressed="true"]{background:var(--navy);color:#fbf7ea;border-color:var(--amber)}
+  .tile[aria-pressed="true"] .ts,.tile[aria-pressed="true"] .cnt{color:#cdd8e8}
+  .tile[aria-pressed="true"] .ico{color:var(--amber)}
+  .tile:focus-visible,.navbar button:focus-visible,.tool:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+  /* ── ticket ───────────────────────────────── */
+  .ticket-wrap{margin-top:1rem}
+  .ticket{
+    background:var(--paper);border:2px solid var(--navy);border-radius:var(--r);
+    box-shadow:var(--shadow);overflow:hidden;scroll-margin-top:4.6rem
+  }
+  html[data-theme="dark"] .ticket{border-color:#3f5876}
+  .tk-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;background:var(--navy);color:#e9eef6;padding:.4rem .8rem}
+  .tk-top .kk{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;font-family:"JetBrains Mono",monospace}
+  .tk-top .no{font-family:"JetBrains Mono",monospace;font-size:.7rem;color:var(--amber)}
+  .tk-main{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.85rem;padding:.9rem .9rem .75rem;align-items:center}
+  .stamp{
+    width:4rem;height:4rem;border-radius:50%;display:grid;place-content:center;text-align:center;
+    border:2px solid currentColor;transform:rotate(-9deg);position:relative;flex:0 0 auto
+  }  .stamp::before{content:"";position:absolute;inset:4px;border:1px dashed currentColor;border-radius:50%;opacity:.55}
+  .stamp b{font-family:"JetBrains Mono",monospace;font-size:.92rem;letter-spacing:-.03em;line-height:1.05}
+  .stamp span{display:block;font-size:.5rem;letter-spacing:.08em;opacity:.85}
+  .tk-main h3{font-size:1.3rem;line-height:1.2}
+  .tk-main .who{font-size:.8rem;color:var(--muted);margin-top:.15rem}
+  .perf{height:2px;background-image:repeating-linear-gradient(90deg,var(--line) 0 7px,transparent 7px 14px)}
+  .tk-steps{list-style:none;margin:0;padding:.85rem .9rem .3rem;counter-reset:st}
+  .tk-steps li{counter-increment:st;position:relative;padding:0 0 .75rem 2rem;font-size:.9rem;line-height:1.5;word-break:keep-all}
+  .tk-steps li::before{
+    content:counter(st);position:absolute;left:0;top:0;width:1.45rem;height:1.45rem;border-radius:50%;
+    display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:700;
+    background:var(--amber);color:#26200a
+  }
+  .tk-steps li:not(:last-child)::after{content:"";position:absolute;left:.68rem;top:1.55rem;bottom:.15rem;width:2px;background:var(--line)}
+  .tk-note{margin:.2rem .9rem .8rem;padding:.55rem .65rem;background:rgba(223,160,42,.14);border-left:3px solid var(--amber);border-radius:0 8px 8px 0;font-size:.79rem;color:var(--ink);word-break:keep-all}
+  .tk-calls{display:grid;gap:.4rem;padding:0 .9rem .9rem}
+  .call-main{
+    display:flex;align-items:center;justify-content:space-between;gap:.5rem;text-decoration:none;
+    background:var(--ag,var(--police));color:#fff;border-radius:10px;padding:.6rem .85rem;font-weight:700
+  }
+  .call-main .n{font-family:"JetBrains Mono",monospace;font-size:1.15rem;letter-spacing:-.02em}
+  .call-main .l{font-size:.78rem;font-weight:400;opacity:.92}
+  .call-subs{display:flex;flex-wrap:wrap;gap:.35rem}
+  .call-subs a{
+    text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:.28rem .65rem;
+    font-size:.76rem;color:var(--ink);background:var(--paper)
+  }
+  .call-subs a b{font-family:"JetBrains Mono",monospace;font-weight:700}
+  .tk-foot{display:flex;justify-content:space-between;align-items:center;gap:.5rem;border-top:1px dashed var(--line);padding:.5rem .9rem;font-size:.72rem;color:var(--muted)}
+  .tk-foot button{background:none;border:1px solid var(--line);border-radius:6px;padding:.15rem .5rem;font-size:.72rem;color:var(--muted)}
+  .tk-empty{border:2px dashed var(--line);border-radius:var(--r);padding:1.4rem 1rem;color:var(--muted);text-align:center;font-size:.86rem;background:transparent}
+  .more-chips{margin-top:1rem;border-top:1px solid var(--line);padding-top:.8rem}
+  .more-chips p{font-size:.75rem;color:var(--muted);margin-bottom:.45rem;letter-spacing:.02em}
+  .chips{display:flex;flex-wrap:wrap;gap:.35rem}
+  .chips a{text-decoration:none;font-size:.76rem;border:1px solid var(--line);border-radius:999px;padding:.25rem .6rem;background:var(--paper)}
+  .chips a b{font-family:"JetBrains Mono",monospace}
+
+  /* ── faq ──────────────────────────────────── */
+  .search{position:relative;margin-bottom:.4rem}
+  .search svg{position:absolute;left:.75rem;top:50%;transform:translateY(-50%);width:1.1rem;height:1.1rem;color:var(--muted)}
+  .search input{
+    width:100%;padding:.8rem .9rem .8rem 2.4rem;font:inherit;font-size:.95rem;
+    border:2px solid var(--navy);border-radius:10px;background:var(--paper);color:var(--ink)
+  }
+  html[data-theme="dark"] .search input{border-color:#3f5876}
+  .search input::placeholder{color:var(--muted);opacity:.85}
+  .search input:focus{outline:3px solid rgba(223,160,42,.45);outline-offset:1px}
+  .search-row{display:flex;justify-content:space-between;align-items:center;gap:.5rem;font-size:.75rem;color:var(--muted);margin:.35rem 0 .7rem}
+  .faq-list{display:grid;gap:.5rem}
+  .faq-item{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .faq-item.open{border-color:var(--navy);box-shadow:var(--shadow)}
+  html[data-theme="dark"] .faq-item.open{border-color:var(--amber)}
+  .faq-q{
+    width:100%;display:grid;grid-template-columns:1.9rem minmax(0,1fr) auto 1rem;gap:.5rem;align-items:center;
+    text-align:left;background:none;border:0;padding:.7rem .7rem
+  }
+  .faq-q .n{font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--muted)}
+  .faq-q .q{font-weight:600;font-size:.91rem;line-height:1.4;word-break:keep-all}
+  .faq-q .chev{width:.85rem;height:.85rem;color:var(--muted);transition:transform .15s ease}
+  .faq-item.open .faq-q .chev{transform:rotate(180deg)}
+  .faq-badges{display:flex;gap:.2rem;flex-wrap:wrap;justify-content:flex-end}
+  .faq-badges b{font-size:.58rem;font-weight:700;color:#fff;background:var(--ag);border-radius:3px;padding:.05rem .25rem;line-height:1.5}
+  .faq-a{padding:0 .8rem .8rem 3.2rem;font-size:.86rem}
+  .faq-a .lead{font-weight:600;margin-bottom:.4rem}
+  .faq-a ul{margin:.2rem 0 .5rem;padding-left:1.05rem}
+  .faq-a li{margin-bottom:.25rem;word-break:keep-all}
+  .faq-a .meta{font-size:.78rem;color:var(--muted);margin-bottom:.3rem}
+  .faq-a .local{font-size:.8rem;background:rgba(18,48,85,.06);border-radius:8px;padding:.45rem .55rem;margin-bottom:.45rem;word-break:keep-all}
+  html[data-theme="dark"] .faq-a .local{background:rgba(255,255,255,.06)}
+  .faq-a .local b{color:var(--amber-ink)}
+  html[data-theme="dark"] .faq-a .local b{color:var(--amber)}
+  .faq-a .acts{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
+  .faq-a .acts a{text-decoration:none;font-size:.78rem;border:1.5px solid var(--navy);border-radius:999px;padding:.2rem .6rem;color:var(--navy);font-weight:600}
+  html[data-theme="dark"] .faq-a .acts a{border-color:var(--amber);color:var(--amber)}
+  .faq-a .hits{margin-left:auto;font-size:.7rem;color:var(--muted);font-family:"JetBrains Mono",monospace}
+  .noresult{padding:1.4rem .8rem;text-align:center;color:var(--muted);font-size:.86rem;border:1px dashed var(--line);border-radius:12px}
+
+  /* mobile result sheet */
+  .scrim{position:fixed;inset:0;background:rgba(8,15,26,.46);z-index:44;opacity:0;pointer-events:none;transition:opacity .18s ease}
+  .scrim.on{opacity:1;pointer-events:auto}
+  @media (max-width:899px){
+    .ticket-wrap{
+      position:fixed;left:0;right:0;bottom:0;z-index:45;margin:0;
+      max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+      padding:0 .55rem calc(.5rem + env(safe-area-inset-bottom));
+      transform:translateY(112%);transition:transform .24s ease;pointer-events:none
+    }
+    .ticket-wrap.show{transform:none;pointer-events:auto}
+    .ticket-wrap .ticket{box-shadow:0 -12px 34px -18px #000}
+  }
+
+  /* ── qna ──────────────────────────────────── */
+  .qna{display:grid;gap:.4rem}
+  details.qa{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:.1rem .75rem}
+  details.qa summary{list-style:none;display:flex;gap:.5rem;align-items:center;padding:.5rem 0;font-size:.86rem;font-weight:600;cursor:pointer;word-break:keep-all}
+  details.qa summary::-webkit-details-marker{display:none}
+  details.qa summary::after{content:"+";margin-left:auto;font-family:"JetBrains Mono",monospace;color:var(--muted);font-size:1rem}
+  details.qa[open] summary::after{content:"–"}
+  details.qa summary .qq{color:var(--amber-ink);font-family:"JetBrains Mono",monospace;font-size:.75rem}
+  html[data-theme="dark"] details.qa summary .qq{color:var(--amber)}
+  details.qa p{padding:0 0 .65rem;font-size:.84rem;color:var(--ink);word-break:keep-all}
+
+  /* ── stats ────────────────────────────────── */
+  .stat-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;margin-bottom:1rem}
+  .stat-box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:.6rem .65rem}
+  .stat-box b{display:block;font-family:"JetBrains Mono",monospace;font-size:1.15rem;letter-spacing:-.03em;line-height:1.2}
+  .stat-box b.txt{font-family:Pretendard,sans-serif;font-size:.88rem;line-height:1.35;letter-spacing:0;word-break:keep-all}
+  .stat-box span{font-size:.68rem;color:var(--muted);letter-spacing:.02em}
+  .ranks{display:grid;gap:1rem}
+  .rank-panel h3{font-size:.95rem;margin-bottom:.5rem;display:flex;align-items:center;gap:.4rem}
+  .rank-panel h3 i{width:.35rem;height:.95rem;background:var(--amber);display:block;border-radius:2px}
+  .rank-row{display:grid;grid-template-columns:1.2rem minmax(0,1fr) auto;gap:.45rem;align-items:center;font-size:.8rem;padding:.22rem 0}
+  .rank-row .rn{font-family:"JetBrains Mono",monospace;font-size:.7rem;color:var(--muted)}
+  .rank-row .rl{position:relative;min-width:0;padding:.16rem .45rem;border-radius:5px;background:rgba(18,48,85,.07);overflow:hidden}
+  html[data-theme="dark"] .rank-row .rl{background:rgba(255,255,255,.07)}
+  .rank-row .rl span{position:relative;z-index:1;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;word-break:keep-all}
+  .rank-row .rl i{position:absolute;left:0;top:0;bottom:0;background:rgba(223,160,42,.42);border-radius:5px}
+  .rank-row .rc{font-family:"JetBrains Mono",monospace;font-size:.75rem;min-width:1.6rem;text-align:right}
+  .empty-note{font-size:.8rem;color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:.8rem}
+  .reset-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:1.1rem;border-top:1px solid var(--line);padding-top:.8rem}
+  .reset-row p{font-size:.72rem;color:var(--muted);flex:1 1 12rem}
+  .reset-row button{background:none;border:1px solid var(--line);border-radius:7px;padding:.3rem .65rem;font-size:.75rem;color:var(--muted)}
+  .reset-row button.armed{border-color:#b4372b;color:#b4372b;font-weight:700}
+  html[data-theme="dark"] .reset-row button.armed{border-color:var(--fire);color:var(--fire)}
+
+  /* ── area ─────────────────────────────────── */
+  .area-card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;margin-bottom:.6rem}
+  .area-card h3{font-size:1rem;margin-bottom:.4rem}
+  .area-card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.15rem .7rem;font-size:.83rem;margin:0}
+  .area-card dt{color:var(--muted);white-space:nowrap}
+  .area-card dd{margin:0;word-break:keep-all}
+  .area-2{display:grid;gap:.6rem}
+  .area-note{font-size:.8rem;color:var(--muted);border-left:3px solid var(--amber);padding-left:.6rem;margin-top:.5rem;word-break:keep-all}
+
+  /* ── footer & dialbar ─────────────────────── */
+  footer{border-top:1px solid var(--line);margin-top:1.8rem;padding:1rem 0 2rem;font-size:.72rem;color:var(--muted);line-height:1.6}
+  footer b{color:var(--ink);font-weight:600}
+  .dialbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:40;
+    display:grid;grid-template-columns:1fr 1fr;gap:.4rem;
+    padding:.45rem .6rem calc(.45rem + env(safe-area-inset-bottom));
+    background:var(--paper);border-top:2px solid var(--navy);
+    box-shadow:0 -6px 18px -14px #000
+  }
+  html[data-theme="dark"] .dialbar{border-color:#3f5876}
+  .dialbar a{display:flex;align-items:center;justify-content:center;gap:.4rem;text-decoration:none;border-radius:9px;padding:.55rem;font-weight:700;font-size:.9rem;color:#fff}
+  .dialbar a.n112{background:var(--police)}
+  .dialbar a.n119{background:var(--fire)}
+  .dialbar a span{font-family:"JetBrains Mono",monospace;font-size:1.05rem}
+
+  @media (min-width:600px){
+    .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .strip{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .stat-top{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+  @media (min-width:900px){
+    body{padding-bottom:2rem}
+    section{padding:2.2rem 0 .6rem}
+    .mast-in{padding:1.6rem 0 2rem}
+    .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+    .finder-layout{grid-template-columns:minmax(0,1.15fr) minmax(0,22rem);align-items:start}
+    .ticket-wrap{margin-top:0;position:sticky;top:4.2rem}
+    .ranks{grid-template-columns:1fr 1fr}
+    .dialbar{display:none}
+    .area-2{grid-template-columns:1fr 1fr}
+    .faq-q .q{font-size:.95rem}
+  }
+  @media (min-width:1180px){
+    .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap mast-in">
+    <div class="brandline">
+      <span class="badge-box"><i></i>신창파출소 · 서울도봉경찰서</span>
+      <span>창2동 · 창3동</span>
+    </div>
+    <h1>파출소 3초 생활민원·안전 도우미</h1>
+    <p class="lede">상황을 고르면 어디에 전화해야 하는지, 무엇을 먼저 해야 하는지 3단계로 바로 나옵니다.</p>
+    <div class="mast-tools">
+      <button class="tool" id="btnBig" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 19V9"/><path d="M9.5 19V5"/><path d="M15 19v-7"/><path d="M20.5 19v-10"/></svg>
+        <span id="bigLabel">큰 글씨</span>
+      </button>
+      <button class="tool" id="btnTheme" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+        <span id="themeLabel">밤 화면</span>
+      </button>
+    </div>
+    <div class="strip">
+      <div><b>39,843명</b><span>관할 인구 · 19,067세대</span></div>
+      <div><b>26.3%</b><span>65세 이상 10,475명</span></div>
+      <div><b>40.0%</b><span>1인가구 7,632가구</span></div>
+      <div><b>1,163명</b><span>초등 3개교 재학생</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="navbar" aria-label="화면 이동">
+  <div class="wrap">
+    <button type="button" data-go="finder" class="on">3초 관할 구분기</button>
+    <button type="button" data-go="faq">민원 Top 12</button>
+    <button type="button" data-go="qna">한 줄 답변</button>
+    <button type="button" data-go="stats">현장 통계</button>
+    <button type="button" data-go="area">관할 안내</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- 1. 관할 구분기 -->
+  <section id="finder" aria-labelledby="hFinder">
+    <div class="sec-head">
+      <p class="kicker">3-SECOND ROUTER</p>
+      <h2 id="hFinder">1. 3초 관할 구분기</h2>
+      <p class="sub">“이건 어디에 신고하지?” 싶을 때 상황만 누르세요. 담당 기관과 전화번호, 할 일 3단계가 바로 나옵니다.</p>
+    </div>
+    <div class="finder-layout">
+      <div>
+        <p class="hint">생명·신체가 위험한 상황(폭행·실종·화재)은 설명을 읽지 말고 <b>112·119</b>부터 누르세요.</p>
+        <div class="tiles" id="tiles" role="group" aria-label="상황 선택"></div>
+      </div>
+      <div class="ticket-wrap">
+        <div id="ticketSlot" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="more-chips">
+      <p>이 밖의 창구 — 전화 한 번으로 연결</p>
+      <div class="chips" id="chips"></div>
+    </div>
+  </section>
+
+  <!-- 2. 민원 Top 12 -->
+  <section id="faq" aria-labelledby="hFaq">
+    <div class="sec-head">
+      <p class="kicker">TOP 12 CIVIL COMPLAINTS</p>
+      <h2 id="hFaq">2. 창2·3동 자주 묻는 민원 12</h2>
+      <p class="sub">주민이 실제로 말하는 표현 그대로 정리했습니다. 검색하거나 눌러서 펼쳐 보세요.</p>
+    </div>
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <label class="sr" for="q">민원 검색</label>
+      <input id="q" type="search" placeholder="예: 소음, 주차, 택배, 보이스피싱, 가로등" autocomplete="off">
+    </div>
+    <div class="search-row"><span id="resultCount">12개 민원</span><span>항목을 누르면 담당·준비물·동네 사정이 펼쳐집니다</span></div>
+    <div class="faq-list" id="faqList"></div>
+    <div class="noresult" id="noResult" hidden>찾는 민원이 없습니다. 급하면 112에 전화해 위치를 말하면 담당이 연결됩니다.</div>
+  </section>
+
+  <!-- 3. Q&A -->
+  <section id="qna" aria-labelledby="hQna">
+    <div class="sec-head">
+      <p class="kicker">QUICK ANSWERS</p>
+      <h2 id="hQna">3. 파출소에서 자주 받는 질문 8</h2>
+      <p class="sub">“CCTV 볼 수 있나요?” 같은 질문의 짧은 답입니다.</p>
+    </div>
+    <div class="qna" id="qnaList"></div>
+  </section>
+
+  <!-- 4. 통계 -->
+  <section id="stats" aria-labelledby="hStats">
+    <div class="sec-head">
+      <p class="kicker">FIELD LOG</p>
+      <h2 id="hStats">4. 현장 통계 — 자주 찾은 민원</h2>
+      <p class="sub">이 화면에서 주민·근무자가 누른 횟수입니다. 순찰 배치와 민원 안내를 다듬는 참고 자료로 씁니다.</p>
+    </div>
+    <div class="stat-top">
+      <div class="stat-box"><b id="stTotal">0</b><span>전체 조회</span></div>
+      <div class="stat-box"><b class="txt" id="stTop">–</b><span>가장 많이 찾은 상황</span></div>
+      <div class="stat-box"><b class="txt" id="stLast">–</b><span>마지막 조회</span></div>
+    </div>
+    <div class="ranks">
+      <div class="rank-panel">
+        <h3><i></i>상황 버튼 순위</h3>
+        <div id="rankS"></div>
+      </div>
+      <div class="rank-panel">
+        <h3><i></i>민원 항목 순위</h3>
+        <div id="rankF"></div>
+      </div>
+    </div>
+    <div class="reset-row">
+      <p>기록은 이 기기의 피클 앱에만 저장됩니다. 통계를 새로 시작할 때만 지우세요.</p>
+      <button type="button" id="btnReset">기록 지우기</button>
+    </div>
+  </section>
+
+  <!-- 5. 관할 -->
+  <section id="area" aria-labelledby="hArea">
+    <div class="sec-head">
+      <p class="kicker">JURISDICTION</p>
+      <h2 id="hArea">5. 신창파출소 관할 안내</h2>
+      <p class="sub">같은 파출소지만 창2동은 상권·재개발, 창3동은 고령·주거 지역입니다.</p>
+    </div>
+    <div class="area-2">
+      <div class="area-card">
+        <h3>관할 구역</h3>
+        <dl>
+          <dt>구역</dt><dd>도봉구 창2동 · 창3동 (1.72㎢)</dd>
+          <dt>파출소</dt><dd>도봉로104길 49-5 · <a href="tel:0222899821">02-2289-9821~3</a></dd>
+          <dt>인구</dt><dd>39,843명 · 19,067세대</dd>
+          <dt>고령</dt><dd>65세 이상 10,475명(26.3%) · 80세 이상 여성이 남성의 1.59배</dd>
+          <dt>1인가구</dt><dd>7,632가구(40.0%) · 60대 이상 3,525가구</dd>
+          <dt>학교</dt><dd>창림초 681 · 신화초 292 · 신창초 190</dd>
+        </dl>
+        <p class="area-note">창1·4동 등 옆 동네는 담당 파출소가 다릅니다. 112에 위치를 말하면 가까운 곳이 출동합니다.</p>
+      </div>
+      <div class="area-card">
+        <h3>두 동네는 이렇게 다릅니다</h3>
+        <dl>
+          <dt>창2동</dt><dd>27,377명 · 신창시장 상권 · 준공업지역 · 608 일대 재개발. 유동인구와 화재(2024년 16건)가 과제.</dd>
+          <dt>창3동</dt><dd>12,466명 · 65세 이상 28.7% · 1인가구 44.5% · 초안산 자락. 창동역 도보 39분의 <b>지하철 사각지대</b>.</dd>
+          <dt>취약 시간</dt><dd>금·토 21~03시 폭행·성폭력 / 낮 12~17시 절도 / 겨울 새벽 화재·빙판</dd>
+          <dt>안심 귀가</dt><dd>막차 이후 창3동 귀가는 1366 상담·112 순찰 요청으로 보완</dd>
+        </dl>
+        <p class="area-note">창3동 501-13 모아타운, 창2동 608 공사 구역은 통행로·야간 소음·빈집 점검이 함께 필요합니다.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>안내 기준일 2026-12-08.</b> 인구·세대는 행정안전부 주민등록(2026-11-30), 화재·교통은 도봉통계연보 2025, 범죄 시간·요일 분포는 2025 범죄분석(2024년 발생) 전국 값, 보이스피싱은 경찰청 자료입니다.</p>
+    <p>동 단위 범죄·112 통계는 공개되지 않아 도봉구·전국 통계를 참고 지표로 썼습니다. 이 화면은 <b>안내용</b>이며 신고를 대신 접수하지 않습니다. 긴급하면 112·119에 직접 전화하세요.</p>
+  </div>
+</footer>
+
+<div class="dialbar" aria-label="긴급 전화">
+  <a class="n112" href="tel:112"><span>112</span> 경찰</a>
+  <a class="n119" href="tel:119"><span>119</span> 구급·화재</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var AG = {
+    police:   { n:"112", label:"경찰 신고", col:"var(--police)", ink:"var(--police-ink)", short:"112 경찰" },
+    district: { n:"120", label:"도봉구청 다산콜", col:"var(--district)", ink:"var(--district-ink)", short:"120 구청" },
+    fire:     { n:"119", label:"소방·구급", col:"var(--fire)", ink:"var(--fire-ink)", short:"119 소방" },
+    gov:      { n:"110", label:"정부민원콜센터", col:"var(--gov)", ink:"var(--gov-ink)", short:"110 정부" },
+    women:    { n:"1366", label:"여성긴급전화", col:"var(--women)", ink:"var(--women-ink)", short:"1366 여성" },
+    fss:      { n:"1332", label:"금융감독원", col:"var(--fss)", ink:"var(--fss-ink)", short:"1332 금융" },
+    box:      { n:"02-2289-9821", label:"신창파출소", col:"var(--police)", ink:"var(--police-ink)", short:"파출소" },
+    lost:     { n:"02-2289-9821", label:"파출소 유실물", col:"var(--police)", ink:"var(--police-ink)", short:"유실물" },
+    neighbor: { n:"1661-2642", label:"층간소음 이웃사이센터", col:"var(--district)", ink:"var(--district-ink)", short:"이웃사이" },
+    foreign:  { n:"1345", label:"외국인종합안내", col:"var(--gov)", ink:"var(--gov-ink)", short:"1345" }
+  };
+
+  var ICO = {
+    lost:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="13" height="12" rx="2"/><path d="M6 6.5V4.5h7v2"/><circle cx="17.5" cy="16.5" r="3.2"/><path d="m20 19 2.4 2.4"/></svg>',
+    noise:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 6v12l-4.8-3.5H4z"/><path d="M15.4 9a4.4 4.4 0 0 1 0 6"/><path d="M18.2 6.4a8 8 0 0 1 0 11.2"/></svg>',
+    parking:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M9.4 17V7.2h3.5a3 3 0 0 1 0 5.9H9.4"/></svg>',
+    phishing:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5.4" y="2.4" width="9.2" height="14" rx="2"/><path d="M8.4 5.2h3.2"/><path d="M17.6 12.6l3.2 1.3v3.2c0 2.1-1.7 3.5-3.2 4-1.5-.5-3.2-1.9-3.2-4v-3.2z"/></svg>',
+    stalk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6z"/><path d="M12 15.4s-2.9-1.8-2.9-3.9a1.6 1.6 0 0 1 2.9-.9 1.6 1.6 0 0 1 2.9.9c0 2.1-2.9 3.9-2.9 3.9z"/></svg>',
+    elder:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.6" cy="4.6" r="2.2"/><path d="M9.6 7.2v5.6l-1.9 5"/><path d="M9.6 9.4 12.4 11"/><path d="M18 9.6c0-1.4-1.1-2.2-2.2-2.2"/><path d="M17.6 9.8V20"/></svg>',
+    fire:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8s5.1 4.4 5.1 8.9A5.1 5.1 0 0 1 6.9 11.7c0-2.6 2-4.7 2.6-6.4 1.2 1.1 1.7 2.1 1.8 3.2.9-1.8.7-4 .7-5.7z"/><path d="M12 21.2a3 3 0 0 1-3-3"/></svg>',
+    theft:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 9.6 12 4.2l8.8 5.4"/><path d="M5.2 10.4v8.4h13.6v-8.4"/><rect x="9.9" y="13.2" width="4.2" height="4.2" rx="1"/></svg>',
+    kick:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17.4" r="2.5"/><circle cx="18.2" cy="17.4" r="2.5"/><path d="M8.5 17.4h7.2"/><path d="m15.4 17.4-2.1-11h3.2"/><path d="M12.6 6.4H9.4"/></svg>',
+    drunk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 4.6h16.8v10.8H9.2l-4 3.4v-3.4H3.6z"/><path d="M12 7.8v3.6"/><path d="M12 13.4v.4"/></svg>',
+    child:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.8" r="2.4"/><path d="M12 7.4v6"/><path d="M9 10.2h6"/><path d="m12 13.4-2.6 6.4"/><path d="m12 13.4 2.6 6.4"/></svg>',
+    lamp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.6" width="10.6" height="6" rx="1.6"/><path d="m13.6 9.2 7.4-3.4v9.2l-7.4-3.4"/><path d="M7 13.6V18"/></svg>'
+  };
+
+  var SIT = [
+    { id:"lost", t:"분실물", sub:"지갑·휴대폰·자전거", ico:ICO.lost, ag:"police", calls:["box","police"],
+      who:"경찰 · 파출소 유실물센터",
+      steps:[
+        "잃어버린 때와 장소, 물건 특징을 메모하세요. (예: 오늘 11시 신창시장 입구, 검정 반지갑)",
+        "가까운 파출소에 전화하고, 경찰청 LOST112에서 습득물을 조회하세요.",
+        "신분증·휴대폰이면 112 신고 뒤 주민센터·통신사에 분실 신고를 걸어 두세요."
+      ],
+      note:"습득물이 경찰서 유실물센터로 넘어가기까지 1~2일 걸립니다. 오늘 잃었다면 내일 한 번 더 확인하세요." },
+
+    { id:"noise", t:"층간소음", sub:"밤마다 쿵쿵·공사 소리", ico:ICO.noise, ag:"district", calls:["district","neighbor"],
+      who:"도봉구청 환경과·건축과 (120)",
+      steps:[
+        "소리가 난 시간과 종류(발소리·공구·음악)를 3일치 적어 두세요.",
+        "공동주택은 관리사무소와 이웃사이센터(1661-2642), 공사장은 구청 120에 알리세요.",
+        "밤 10시 이후 계속되고 대화가 안 될 정도면 112에 신고하세요."
+      ],
+      note:"공사장 소음 기준은 주거지역 주간 65dB·야간 55dB입니다. 측정과 단속은 구청 건축과가 합니다." },
+
+    { id:"parking", t:"불법주차", sub:"골목·시장에 차가 막아요", ico:ICO.parking, ag:"district", calls:["district","police"],
+      who:"도봉구청 주차관리 (120)",
+      steps:[
+        "차량 번호·색과 위치(건물 앞·도로명)를 확인하세요.",
+        "평일 낮에는 구청 120에 단속을 요청하세요.",
+        "소방차·구급차 통행을 막거나 사고 위험이 있으면 112입니다."
+      ],
+      note:"주차 단속은 원칙적으로 구청 소관이고, 경찰은 긴급한 통행 방해만 나섭니다. 신창시장 골목은 오전 9~11시 하역 차량이 몰립니다." },
+
+    { id:"phishing", t:"보이스피싱", sub:"검찰·금감원·자녀 사칭", ico:ICO.phishing, ag:"police", calls:["police","fss"],
+      who:"경찰(112) · 금융감독원(1332)",
+      steps:[
+        "전화를 끊으세요. 검찰·경찰·금감원은 계좌이체나 앱 설치를 요구하지 않습니다.",
+        "이미 송금했다면 112 또는 1332로 지급정지를 요청하세요. 1시간이 피해액을 가릅니다.",
+        "링크·앱을 눌렀다면 비행기 모드로 바꾸고 가족에게 먼저 알리세요."
+      ],
+      note:"65세 이상 10,475명, 60대 이상 1인가구 3,525가구가 관할입니다. 2025년 전국 60대 이상 피해는 7,294건(31.2%)입니다." },
+
+    { id:"stalk", t:"스토킹·가정폭력", sub:"따라와요·다툼이 심해요", ico:ICO.stalk, ag:"police", calls:["police","women"],
+      who:"경찰(112) · 여성긴급전화(1366)",
+      steps:[
+        "지금 위험하면 112 — 건물 안이나 밝은 곳으로 들어가 문을 잠그고 위치를 말하세요.",
+        "만난 날짜·시간·장소와 상대의 말과 행동을 사진·메모로 남기세요. 처벌의 핵심 증거입니다.",
+        "귀가 동행·임시 숙소·법률 상담은 1366에서 24시간 받을 수 있습니다."
+      ],
+      note:"신고자 신분은 보호됩니다. 금·토 21~23시에 성폭력·폭력 신고가 가장 많은 시간대입니다." },
+
+    { id:"elder", t:"길 잃은 어르신", sub:"치매·실종 의심", ico:ICO.elder, ag:"police", calls:["police","box"],
+      who:"경찰(112) — 즉시 신고",
+      steps:[
+        "24시간을 기다리지 말고 바로 112. 발견 골든타임은 몇 시간 안팎입니다.",
+        "최근 사진·옷차림·나가신 시간, 평소 다니던 길(경로당·시장·초안산 입구)을 알리세요.",
+        "지문 사전등록과 배회감지기를 준비하면 다음번 발견이 빨라집니다."
+      ],
+      note:"창3동은 65세 이상 28.7%, 60대 이상 1인가구 1,425가구입니다. 초안산 자락·창동골목시장 쪽으로 걷는 사례가 많습니다." },
+
+    { id:"fire", t:"화재·빙판", sub:"불이야·길이 얼었어요", ico:ICO.fire, ag:"fire", calls:["fire","district"],
+      who:"소방(119) · 제설은 구청(120)",
+      steps:[
+        "불이 나면 “불이야” 외치고 119. 엘리베이터 대신 계단으로 내려가세요.",
+        "젖은 수건으로 코를 막고 낮은 자세로 대피하고, 나올 때 문은 닫아 두세요.",
+        "빙판길 부상은 119, 도로 제설·염화칼슘은 구청 120입니다."
+      ],
+      note:"도봉구는 화재 안전지수 4등급, 2024년 창2동 16건·창3동 8건입니다. 난방기 주변 1m 비우기와 단독경보형감지기가 우선입니다." },
+
+    { id:"theft", t:"무인점포·택배 절도", sub:"가게·택배함 물건이 없어졌어요", ico:ICO.theft, ag:"police", calls:["police"],
+      who:"경찰(112)",
+      steps:[
+        "없어진 시간과 장소를 최대한 좁혀 확인하세요.",
+        "112에 신고하세요. CCTV는 임의로 보여 줄 수 없고 수사 절차에서 확인합니다.",
+        "영수증·송장·사진을 보관하세요. 피해 확인에 쓰입니다."
+      ],
+      note:"절도는 낮 12~17시(31.2%)에 가장 많습니다. 창2동 608 재개발 구역의 이주 빈집과 공동현관 택배함이 표적이 됩니다." },
+
+    { id:"kick", t:"전동킥보드", sub:"인도에 방치·무면허 주행", ico:ICO.kick, ag:"district", calls:["district","police"],
+      who:"구청(120) · 사고는 112",
+      steps:[
+        "인도·점자블록·소방차 진입로에 세워졌다면 위치를 구청 120에 알리세요.",
+        "무면허·2인 탑승·인도 주행을 봤다면 112에 신고하세요.",
+        "사고가 났다면 119에 먼저 연락하고 상대 번호와 사진을 남기세요."
+      ],
+      note:"13세 미만·무면허 운전은 처벌 대상입니다. 덕릉로변과 창림초 통학로 주변이 민원이 잦은 구간입니다." },
+
+    { id:"drunk", t:"주취소란", sub:"술 취한 사람이 행패 부려요", ico:ICO.drunk, ag:"police", calls:["police"],
+      who:"경찰(112)",
+      steps:[
+        "안전한 거리를 두고 112 — “지금 ○○시장 앞, 술 취한 사람이 행패”라고 말하세요.",
+        "옷 색·키·머리 모양 등 인상착의를 알려 주세요.",
+        "다친 사람이 있으면 119를 함께 부르고, 상대를 자극하지 마세요."
+      ],
+      note:"폭행은 토요일 16.5%·일요일 15.8%, 21~23시에 19.2%로 가장 많습니다. 신창시장·창동골목시장·편의점 앞이 주요 지점입니다." },
+
+    { id:"child", t:"아이 실종", sub:"아이가 안 보여요", ico:ICO.child, ag:"police", calls:["police"],
+      who:"경찰(112) — 즉시 신고",
+      steps:[
+        "바로 112에 “실종아동”이라고 말하세요. 사진·인상착의가 코드아담으로 주변에 전파됩니다.",
+        "마지막으로 본 시간·장소·옷·머리 모양, 다니는 학원과 놀이터를 알려 주세요.",
+        "CCTV 확인은 경찰이 합니다. 보호자는 집·학교·자주 가는 가게를 다시 확인하세요."
+      ],
+      note:"창2·3동 초등 3개교에 1,163명이 다닙니다. 하교 13~15시 덕릉로변과 우이천 산책로가 아이들 동선입니다." },
+
+    { id:"lamp", t:"가로등·CCTV", sub:"불이 안 들어와요·화면이 꺼졌어요", ico:ICO.lamp, ag:"district", calls:["district","police"],
+      who:"도봉구청 재난안전과 (120)",
+      steps:[
+        "가로등 번호판이나 건물명으로 위치를 정확히 알려 주세요.",
+        "구청 120에 신고하세요. 보안등과 방범 CCTV는 담당 부서가 다릅니다.",
+        "같은 곳에서 밤에 위험을 느꼈다면 112에 순찰을 요청하세요."
+      ],
+      note:"초안산 자락·우이천 산책로·창3동 오르막 골목은 조명 취약 구간입니다. 2026년 상반기 창2·3동에 방범 CCTV 69대가 추가 설치됩니다." }
+  ];
+
+  var FAQ = [
+    { id:"f1", n:"01", q:"“술 취한 사람이 행패 부려요”", ag:["police"],
+      lead:"시장·편의점·식당 앞 주취소란은 112가 바로 출동합니다.",
+      steps:["가게 이름·번지와 상대의 인상착의를 말하세요.",
+             "다친 사람이 있으면 119를 함께 부르고, 상대를 자극하지 말고 거리를 두세요.",
+             "출동한 경찰에게 목격한 말과 행동을 그대로 알려 주세요."],
+      owner:"경찰(112) · 신창파출소", prep:"없음 — 바로 신고",
+      local:"신창시장·창동골목시장·덕릉로변 편의점 앞. 폭행은 토·일 밤 21~23시에 가장 많습니다.",
+      calls:["police"], tags:"주취 소란 폭행 술 시장 편의점 싸움" },
+
+    { id:"f2", n:"02", q:"“옆집에서 밤마다 시끄러워요”", ag:["district","police"],
+      lead:"공동주택 층간소음은 관리사무소·구청(120), 공사장은 구청 건축과입니다.",
+      steps:["소리가 난 시간과 종류(발소리·공구·음악)를 3일치 적어 두세요.",
+             "관리사무소에 알리고, 해결이 안 되면 구청 120 또는 이웃사이센터(1661-2642)에 상담하세요.",
+             "밤 10시 이후 계속되고 대화가 안 될 정도면 112에 신고하세요."],
+      owner:"도봉구청 환경과·건축과(120), 야간 긴급은 경찰", prep:"발생 시간·녹음(가능하면)",
+      local:"창3동 501-13 모아타운, 창2동 608 재개발 구역은 공사 차량·야간 작업 소음 민원이 잦습니다.",
+      calls:["district","neighbor"], tags:"층간소음 소음 공사장 시끄러움 이웃 윗집 아랫집" },
+
+    { id:"f3", n:"03", q:"“차를 못 빼겠어요”", ag:["district","police"],
+      lead:"골목·시장 불법주정차는 구청 주차 단속, 긴급 통행 방해는 112입니다.",
+      steps:["차량 번호·색과 위치(건물 앞·도로명)를 확인하세요.",
+             "평일 낮에는 구청 120에 단속을 요청하세요.",
+             "소방차·구급차 진입을 막거나 사고 위험이 있으면 112입니다."],
+      owner:"도봉구청 주차관리(120)", prep:"차량 번호·사진",
+      local:"신창시장 골목은 하역 차량이 많아 오전 9~11시에 몰립니다. 덕릉로변은 견인 구역이 따로 있습니다.",
+      calls:["district","police"], tags:"주차 불법주차 견인 차 빼기 골목 시장" },
+
+    { id:"f4", n:"04", q:"“가정폭력이 의심돼요”", ag:["police","women"],
+      lead:"112 신고 → 출동·분리·응급조치, 피해자 보호는 1366과 함께합니다.",
+      steps:["다투는 소리·울음·타격음이 들리면 112에 바로 신고하세요.",
+             "가능하면 시간과 들린 말을 메모해 두세요. 신고자 신분은 보호됩니다.",
+             "피해자에게 1366(24시간)을 알려 주면 보호시설·법률·동행 상담을 받을 수 있습니다."],
+      owner:"경찰(112) · 여성긴급전화(1366)", prep:"시간·장소·상황 메모",
+      local:"신고 뒤 피해자 의사에 따라 분리·임시조치가 이뤄집니다. 창3동 60대 이상 1인가구 1,425가구의 가족 갈등 신고도 있습니다.",
+      calls:["police","women"], tags:"가정폭력 폭력 남편 아내 신고 1366 보호" },
+
+    { id:"f5", n:"05", q:"“누가 따라와요 / 스토킹이에요”", ag:["police","women"],
+      lead:"지금 위험하면 112, 기록과 보호는 1366이 함께합니다.",
+      steps:["건물 안·밝은 곳으로 들어가 문을 잠그고 112에 위치를 말하세요.",
+             "만난 날짜·시간·장소, 상대의 말과 행동을 사진·메모로 남기세요.",
+             "귀가 동행·임시 숙소·법률 상담은 1366에 24시간 요청할 수 있습니다."],
+      owner:"경찰(112) · 1366", prep:"기록(날짜·시간·내용)",
+      local:"금·토 21~23시에 성폭력·폭력 신고가 가장 많습니다. 창3동은 창동역까지 도보 39분이라 막차 뒤 귀가가 취약합니다.",
+      calls:["police","women"], tags:"스토킹 따라와 귀가 여성 안심 협박" },
+
+    { id:"f6", n:"06", q:"“아이가 안 보여요”", ag:["police"],
+      lead:"24시간을 기다리지 말고 즉시 112. 아동 실종은 코드아담으로 전파됩니다.",
+      steps:["112에 “실종아동”이라고 말하세요. 사진과 인상착의가 주변 순찰차에 전달됩니다.",
+             "마지막으로 본 시간·장소·옷·머리 모양, 다니는 학원·놀이터를 알려 주세요.",
+             "CCTV 확인은 경찰이 합니다. 보호자는 집·학교·자주 가는 가게를 다시 확인하세요."],
+      owner:"경찰(112)", prep:"최근 사진 1장",
+      local:"관할 초등 3개교 1,163명(창림 681·신화 292·신창 190). 하교 13~15시 덕릉로변·우이천 산책로가 놀이 동선입니다.",
+      calls:["police"], tags:"아이 실종 아동 미아 유괴 학교 하교" },
+
+    { id:"f7", n:"07", q:"“치매 어르신이 나가셨어요”", ag:["police"],
+      lead:"즉시 112. 발견 골든타임은 몇 시간 안팎입니다.",
+      steps:["112에 나가신 시간·옷차림·최근 사진을 알리세요.",
+             "평소 다니던 길(경로당·시장·초안산 입구·우이천)을 가족이 나눠 찾으세요.",
+             "지문 사전등록과 배회감지기를 준비하면 다음번 발견이 빨라집니다."],
+      owner:"경찰(112) · 지문등록은 파출소·안전Dream", prep:"최근 사진·평소 동선",
+      local:"창3동 65세 이상 28.7%·60대 이상 1인가구 1,425가구. 초안산 자락·창동골목시장 쪽으로 걷는 사례가 많습니다.",
+      calls:["police"], tags:"치매 어르신 실종 노인 배회 지문 등록" },
+
+    { id:"f8", n:"08", q:"“검찰이라고 전화가 왔어요”", ag:["police","fss"],
+      lead:"끊고 112·1332. 기관은 계좌이체·앱 설치를 요구하지 않습니다.",
+      steps:["통화를 끊으세요. 검찰·경찰·금감원은 전화로 송금을 요구하지 않습니다.",
+             "이미 보냈다면 112 또는 1332로 지급정지를 요청하세요. 1시간이 피해액을 가릅니다.",
+             "링크·앱을 눌렀다면 비행기 모드로 바꾸고 가족에게 알리세요."],
+      owner:"경찰(112) · 금융감독원(1332)", prep:"상대 번호·계좌번호",
+      local:"65세 이상 10,475명(26.3%), 60대 이상 1인가구 3,525가구. 2025년 전국 60대 이상 피해 7,294건(31.2%).",
+      calls:["police","fss"], tags:"보이스피싱 검찰 금감원 사칭 송금 지급정지 스미싱" },
+
+    { id:"f9", n:"09", q:"“택배가 없어졌어요”", ag:["police"],
+      lead:"시간·장소를 특정해 112. CCTV 열람은 수사 절차에서 이뤄집니다.",
+      steps:["배송 완료 시간과 놓인 위치(공동현관·택배함)를 확인하세요.",
+             "112에 신고하고, 건물 CCTV가 있는지 관리사무소에 물어보세요.",
+             "송장·사진·주문 내역을 보관하세요. 피해 확인에 쓰입니다."],
+      owner:"경찰(112)", prep:"송장·배송 완료 문자",
+      local:"절도는 낮 12~17시(31.2%)에 가장 많습니다. 창2동 608 재개발 구역의 이주 빈집·공동현관이 표적이 됩니다.",
+      calls:["police"], tags:"택배 절도 분실 공동현관 택배함 도난" },
+
+    { id:"f10", n:"10", q:"“공사장에서 새벽에 소리가 나요”", ag:["district"],
+      lead:"공사장 소음 기준은 주거지역 주간 65dB·야간 55dB, 단속은 구청입니다.",
+      steps:["소리가 난 시간과 공사장 이름(현장명)을 적어 두세요.",
+             "구청 120(건축과)에 신고하면 소음 측정·단속이 이뤄집니다.",
+             "새벽 작업이 반복되고 주민 안내가 없었다면 파출소에도 알려 주세요."],
+      owner:"도봉구청 건축과(120)", prep:"시간·현장명·녹음",
+      local:"창2동 608 신속통합기획, 창3동 501-13 모아타운 공사 구역. 공사 차량 통행로와 야간 조명도 함께 확인합니다.",
+      calls:["district"], tags:"공사장 소음 새벽 공사 재개발 모아타운" },
+
+    { id:"f11", n:"11", q:"“가로등·CCTV가 고장 났어요”", ag:["district","police"],
+      lead:"가로등·보안등·방범 CCTV는 구청 재난안전과 소관입니다.",
+      steps:["가로등 번호판이나 건물명으로 위치를 정확히 알려 주세요.",
+             "구청 120에 신고하세요. 보안등과 방범 CCTV는 담당 부서가 다릅니다.",
+             "같은 곳에서 밤에 위험을 느꼈다면 112에 순찰을 요청하세요."],
+      owner:"도봉구청 재난안전과(120)", prep:"위치 사진(가로등 번호)",
+      local:"초안산 자락·우이천 산책로·창3동 오르막 골목은 조명 취약 구간입니다. 2026년 상반기 창2·3동에 방범 CCTV 69대 추가.",
+      calls:["district","police"], tags:"가로등 보안등 CCTV 고장 조명 어두움" },
+
+    { id:"f12", n:"12", q:"“분실물은 어디에 맡겨요”", ag:["police"],
+      lead:"유실물은 파출소·경찰서 유실물센터, 조회는 LOST112에서 합니다.",
+      steps:["습득한 물건은 가까운 파출소에 맡기면 됩니다. 신분증은 바로 맡기세요.",
+             "잃어버렸다면 잃은 때·장소·물건 특징을 정리해 파출소에 전화하세요.",
+             "경찰청 LOST112(lost112.go.kr)에서 습득물을 조회할 수 있습니다."],
+      owner:"경찰 · 신창파출소 유실물", prep:"물건 특징·잃은 시간",
+      local:"신창파출소 02-2289-9821~3. 습득물이 경찰서로 넘어가기까지 1~2일 걸리니 다음 날 다시 확인하세요.",
+      calls:["box","police"], tags:"분실물 유실물 습득 지갑 휴대폰 잃어버림" }
+  ];
+
+  var QA = [
+    { q:"CCTV 볼 수 있나요?", a:"개인정보 보호법상 임의 열람은 안 됩니다. 피해 시간과 장소를 특정해 신고하면 수사 절차에서 확인합니다. 구청 방범 CCTV(통합관제센터)와 학교·시장 자체 CCTV는 담당이 다릅니다." },
+    { q:"실종 신고는 24시간 지나야 하나요?", a:"아닙니다. 아동과 치매 어르신은 즉시 112에 신고하세요. 발견 골든타임이 짧습니다." },
+    { q:"가정폭력 신고하면 어떻게 되나요?", a:"출동해 분리·응급조치를 하고, 피해자 의사에 따라 임시조치와 보호시설(1366)을 안내합니다. 신고자 신분은 보호됩니다." },
+    { q:"보이스피싱으로 송금했어요.", a:"즉시 112 또는 1332로 지급정지를 요청하고 은행에도 알리세요. 1시간이 피해액을 가릅니다." },
+    { q:"주차 단속은 112인가요?", a:"원칙은 구청 120입니다. 소방차 진입 방해나 사고 위험 같은 긴급한 경우만 112입니다." },
+    { q:"몇 시부터 소음 신고되나요?", a:"공동주택과 공사장 기준이 다릅니다. 시간과 소음 종류를 알려 구청 환경과·건축과로 연결하세요." },
+    { q:"야간 귀가 동행해 주나요?", a:"여성안심귀갓길·안심귀가 서비스와 1366 상담을 이용할 수 있고, 파출소 순찰 시간대와 연계합니다." },
+    { q:"아이 지문등록은 어디서 하나요?", a:"경찰서·파출소에서 하거나 안전Dream에서 온라인으로 신청합니다. 치매 어르신은 배회감지기를 함께 준비하세요." }
+  ];
+
+  var EXTRA = [
+    { k:"gov", t:"110 정부민원" },
+    { k:"district", t:"120 도봉구청" },
+    { k:"box", t:"신창파출소" },
+    { k:"women", t:"1366 여성긴급" },
+    { k:"neighbor", t:"1661-2642 이웃사이" },
+    { k:"foreign", t:"1345 외국인안내" }
+  ];
+
+  /* ── storage ─────────────────────────────── */
+  var P = "pch_";
+  function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+  function num(k){ var v = parseInt(lsGet(k) || "0", 10); return isNaN(v) ? 0 : v; }
+  function cS(id){ return P + "s_c_" + id; }
+  function lS(id){ return P + "s_l_" + id; }
+  function cF(id){ return P + "f_c_" + id; }
+  function lF(id){ return P + "f_l_" + id; }
+  function bump(ck, lk){
+    var v = num(ck) + 1;
+    lsSet(ck, String(v));
+    lsSet(lk, new Date().toISOString());
+    return v;
+  }
+  function ago(iso){
+    if(!iso) return "–";
+    var t = new Date(iso).getTime();
+    if(isNaN(t)) return "–";
+    var d = Math.floor((Date.now() - t) / 1000);
+    if(d < 60) return "방금 전";
+    if(d < 3600) return Math.floor(d/60) + "분 전";
+    if(d < 86400) return Math.floor(d/3600) + "시간 전";
+    var dt = new Date(iso);
+    return (dt.getMonth()+1) + "/" + dt.getDate() + " " + ("0"+dt.getHours()).slice(-2) + ":" + ("0"+dt.getMinutes()).slice(-2);
+  }
+  function pad3(n){ n = String(n); while(n.length < 3) n = "0" + n; return n; }
+
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ── theme & big text ─────────────────────── */
+  var root = document.documentElement;
+  var dark = false;
+  var prefDark = null;
+  try{ prefDark = sessionStorage.getItem(P+"ui_dark"); }catch(e){}
+  if(prefDark === "1"){ dark = true; }
+  else if(prefDark === "0"){ dark = false; }
+  else {
+    try{ if(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) dark = true; }catch(e){}
+  }
+  function applyTheme(){
+    if(dark){ root.setAttribute("data-theme","dark"); } else { root.removeAttribute("data-theme"); }
+    $("#themeLabel").textContent = dark ? "낮 화면" : "밤 화면";
+    $("#btnTheme").setAttribute("aria-pressed", dark ? "true" : "false");
+  }
+  applyTheme();
+  $("#btnTheme").addEventListener("click", function(){
+    dark = !dark;
+    try{ sessionStorage.setItem(P+"ui_dark", dark ? "1" : "0"); }catch(e){}
+    applyTheme();
+  });
+
+  var big = false;
+  try{ big = sessionStorage.getItem(P+"ui_big") === "1"; }catch(e){}
+  function applyBig(){
+    if(big){ root.setAttribute("data-big","1"); } else { root.removeAttribute("data-big"); }
+    $("#bigLabel").textContent = big ? "보통 글씨" : "큰 글씨";
+    $("#btnBig").setAttribute("aria-pressed", big ? "true" : "false");
+  }
+  applyBig();
+  $("#btnBig").addEventListener("click", function(){
+    big = !big;
+    try{ sessionStorage.setItem(P+"ui_big", big ? "1" : "0"); }catch(e){}
+    applyBig();
+  });
+
+  /* ── tiles ────────────────────────────────── */
+  var tilesBox = $("#tiles");
+  SIT.forEach(function(s){
+    var ag = AG[s.ag];
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "tile";
+    b.setAttribute("data-id", s.id);
+    b.setAttribute("aria-pressed", "false");
+    b.innerHTML =
+      '<span class="ico">' + s.ico + '</span>' +
+      '<span class="tt">' + s.t + '</span>' +
+      '<span class="ts">' + s.sub + '</span>' +
+      '<span class="ag" style="--ag:' + ag.col + '">' + ag.short.split(" ")[0] + '</span>' +
+      '<span class="cnt" data-cnt="' + s.id + '"></span>';
+    b.addEventListener("click", function(){ select(s.id); });
+    tilesBox.appendChild(b);
+  });
+
+  /* ── chips ────────────────────────────────── */
+  var chips = $("#chips");
+  EXTRA.forEach(function(e){
+    var a = document.createElement("a");
+    a.href = "tel:" + AG[e.k].n.replace(/-/g,"");
+    a.innerHTML = '<b>' + AG[e.k].n + '</b> ' + e.t.replace(/^[\d\-]+\s/,"");
+    chips.appendChild(a);
+  });
+
+  /* ── ticket ───────────────────────────────── */
+  var slot = $("#ticketSlot");
+  var wrap = $(".ticket-wrap");
+  var cur = null;
+  var scrim = document.createElement("div");
+  scrim.className = "scrim";
+  document.body.appendChild(scrim);
+  slot.innerHTML = '<div class="tk-empty">상황 버튼을 누르면<br>담당 기관 · 전화번호 · 할 일 3단계가 여기에 나옵니다.</div>';
+
+  function isWide(){
+    return (window.matchMedia && window.matchMedia("(min-width: 900px)").matches);
+  }
+  function openSheet(){
+    if(isWide()) return;
+    wrap.classList.add("show");
+    scrim.classList.add("on");
+  }
+  function closeSheet(){
+    wrap.classList.remove("show");
+    scrim.classList.remove("on");
+  }
+  function clearTicket(){
+    slot.innerHTML = '<div class="tk-empty">상황 버튼을 누르면<br>담당 기관 · 전화번호 · 할 일 3단계가 여기에 나옵니다.</div>';
+    cur = null;
+    $$(".tile").forEach(function(t){ t.setAttribute("aria-pressed","false"); });
+  }
+  scrim.addEventListener("click", closeSheet);
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){ closeSheet(); }
+  });
+
+  function findS(id){
+    for(var i=0;i<SIT.length;i++){ if(SIT[i].id === id) return SIT[i]; }
+    return null;
+  }
+
+  function renderTicket(s, count){
+    var ag = AG[s.ag];
+    var steps = "";
+    s.steps.forEach(function(t){ steps += "<li>" + t + "</li>"; });
+    var calls = "";
+    s.calls.forEach(function(k, i){
+      var a = AG[k];
+      if(i === 0){
+        calls += '<a class="call-main" href="tel:' + a.n.replace(/-/g,"") + '" style="--ag:' + a.col + '">' +
+                 '<span class="l">' + a.label + ' 전화</span><span class="n">' + a.n + '</span></a>';
+      }
+    });
+    var subs = "";
+    s.calls.slice(1).forEach(function(k){
+      var a = AG[k];
+      subs += '<a href="tel:' + a.n.replace(/-/g,"") + '"><b>' + a.n + '</b> ' + a.label + '</a>';
+    });
+    if(subs) calls += '<div class="call-subs">' + subs + '</div>';
+
+    slot.innerHTML =
+      '<div class="ticket" id="ticket">' +
+        '<div class="tk-top"><span class="kk">SINCHANG POLICE BOX · 안내</span><span class="no">제 ' + pad3(count) + ' 호</span></div>' +
+        '<div class="tk-main">' +
+          '<div class="stamp" style="color:' + ag.ink + '"><b>' + ag.n + '</b><span>' + ag.short.replace(/^[^\s]+\s/,"") + '</span></div>' +
+          '<div><h3>' + s.t + '</h3><p class="who">' + s.who + '</p></div>' +
+        '</div>' +
+        '<div class="perf"></div>' +
+        '<ol class="tk-steps">' + steps + '</ol>' +
+        '<p class="tk-note">' + s.note + '</p>' +
+        '<div class="tk-calls">' + calls + '</div>' +
+        '<div class="tk-foot"><span>이 안내는 이 화면에서 ' + count + '번째 조회입니다</span><button type="button" id="tkClose">접기</button></div>' +
+      '</div>';
+
+    var close = $("#tkClose");
+    if(close){
+      close.addEventListener("click", function(){
+        closeSheet();
+        clearTicket();
+      });
+    }
+  }
+
+  function select(id){
+    var s = findS(id);
+    if(!s) return;
+    cur = id;
+    $$(".tile").forEach(function(t){
+      t.setAttribute("aria-pressed", t.getAttribute("data-id") === id ? "true" : "false");
+    });
+    var n = bump(cS(id), lS(id));
+    renderTicket(s, n);
+    refreshCounts();
+    renderStats();
+    openSheet();
+  }
+
+  /* ── faq ──────────────────────────────────── */
+  var list = $("#faqList");
+  function buildFaq(){
+    var html = "";
+    FAQ.forEach(function(f){
+      var badges = "";
+      f.ag.forEach(function(k){
+        badges += '<b style="--ag:' + AG[k].col + '">' + AG[k].n + '</b>';
+      });
+      var steps = "";
+      f.steps.forEach(function(t){ steps += "<li>" + t + "</li>"; });
+      var acts = "";
+      f.calls.forEach(function(k){
+        acts += '<a href="tel:' + AG[k].n.replace(/-/g,"") + '">' + AG[k].n + ' ' + AG[k].label + '</a>';
+      });
+      html +=
+        '<article class="faq-item" data-id="' + f.id + '">' +
+          '<button class="faq-q" type="button" aria-expanded="false" aria-controls="a_' + f.id + '">' +
+            '<span class="n">' + f.n + '</span>' +
+            '<span class="q">' + f.q + '</span>' +
+            '<span class="faq-badges">' + badges + '</span>' +
+            '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg>' +
+          '</button>' +
+          '<div class="faq-a" id="a_' + f.id + '">' +
+            '<p class="lead">' + f.lead + '</p>' +
+            '<ul>' + steps + '</ul>' +
+            '<p class="meta">담당 · ' + f.owner + ' / 준비 · ' + f.prep + '</p>' +
+            '<p class="local"><b>이 동네에서는</b> ' + f.local + '</p>' +
+            '<div class="acts">' + acts + '<span class="hits" data-hits="' + f.id + '"></span></div>' +
+          '</div>' +
+        '</article>';
+    });
+    list.innerHTML = html;
+
+    $$(".faq-q", list).forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var item = btn.parentNode;
+        var open = item.classList.contains("open");
+        if(open){
+          item.classList.remove("open");
+          btn.setAttribute("aria-expanded","false");
+        } else {
+          item.classList.add("open");
+          btn.setAttribute("aria-expanded","true");
+          var id = item.getAttribute("data-id");
+          bump(cF(id), lF(id));
+          refreshCounts();
+          renderStats();
+        }
+      });
+    });
+    refreshCounts();
+  }
+
+  function refreshCounts(){
+    $$("[data-cnt]").forEach(function(el){
+      var n = num(cS(el.getAttribute("data-cnt")));
+      el.textContent = n > 0 ? n + "회" : "";
+    });
+    $$("[data-hits]").forEach(function(el){
+      var n = num(cF(el.getAttribute("data-hits")));
+      el.textContent = n > 0 ? n + "회 열람" : "";
+    });
+  }
+
+  /* ── search ───────────────────────────────── */
+  var qInput = $("#q");
+  var resultCount = $("#resultCount");
+  var noResult = $("#noResult");
+  function norm(s){
+    return String(s).replace(/\s+/g,"").toLowerCase();
+  }
+  function filterFaq(){
+    var v = norm(qInput.value || "");
+    var shown = 0;
+    $$(".faq-item", list).forEach(function(item){
+      var f = null;
+      for(var i=0;i<FAQ.length;i++){ if(FAQ[i].id === item.getAttribute("data-id")) f = FAQ[i]; }
+      if(!f) return;
+      var hay = norm(f.q + " " + f.lead + " " + f.owner + " " + f.local + " " + f.tags + " " + f.steps.join(" "));
+      var hit = v === "" || hay.indexOf(v) >= 0;
+      item.style.display = hit ? "" : "none";
+      if(hit) shown++;
+    });
+    resultCount.textContent = shown + "개 민원";
+    if(shown === 0){ noResult.hidden = false; } else { noResult.hidden = true; }
+  }
+  qInput.addEventListener("input", filterFaq);
+
+  /* ── qna ──────────────────────────────────── */
+  var qnaBox = $("#qnaList");
+  var qhtml = "";
+  QA.forEach(function(x, i){
+    qhtml += '<details class="qa"><summary><span class="qq">Q' + (i+1) + '</span><span>' + x.q + '</span></summary><p>' + x.a + '</p></details>';
+  });
+  qnaBox.innerHTML = qhtml;
+
+  /* ── stats ────────────────────────────────── */
+  function renderStats(){
+    var total = 0, best = null, bestN = 0, lastISO = null;
+    var sRows = SIT.map(function(s){
+      var n = num(cS(s.id));
+      var l = lsGet(lS(s.id));
+      total += n;
+      if(n > bestN){ bestN = n; best = s; }
+      if(l && (!lastISO || l > lastISO)) lastISO = l;
+      return { name:s.t, n:n, l:l };
+    });
+    var fRows = FAQ.map(function(f){
+      var n = num(cF(f.id));
+      var l = lsGet(lF(f.id));
+      total += n;
+      if(l && (!lastISO || l > lastISO)) lastISO = l;
+      return { name:f.q.replace(/[“”"]/g,""), n:n, l:l };
+    });
+
+    $("#stTotal").textContent = String(total);
+    $("#stTop").textContent = (best && bestN > 0) ? best.t : "–";
+    $("#stLast").textContent = lastISO ? ago(lastISO) : "–";
+    if(lastISO) $("#stLast").title = lastISO;
+
+    paintRank($("#rankS"), sRows, "아직 누른 상황이 없습니다.");
+    paintRank($("#rankF"), fRows, "아직 펼친 민원이 없습니다.");
+  }
+
+  function paintRank(box, rows, emptyMsg){
+    var used = rows.filter(function(r){ return r.n > 0; });
+    if(used.length === 0){
+      box.innerHTML = '<p class="empty-note">' + emptyMsg + '</p>';
+      return;
+    }
+    used.sort(function(a,b){ return b.n - a.n; });
+    var max = used[0].n;
+    var html = "";
+    used.slice(0, 6).forEach(function(r, i){
+      var w = Math.max(6, Math.round(r.n / max * 100));
+      html += '<div class="rank-row">' +
+        '<span class="rn">' + (i+1) + '</span>' +
+        '<span class="rl"><i style="width:' + w + '%"></i><span>' + r.name + '</span></span>' +
+        '<span class="rc">' + r.n + '</span>' +
+      '</div>';
+    });
+    box.innerHTML = html;
+  }
+
+  var resetArmed = false;
+  var btnReset = $("#btnReset");
+  btnReset.addEventListener("click", function(){
+    if(!resetArmed){
+      resetArmed = true;
+      btnReset.classList.add("armed");
+      btnReset.textContent = "정말 지울까요? 한 번 더";
+      setTimeout(function(){
+        if(resetArmed){
+          resetArmed = false;
+          btnReset.classList.remove("armed");
+          btnReset.textContent = "기록 지우기";
+        }
+      }, 6000);
+      return;
+    }
+    try{
+      var kill = [];
+      for(var i=0;i<localStorage.length;i++){
+        var k = localStorage.key(i);
+        if(k && k.indexOf(P) === 0 && k.indexOf(P+"ui_") !== 0) kill.push(k);
+      }
+      kill.forEach(function(k){ localStorage.removeItem(k); });
+    }catch(e){}
+    resetArmed = false;
+    btnReset.classList.remove("armed");
+    btnReset.textContent = "기록 지우기";
+    refreshCounts();
+    renderStats();
+  });
+
+  /* ── nav ──────────────────────────────────── */
+  $$(".navbar button").forEach(function(b){
+    b.addEventListener("click", function(){
+      var el = document.getElementById(b.getAttribute("data-go"));
+      if(el){
+        try{ el.scrollIntoView({ behavior:"smooth", block:"start" }); }catch(e){ el.scrollIntoView(); }
+      }
+    });
+  });
+  var secs = ["finder","faq","qna","stats","area"];
+  function onScroll(){
+    var y = window.scrollY + 140;
+    var act = secs[0];
+    secs.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el && el.offsetTop <= y) act = id;
+    });
+    $$(".navbar button").forEach(function(b){
+      if(b.getAttribute("data-go") === act){ b.classList.add("on"); }
+      else { b.classList.remove("on"); }
+    });
+  }
+  window.addEventListener("scroll", onScroll, { passive:true });
+
+  /* ── boot ─────────────────────────────────── */
+  buildFaq();
+  filterFaq();
+  renderStats();
+  onScroll();
+})();
+</script>
+</body>
+</html>

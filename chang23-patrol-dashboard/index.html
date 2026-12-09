@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#080c10" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#efeae0" media="(prefers-color-scheme: light)">
+<title>창2·3동 순찰·예방 대시보드</title>
+<style>
+  :root{
+    color-scheme:dark;
+    --bg:#080c10;
+    --panel:#0e151c;
+    --panel2:#141e27;
+    --line:#22303b;
+    --line2:#334654;
+    --ink:#e9f1f7;
+    --ink2:#aabcc9;
+    --mut:#748794;
+    --amber:#ffb44a;
+    --amber-bg:rgba(255,180,74,.10);
+    --amber-bg2:rgba(255,180,74,.20);
+    --cyan:#54cfe6;
+    --cyan-bg:rgba(84,207,230,.14);
+    --red:#ff6b6b;
+    --red-bg:rgba(255,107,107,.16);
+    --green:#54d99a;
+    --grid:rgba(255,255,255,.028);
+    --shadow:0 1px 0 rgba(255,255,255,.03), 0 18px 40px -30px rgba(0,0,0,.95);
+    --body:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    --display:"Do Hyeon","Pretendard",sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --r:14px;
+  }
+  @media (prefers-color-scheme: light){
+    :root{
+      color-scheme:light;
+      --bg:#efeae0;
+      --panel:#fbf9f3;
+      --panel2:#f2eee3;
+      --line:#d9d2c1;
+      --line2:#c3baa5;
+      --ink:#111a20;
+      --ink2:#41525d;
+      --mut:#6d7d88;
+      --amber:#a75c00;
+      --amber-bg:rgba(167,92,0,.08);
+      --amber-bg2:rgba(167,92,0,.16);
+      --cyan:#0b6c80;
+      --cyan-bg:rgba(11,108,128,.10);
+      --red:#b3312c;
+      --red-bg:rgba(179,49,44,.12);
+      --green:#15784a;
+      --grid:rgba(40,28,0,.05);
+      --shadow:0 1px 0 rgba(255,255,255,.8), 0 16px 30px -26px rgba(50,38,10,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--body);font-size:15px;line-height:1.55;
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:30px 30px;
+    padding-bottom:calc(30px + env(safe-area-inset-bottom));
+  }
+  h1,h2,h3,h4{margin:0;font-weight:400;font-family:var(--display);letter-spacing:-.01em}
+  p{margin:0}
+  a{color:inherit}
+  button{font:inherit;color:inherit;cursor:pointer}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 16px;min-width:0}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  .dim{color:var(--mut)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* ── header ─────────────────────────── */
+  .hd{padding:26px 0 10px;border-bottom:1px solid var(--line)}
+  .hd-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+  .badge{font-family:var(--mono);font-size:10px;letter-spacing:.1em;border:1px solid var(--line2);color:var(--amber);padding:2px 6px;border-radius:4px}
+  .live-pill{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line2);border-radius:999px;padding:2px 8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--ink2)}
+  .live-pill i{width:5px;height:5px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px var(--red-bg);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .hd h1{font-size:clamp(27px,7.2vw,46px);line-height:1.12;margin-top:14px;letter-spacing:-.02em}
+  .hd h1 .hl{color:var(--amber)}
+  .hd .sub{margin-top:8px;color:var(--ink2);font-size:13.5px;max-width:64ch}
+  .hd-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:20px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--line)}
+  @media(min-width:760px){.hd-facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .hf{background:var(--panel);padding:10px 13px;min-width:0}
+  .hf .k{display:block;font-size:10px;letter-spacing:.1em;color:var(--mut);text-transform:uppercase;font-family:var(--mono)}
+  .hf .v{display:block;font-family:var(--mono);font-size:21px;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin-top:2px}
+  .hf .v small{font-size:11px;font-weight:500;color:var(--mut);margin-left:2px}
+  .nowbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;padding:9px 12px;border:1px dashed var(--line2);border-radius:10px;font-size:11.5px;color:var(--ink2);background:var(--panel)}
+  .nowbar b{color:var(--ink);font-weight:600}
+  .nowbar .dot{width:6px;height:6px;border-radius:50%;background:var(--green);flex:none}
+  .nowbar .mono{font-size:10.5px;color:var(--mut)}
+
+  .jump{display:flex;gap:6px;overflow-x:auto;padding:14px 0 2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .jump::-webkit-scrollbar{display:none}
+  .jump a{flex:none;text-decoration:none;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--ink2);border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px}
+  .jump a span{color:var(--amber);margin-right:4px}
+
+  /* ── sections ───────────────────────── */
+  .sec{margin-top:34px;min-width:0}
+  .sec-h{display:flex;align-items:baseline;gap:10px;padding-bottom:9px;border-bottom:1px solid var(--line);margin-bottom:14px;min-width:0}
+  .sec-h .num{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--amber);flex:none}
+  .sec-h h2{font-size:20px;line-height:1.2}
+  .sec-h .hint{margin-left:auto;text-align:right;font-family:var(--mono);font-size:10px;letter-spacing:.02em;color:var(--mut);line-height:1.4;flex:none;max-width:52%}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);min-width:0}
+  .card-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .card-h h3{font-size:15px;letter-spacing:0}
+  .card-h .tagline{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--mut)}
+  .note{margin-top:12px;font-size:11.5px;color:var(--mut);line-height:1.5}
+  .grid2{display:grid;gap:12px;min-width:0}
+  @media(min-width:900px){.grid2{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:start}}
+  .stack{display:grid;gap:12px;min-width:0}
+
+  /* ── KPI ────────────────────────────── */
+  .kpis{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media(min-width:560px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(min-width:1024px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .kpi{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 12px 12px;overflow:hidden;min-width:0}
+  .kpi::after{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,var(--amber),transparent 72%);opacity:.55}
+  .kpi .v{display:block;font-family:var(--mono);font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+  .kpi .v .u{font-size:11px;font-weight:500;color:var(--mut);margin-left:2px;letter-spacing:0}
+  .kpi .l{display:block;font-size:11.5px;color:var(--ink2);margin-top:5px;line-height:1.35}
+  .kpi .s{display:block;font-size:10px;color:var(--mut);margin-top:3px;line-height:1.4;font-family:var(--mono)}
+
+  /* ── compare bars ───────────────────── */
+  .lg{display:flex;gap:12px;flex-wrap:wrap;font-size:10.5px;color:var(--mut);margin-bottom:12px;font-family:var(--mono)}
+  .lg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:0}
+  .cmp{display:flex;flex-direction:column;gap:13px}
+  .crow .rh{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-bottom:5px}
+  .crow .rh b{font-weight:600;color:var(--ink);font-size:12.5px}
+  .crow .rh .unit{font-family:var(--mono);font-size:10px;color:var(--mut)}
+  .crow .rh .calc{font-family:var(--mono);font-size:9px;letter-spacing:.04em;color:var(--amber);border:1px solid var(--line2);border-radius:3px;padding:0 4px;line-height:1.5}
+  .crow .rh .ref{margin-left:auto;font-family:var(--mono);font-size:9.5px;color:var(--mut)}
+  .line{display:flex;align-items:center;gap:7px;margin-top:3px;min-width:0}
+  .line .nm{width:34px;flex:none;font-family:var(--mono);font-size:9.5px;color:var(--mut)}
+  .track{flex:1;min-width:0;height:14px;background:var(--panel2);border-radius:4px;border:1px solid var(--line);overflow:hidden}
+  .track svg{display:block;width:100%;height:12px}
+  .line .val{width:62px;flex:none;text-align:right;font-family:var(--mono);font-size:11px;letter-spacing:-.01em}
+  .line .val em{font-style:normal;color:var(--amber);font-size:9px;margin-left:2px}
+
+  /* ── character cards ────────────────── */
+  .char{position:relative;overflow:hidden}
+  .char::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--cyan)}
+  .char.c3::before{background:var(--amber)}
+  .char .ch-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .char h3{font-size:18px}
+  .char .role{font-family:var(--mono);font-size:10px;color:var(--mut);letter-spacing:.06em}
+  .char .big{display:flex;align-items:baseline;gap:6px;margin:8px 0 10px;font-family:var(--mono)}
+  .char .big b{font-size:24px;letter-spacing:-.03em}
+  .char .big span{font-size:10.5px;color:var(--mut);letter-spacing:0}
+  .char ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+  .char li{font-size:12px;color:var(--ink2);display:flex;gap:7px;line-height:1.45}
+  .char li::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--line2);flex:none;margin-top:8px}
+
+  /* ── matrix ─────────────────────────── */
+  .mtx{display:grid;grid-template-columns:52px repeat(4,minmax(0,1fr));gap:5px;min-width:0}
+  @media(min-width:600px){.mtx{grid-template-columns:74px repeat(4,minmax(0,1fr));gap:6px}}
+  .mh{font-family:var(--mono);font-size:9px;color:var(--mut);letter-spacing:.02em;text-align:center;line-height:1.25;padding:2px 1px;min-width:0}
+  .mh b{display:block;color:var(--ink2);font-size:10px;font-weight:600;letter-spacing:0}
+  .mh small{font-size:8.5px;opacity:.85}
+  .mrow{font-size:11px;line-height:1.2;display:flex;flex-direction:column;justify-content:center;padding-right:2px}
+  .mrow b{font-family:var(--display);font-weight:400;font-size:12.5px}
+  .mrow small{font-family:var(--mono);font-size:8.5px;color:var(--mut)}
+  .cell{appearance:none;text-align:left;border:1px solid var(--line);background:var(--panel2);border-radius:7px;padding:6px 6px 7px;min-height:56px;min-width:0;display:flex;flex-direction:column;gap:4px;justify-content:space-between;transition:border-color .15s,background .15s}
+  .cell .cdot{width:5px;height:5px;border-radius:50%;background:var(--mut);opacity:.55}
+  .cell .ct{font-size:10px;line-height:1.25;color:var(--ink2);word-break:normal;overflow-wrap:anywhere}
+  .cell[data-lv="2"]{background:var(--amber-bg)}
+  .cell[data-lv="2"] .cdot{background:var(--amber);opacity:.9}
+  .cell[data-lv="3"]{background:var(--amber-bg2)}
+  .cell[data-lv="3"] .cdot{background:var(--red);opacity:1}
+  .cell[aria-pressed="true"]{border-color:var(--amber);box-shadow:inset 0 0 0 1px var(--amber);background:var(--amber-bg2)}
+  .cell[aria-pressed="true"] .ct{color:var(--ink);font-weight:600}
+  .mlegend{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:10px;color:var(--mut);font-family:var(--mono)}
+  .mlegend span{display:inline-flex;align-items:center;gap:4px}
+  .mlegend i{width:7px;height:7px;border-radius:2px}
+
+  /* ── detail ─────────────────────────── */
+  .detail{position:relative;scroll-margin-top:12px}
+  @media(min-width:900px){.detail{position:sticky;top:14px}}
+  .d-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .d-lv{font-family:var(--mono);font-size:9px;letter-spacing:.08em;padding:2px 7px;border-radius:999px;border:1px solid var(--line2);color:var(--ink2)}
+  .d-lv[data-lv="2"]{color:var(--amber);border-color:var(--amber)}
+  .d-lv[data-lv="3"]{color:var(--red);border-color:var(--red)}
+  .d-title{font-size:23px;line-height:1.2;margin-top:7px}
+  .d-title span{color:var(--amber)}
+  .d-sub{font-family:var(--mono);font-size:10.5px;color:var(--mut);margin-top:3px}
+  .d-h{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--mut);text-transform:uppercase;margin-top:16px}
+  .d-points{list-style:none;margin:7px 0 0;padding:0;display:grid;gap:6px}
+  .d-points li{display:flex;gap:8px;font-size:13px;line-height:1.45}
+  .d-points .n{flex:none;width:17px;height:17px;margin-top:2px;display:grid;place-items:center;border:1px solid var(--line2);border-radius:4px;font-family:var(--mono);font-size:9px;color:var(--amber)}
+  .d-risk{margin-top:13px;font-size:12.5px;line-height:1.5;color:var(--ink2);background:var(--amber-bg);border-left:2px solid var(--amber);border-radius:0 8px 8px 0;padding:8px 10px}
+  .d-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:7px;margin-top:8px}
+  .fig{border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:7px 9px;min-width:0}
+  .fig .fv{font-family:var(--mono);font-size:15px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+  .fig .fl{font-size:9.5px;color:var(--mut);line-height:1.35;margin-top:2px}
+  .d-plan{margin-top:14px;border-top:1px dashed var(--line2);padding-top:10px;font-size:12px;color:var(--ink2)}
+  .d-plan b{color:var(--ink);font-weight:600}
+  .d-plan .mono{font-size:10.5px;color:var(--amber)}
+
+  /* ── 8-band distribution ────────────── */
+  .dist-wrap{margin-top:12px}
+  .dist-vals,.dist-labs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
+  .dist-vals div{text-align:center;font-family:var(--mono);font-size:9.5px;color:var(--mut);padding-bottom:3px}
+  .dist-vals div.pk{color:var(--amber);font-weight:700}
+  .dist-labs div{text-align:center;font-family:var(--mono);font-size:8.5px;color:var(--mut);padding-top:4px;line-height:1.2}
+  .dist-labs div.pk{color:var(--amber)}
+  .dist{display:block;width:100%;height:80px}
+
+  /* ── priority ───────────────────────── */
+  .cards-3{display:grid;gap:10px;min-width:0}
+  @media(min-width:700px){.cards-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(min-width:1080px){.cards-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .pcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px;display:flex;flex-direction:column;gap:8px;min-width:0;box-shadow:var(--shadow)}
+  .pcard.done{border-color:var(--green)}
+  .pc-top{display:flex;align-items:flex-start;gap:8px}
+  .rank{flex:none;font-family:var(--mono);font-size:11px;color:var(--amber);border:1px solid var(--line2);border-radius:5px;padding:2px 5px;line-height:1.3;margin-top:2px}
+  .pc-top h3{font-size:14.5px;line-height:1.3;flex:1;min-width:0}
+  .score{flex:none;font-family:var(--mono);font-size:17px;font-weight:700;letter-spacing:-.03em}
+  .score small{font-size:9px;color:var(--mut);font-weight:500}
+  .pbar{height:4px;background:var(--panel2);border-radius:2px;overflow:hidden}
+  .pbar i{display:block;height:100%;background:var(--amber);border-radius:2px}
+  .pc-dl{display:grid;gap:3px;font-size:11.5px;line-height:1.45;color:var(--ink2)}
+  .pc-dl div{display:flex;gap:6px;min-width:0}
+  .pc-dl b{flex:none;width:30px;font-weight:500;color:var(--mut);font-size:10px;font-family:var(--mono);letter-spacing:.04em;padding-top:1px}
+
+  /* ── checklist ──────────────────────── */
+  .chk{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ink2);cursor:pointer;user-select:none;margin-top:2px}
+  .chk input{appearance:none;-webkit-appearance:none;width:17px;height:17px;flex:none;border:1.5px solid var(--line2);border-radius:4px;background:var(--panel2);position:relative;cursor:pointer;margin:0}
+  .chk input:checked{background:var(--green);border-color:var(--green)}
+  .chk input:checked::after{content:"";position:absolute;left:4.5px;top:1px;width:5px;height:9px;border:solid #08110c;border-width:0 2px 2px 0;transform:rotate(42deg)}
+  .chk input:checked ~ span{color:var(--ink)}
+  .spots{display:grid;gap:10px;min-width:0}
+  @media(min-width:720px){.spots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(min-width:1160px){.spots{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .spot{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px;display:flex;flex-direction:column;gap:8px;min-width:0;box-shadow:var(--shadow)}
+  .spot.done{border-color:var(--green);background:linear-gradient(180deg,var(--panel),var(--panel))}
+  .sp-h{display:flex;align-items:flex-start;gap:8px}
+  .sp-h .no{flex:none;width:22px;height:22px;display:grid;place-items:center;border-radius:5px;background:var(--amber-bg2);color:var(--amber);font-family:var(--mono);font-size:10px;font-weight:700}
+  .sp-h h3{font-size:13.5px;line-height:1.35;letter-spacing:0}
+  .sp-risk{font-size:11.5px;color:var(--ink2);line-height:1.45}
+  .tags{display:flex;gap:5px;flex-wrap:wrap}
+  .tg{font-family:var(--mono);font-size:9px;letter-spacing:.02em;border:1px solid var(--line);border-radius:4px;padding:2px 5px;color:var(--mut);line-height:1.4}
+  .tg.t{color:var(--amber);border-color:var(--line2)}
+  .sp-act{font-size:11px;color:var(--mut);line-height:1.45}
+  .sp-act b{color:var(--ink2);font-weight:500}
+  textarea.memo{width:100%;max-width:100%;min-height:44px;resize:vertical;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 8px;color:var(--ink);font-family:var(--body);font-size:12px;line-height:1.45}
+  textarea.memo::placeholder{color:var(--mut);opacity:.8}
+  textarea.memo:focus{outline:none;border-color:var(--amber)}
+  .sp-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .prog{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-family:var(--mono);font-size:11px;color:var(--ink2)}
+  .prog b{color:var(--amber);font-size:14px;letter-spacing:-.02em}
+  .prog .pbar2{flex:1;min-width:80px;height:4px;background:var(--panel2);border-radius:2px;overflow:hidden;border:1px solid var(--line)}
+  .prog .pbar2 i{display:block;height:100%;width:0;background:var(--green);transition:width .2s}
+  .btnb{appearance:none;border:1px solid var(--line2);background:var(--panel2);color:var(--ink2);border-radius:8px;padding:5px 9px;font-size:10.5px;font-family:var(--mono);letter-spacing:.02em}
+  .btnb.armed{border-color:var(--red);color:var(--red)}
+  .prompt-link{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:11.5px;color:var(--ink2);text-decoration:none;border-bottom:1px dashed var(--line2);padding-bottom:2px}
+  .prompt-link::before{content:"→";color:var(--amber);font-family:var(--mono)}
+
+  /* ── limits & sources ───────────────── */
+  .lim{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  .lim li{display:flex;gap:8px;font-size:12px;line-height:1.5;color:var(--ink2);min-width:0}
+  .lim li .i{flex:none;font-family:var(--mono);font-size:9px;color:var(--amber);border:1px solid var(--line2);border-radius:4px;width:16px;height:16px;display:grid;place-items:center;margin-top:2px}
+  .lim li b{color:var(--ink);font-weight:600}
+  .srcs{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:4px}
+  .src{display:grid;grid-template-columns:38px minmax(0,1fr);gap:8px;background:var(--panel);padding:8px 10px;font-size:11.5px;color:var(--ink2);min-width:0}
+  .src .sid{font-family:var(--mono);font-size:10px;color:var(--amber)}
+  .src .sd{min-width:0;line-height:1.45}
+  .src .sd em{display:block;font-style:normal;font-family:var(--mono);font-size:9.5px;color:var(--mut);margin-top:1px}
+  details.urls{margin-top:10px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);padding:8px 10px}
+  details.urls summary{font-family:var(--mono);font-size:10px;color:var(--mut);letter-spacing:.06em;cursor:pointer}
+  details.urls ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:5px}
+  details.urls li{font-family:var(--mono);font-size:9.5px;color:var(--mut);line-height:1.45;overflow-wrap:anywhere;word-break:break-all}
+
+  /* ── footer ─────────────────────────── */
+  .foot{margin-top:30px;border-top:1px solid var(--line);padding-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:11px;color:var(--mut)}
+  .foot .tel{display:flex;gap:6px;flex-wrap:wrap}
+  .foot .tel a{text-decoration:none;font-family:var(--mono);font-size:10.5px;border:1px solid var(--line);border-radius:6px;padding:3px 7px;color:var(--ink2)}
+  .foot .tel a b{color:var(--amber);font-weight:700}
+  .foot .fine{margin-left:auto;max-width:46ch;line-height:1.45;font-size:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hd">
+    <div class="hd-meta">
+      <span class="badge">SB-23</span>
+      <span class="mono" style="color:var(--mut)">SINCHANG POLICE BOX</span>
+      <span class="dim" style="font-family:var(--mono)">·</span>
+      <span class="mono" style="color:var(--mut)">DOBONG-GU CHANG 2·3 DONG</span>
+      <span class="live-pill"><i></i>BRIEFING</span>
+    </div>
+    <h1>창2·3동 <span class="hl">순찰·예방</span> 대시보드</h1>
+    <p class="sub">인구 39,843명 · 1.72㎢ 관할. 인구·지형·계절 수요를 겹쳐 시간대별 선제 순찰 지점을 한 화면에 세운 현장용 보드입니다.</p>
+    <div class="hd-facts">
+      <div class="hf"><span class="k">면적</span><span class="v">1.72<small>㎢</small></span></div>
+      <div class="hf"><span class="k">인구</span><span class="v">39,843<small>명</small></span></div>
+      <div class="hf"><span class="k">세대</span><span class="v">19,067<small>세대</small></span></div>
+      <div class="hf"><span class="k">65세 이상</span><span class="v">26.3<small>%</small></span></div>
+    </div>
+    <div class="nowbar">
+      <span class="dot"></span>
+      <span class="mono" id="nowStamp">NOW</span>
+      <span class="dim">→</span>
+      <b id="nowPick">—</b>
+      <span class="dim">현재 시각·계절 기준 자동 선택 (아래 매트릭스에서 변경)</span>
+    </div>
+    <nav class="jump" aria-label="구역 바로가기">
+      <a href="#s1"><span>01</span>핵심 지표</a>
+      <a href="#s2"><span>02</span>창2동 vs 창3동</a>
+      <a href="#s3"><span>03</span>계절×시간 매트릭스</a>
+      <a href="#s4"><span>04</span>우선순위 Top 5</a>
+      <a href="#s5"><span>05</span>취약지 8곳 점검</a>
+      <a href="#s6"><span>06</span>출처·한계</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="sec" id="s1">
+      <div class="sec-h">
+        <span class="num">01</span>
+        <h2>관할 핵심 지표</h2>
+        <span class="hint">주민등록 2026-11-30<br>화재·범죄 2024년</span>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <p class="note">이 지역 최대의 치안·복지 수요는 <b style="color:var(--ink2)">‘고령 1인가구’</b>입니다. 60대 이상 1인가구 3,525가구는 전체 세대의 18.5%, 1~2인가구는 68.6%로 이웃이 서로를 봐 주기 어려운 주거 구조입니다.</p>
+    </section>
+
+    <section class="sec" id="s2">
+      <div class="sec-h">
+        <span class="num">02</span>
+        <h2>창2동 vs 창3동</h2>
+        <span class="hint">같은 파출소, 다른 성격<br>막대는 지표별 눈금</span>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <div class="card-h">
+            <h3>주요 지표 비교</h3>
+            <span class="tagline">2026-11-30 · 도봉통계연보 2025</span>
+          </div>
+          <div class="lg">
+            <span><i style="background:var(--cyan)"></i>창2동</span>
+            <span><i style="background:var(--amber)"></i>창3동</span>
+            <span style="margin-left:auto">‘계산’ 표시 = 원자료에서 계산</span>
+          </div>
+          <div class="cmp" id="cmp"></div>
+          <p class="note"><b style="color:var(--ink2)">읽는 법</b> — 창2동은 규모·유동·상권·공사장, 창3동은 고령·1인가구·지하철 사각지대. 두 동을 같은 순찰 강도로 묶으면 자원이 엉뚱한 곳에 놓입니다.</p>
+        </div>
+        <div class="stack">
+          <article class="card char c2">
+            <div class="ch-h"><h3>창2동</h3><span class="role">유동 · 상권 · 재개발</span></div>
+            <div class="big"><b>27,377</b><span>명 · 도봉구 2위(구 9.2%)</span></div>
+            <ul>
+              <li>동 대부분이 준공업지역, 신창시장 80여 점포 · 창동 608 재개발(2,300~2,500세대 추진)</li>
+              <li>2024년 화재 16건(10만명당 58.4건) — 시장·다세대 골목 비중</li>
+              <li>쌍문역 도보 20분(1.2km) · 평균연령 48.6세 · 20·30대 25.6%</li>
+            </ul>
+          </article>
+          <article class="card char c3">
+            <div class="ch-h"><h3>창3동</h3><span class="role">고령 · 1인가구 · 사각지대</span></div>
+            <div class="big"><b>12,466</b><span>명 · 도봉구 14위(구 4.2%)</span></div>
+            <ul>
+              <li>65세 이상 28.7% · 1인가구 44.5%, 1인가구 절반(50.8%)이 60대 이상</li>
+              <li>2024년 화재 8건(10만명당 64.2건) — 구 평균 56.2건보다 높음</li>
+              <li>창동역 도보 39분(2.4km) · 창동 5개 행정동 중 유일한 지하철 사각지대 · 초안산 자락 오르막</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="s3">
+      <div class="sec-h">
+        <span class="num">03</span>
+        <h2>계절 × 시간대 매트릭스</h2>
+        <span class="hint">셀을 눌러 전환<br>수치는 전국 대리지표</span>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <div class="card-h">
+            <h3>16개 상황판</h3>
+            <span class="tagline">계절 4 × 시간대 4</span>
+          </div>
+          <div class="mtx" id="mtx" role="group" aria-label="계절·시간대 선택"></div>
+          <div class="mlegend">
+            <span><i style="background:var(--mut);opacity:.4"></i>낮음</span>
+            <span><i style="background:var(--amber)"></i>보통</span>
+            <span><i style="background:var(--red)"></i>높음</span>
+            <span style="margin-left:auto;color:var(--mut)">위험도 = 분석 판단</span>
+          </div>
+          <div class="dist-wrap">
+            <div class="d-h" style="margin-top:18px">전국 전체 범죄 시간대 구성비 (2024년 발생)</div>
+            <div class="dist-vals" id="distVals"></div>
+            <svg class="dist" id="dist" viewBox="0 0 320 80" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div class="dist-labs" id="distLabs"></div>
+            <p class="note" style="margin-top:6px">21~23시 16.2%로 하루 중 최고 — 폭행 19.2% · 성폭력 33.9% · 음주운전 35.5%는 이 구간에 몰립니다.</p>
+          </div>
+        </div>
+        <div class="card detail" id="detail" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="s4">
+      <div class="sec-h">
+        <span class="num">04</span>
+        <h2>우선순위 Top 5</h2>
+        <span class="hint">발생가능성×3 + 영향도×3<br>+ 대응가능성×2 = 40점</span>
+      </div>
+      <div class="cards-3" id="prios"></div>
+      <p class="note">점수는 전문가 판단 가안입니다. 6~12위는 여름 폭염·우이천(33), 시장 안심(32), 재개발·공사장(31), 방학 아동(30), 실종 예방(29), 주차·소음(26), 교통·통학로(25) 순입니다.</p>
+    </section>
+
+    <section class="sec" id="s5">
+      <div class="sec-h">
+        <span class="num">05</span>
+        <h2>취약지 8곳 현장 점검</h2>
+        <span class="hint">체크·메모는 자동 저장<br>앱을 다시 열어도 유지</span>
+      </div>
+      <div class="prog">
+        <span>점검 <b id="pgN">0</b> / 13<span class="dim" style="font-size:9.5px"> · 우선순위 5 + 취약지 8</span></span>
+        <div class="pbar2"><i id="pgBar"></i></div>
+        <button class="btnb" id="resetBtn" type="button">점검 기록 지우기</button>
+      </div>
+      <div class="spots" id="spots"></div>
+      <a class="prompt-link" href="prompt:창2·3동 순찰 대시보드에 체크한 점검 기록과 현장 메모 정리해서 보고서로 만들어 줘">점검 결과 정리 요청</a>
+    </section>
+
+    <section class="sec" id="s6">
+      <div class="sec-h">
+        <span class="num">06</span>
+        <h2>출처 · 통계 한계</h2>
+        <span class="hint">분석 2026-12-08<br>인용 전 원자료 확인</span>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <div class="card-h"><h3>이 보드의 한계</h3><span class="tagline">먼저 읽어 주세요</span></div>
+          <ul class="lim" id="lims"></ul>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>출처</h3><span class="tagline">S1 – S13</span></div>
+          <div class="srcs" id="srcs"></div>
+          <details class="urls">
+            <summary>원문 URL 펼치기</summary>
+            <ul id="urlList"></ul>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="tel">
+      <a href="tel:112"><b>112</b> 신고</a>
+      <a href="tel:0222899821"><b>02-2289-9821</b>~3 신창파출소</a>
+      <a href="tel:120"><b>120</b> 구청</a>
+      <a href="tel:1366"><b>1366</b> 여성</a>
+      <a href="tel:1332"><b>1332</b> 금융</a>
+    </div>
+    <span class="fine">공개 통계 기반 분석 보드입니다. 파출소 내부 112·형사·교통 자료로 검증하기 전까지 대외 인용에 주의하세요.</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var LS = "c23.";
+  var store = {
+    get: function(k){ try { return localStorage.getItem(LS+k); } catch(e){ return null; } },
+    set: function(k,v){ try { localStorage.setItem(LS+k,v); } catch(e){} },
+    all: function(){ try { return Object.keys(localStorage).filter(function(k){ return k.indexOf(LS)===0; }); } catch(e){ return []; } },
+    del: function(k){ try { localStorage.removeItem(k); } catch(e){} }
+  };
+  function el(tag, cls, html){ var n=document.createElement(tag); if(cls) n.className=cls; if(html!=null) n.innerHTML=html; return n; }
+  var $ = function(s){ return document.querySelector(s); };
+  var esc = function(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); };
+
+  /* ── 01 KPI ─────────────────────────── */
+  var KPIS = [
+    {v:"39,843",u:"명",l:"총 인구",s:"창2 27,377 · 창3 12,466"},
+    {v:"26.3",u:"%",l:"65세 이상",s:"10,475명 · 도봉구 27.4%"},
+    {v:"40.0",u:"%",l:"1인가구",s:"7,632가구 · 1~2인 68.6%"},
+    {v:"3,525",u:"가구",l:"60대 이상 1인가구",s:"전체 세대의 18.5%"},
+    {v:"1,163",u:"명",l:"초등 3개교",s:"창림 681 · 신화 292 · 신창 190"},
+    {v:"24",u:"건",l:"2024년 화재",s:"창2 16 · 창3 8 · 구 화재 4등급"},
+    {v:"1,723",u:"건",l:"2024년 도봉구 범죄",s:"서울 25개 구 중 최소"},
+    {v:"1.72",u:"㎢",l:"관할 면적",s:"51통 375반 · 19,067세대"}
+  ];
+  $("#kpis").innerHTML = KPIS.map(function(k){
+    return '<div class="kpi"><span class="v">'+k.v+'<span class="u">'+k.u+'</span></span>'
+      + '<span class="l">'+k.l+'</span><span class="s">'+k.s+'</span></div>';
+  }).join("");
+
+  /* ── 02 비교 ────────────────────────── */
+  var CMP = [
+    {l:"인구",u:"명",a:27377,b:12466,max:30000,f:function(n){return n.toLocaleString("en-US");}},
+    {l:"65세 이상 비율",u:"%",a:25.2,b:28.7,max:35,f:function(n){return n.toFixed(1);}},
+    {l:"1인가구 비율",u:"%",a:37.8,b:44.5,max:52,f:function(n){return n.toFixed(1);}},
+    {l:"1인가구 중 60대 이상",u:"%",a:43.5,b:50.8,max:60,calc:true,f:function(n){return n.toFixed(1);}},
+    {l:"60대 이상 비율",u:"%",a:33.7,b:38.0,max:46,calc:true,f:function(n){return n.toFixed(1);}},
+    {l:"화재 (10만명당)",u:"건",a:58.4,b:64.2,max:74,ref:56.2,refLabel:"도봉구 56.2",f:function(n){return n.toFixed(1);}}
+  ];
+  function bar(pct,color,ref){
+    var w = Math.max(1.2, Math.min(100, pct));
+    var s = '<svg aria-hidden="true"><rect x="0" y="2" width="'+w.toFixed(2)+'%" height="8" rx="2.5" fill="'+color+'"/>';
+    if(ref!=null) s += '<line x1="'+ref.toFixed(2)+'%" y1="0" x2="'+ref.toFixed(2)+'%" y2="12" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2" opacity=".55"/>';
+    return s + '</svg>';
+  }
+  $("#cmp").innerHTML = CMP.map(function(r){
+    var pa = r.a/r.max*100, pb = r.b/r.max*100;
+    var pr = r.ref!=null ? r.ref/r.max*100 : null;
+    var h = '<div class="crow"><div class="rh"><b>'+r.l+'</b><span class="unit">'+r.u+'</span>'
+      + (r.calc?'<span class="calc">계산</span>':'')
+      + (r.refLabel?'<span class="ref">'+r.refLabel+'</span>':'') + '</div>'
+      + '<div class="line"><span class="nm">창2</span><span class="track" style="color:var(--mut)">'+bar(pa,"var(--cyan)",pr)+'</span><span class="val">'+r.f(r.a)+'</span></div>'
+      + '<div class="line"><span class="nm">창3</span><span class="track" style="color:var(--mut)">'+bar(pb,"var(--amber)",pr)+'</span><span class="val">'+r.f(r.b)+(r.b>r.a?'<em>▲</em>':'')+'</span></div>'
+      + '</div>';
+    return h;
+  }).join("");
+
+  /* ── 03 매트릭스 ─────────────────────── */
+  var SEASONS = [
+    {id:"spring",n:"봄",m:"3~5월"},
+    {id:"summer",n:"여름",m:"6~8월"},
+    {id:"autumn",n:"가을",m:"9~11월"},
+    {id:"winter",n:"겨울",m:"12~2월"}
+  ];
+  var TIMES = [
+    {id:"day",n:"평일 낮",m:"06~18"},
+    {id:"eve",n:"평일 밤",m:"18~24"},
+    {id:"night",n:"금·토 심야",m:"22~03"},
+    {id:"weekend",n:"주말·휴일",m:"10~17"}
+  ];
+  var M = {
+    spring:{
+      day:{s:"개학·통학로",lv:2,p:["개학·통학로(3월)","시장·상가 현금","경로당 보이스피싱","공사장 재개"],
+        r:"3월 개학 첫 주 등하교가 겹치고, 시장 이면도로 주정차로 보행자와 소방차 진입이 동시에 막힙니다.",
+        f:[["8.9%","전국 3월 범죄 구성비"],["18.7%","주거침입 09~11시"],["31.2%","절도 12~17시"]]},
+      eve:{s:"주취·폭행",lv:2,p:["주취·폭행(5월↑)","귀가 안전","시장 야간 소음"],
+        r:"5월 가정의 달 음주 자리가 늘고, 시장 배후 골목의 야간 소음·귀가 동선이 취약해집니다.",
+        f:[["9.1%","전국 5월 폭행 구성비"],["16.2%","전체 21~23시"]]},
+      night:{s:"폭행·음주운전",lv:2,p:["폭행·음주운전","성폭력","창동역 방면 유동"],
+        r:"토요일 폭행 16.5%·음주운전 17.1%가 연중 정점. 창동역 방면 심야 유동이 겹칩니다.",
+        f:[["16.5%","폭행 토요일"],["17.1%","음주운전 토요일"],["33.9%","성폭력 21~23시"]]},
+      weekend:{s:"나들이·시장",lv:1,p:["초안산·우이천 나들이","봄꽃·가족 행사","시장 혼잡"],
+        r:"봄꽃·가족 행사로 우이천·초안산에 유동이 몰립니다. 산불·실족, 주차 혼잡을 같이 봐야 합니다.",
+        f:[["8.7%","전국 4월 범죄 구성비"],["15.8%","폭행 일요일"]]}
+    },
+    summer:{
+      day:{s:"폭염·방학 아동",lv:3,p:["고령 1인 폭염","방학 아동","우이천 수위","성폭력(6월 최고)"],
+        r:"홀로 있는 고령 1인가구가 폭염에 그대로 노출되고, 방학 아동이 학원가·편의점·공원으로 이동합니다.",
+        f:[["10.0%","성폭력 6월 — 연중 최고"],["9.1%","폭행 8월 구성비"]]},
+      eve:{s:"야외 음주·귀가",lv:3,p:["주취·폭행","야외 음주","성폭력","귀가"],
+        r:"해가 길어 야외 음주가 늦게까지 이어지고, 귀가 시간대 성폭력 위험이 함께 올라갑니다.",
+        f:[["33.9%","성폭력 21~23시"],["19.2%","폭행 21~23시"]]},
+      night:{s:"성폭력 최고",lv:3,p:["성폭력·폭행 최고","음주운전","하천·공원"],
+        r:"연중 성폭력·폭행 위험이 가장 높은 구간입니다. 하천·공원은 무인 시간대가 길어집니다.",
+        f:[["10.0%","성폭력 6월"],["33.9%","성폭력 21~23시"],["35.5%","음주운전 21~23시"]]},
+      weekend:{s:"하천·물놀이",lv:2,p:["우이천·초안산","물놀이 안전","가족 나들이"],
+        r:"가족 단위 나들이로 하천·산자락 유동이 늘고, 물놀이·실족 안전 수요가 함께 올라갑니다.",
+        f:[["9.1%","폭행 8월"],["31.2%","절도 12~17시"]]}
+    },
+    autumn:{
+      day:{s:"축제·등산객",lv:2,p:["개학·통학로","10월 행사·축제","등산객","보이스피싱"],
+        r:"10월은 전국 범죄 구성비가 연중 가장 높습니다. 축제·등산객 유입과 개학 후 통학로가 겹칩니다.",
+        f:[["8.8%","전국 10월 — 연중 최고"],["9.2%","절도 10월"]]},
+      eve:{s:"폭행 정점",lv:2,p:["폭행(9월 최고)","귀가","시장"],
+        r:"9월 폭행 9.2%로 연중 최고. 시장·대로변 야간 주취가 그대로 노출됩니다.",
+        f:[["9.2%","폭행 9월 — 연중 최고"],["16.2%","전체 21~23시"]]},
+      night:{s:"연휴 음주",lv:2,p:["폭행·음주운전","성폭력"],
+        r:"추석·행사 뒤 모임이 이어지며 심야 폭행·음주운전이 늘어납니다.",
+        f:[["9.2%","폭행 9월"],["35.5%","음주운전 21~23시"]]},
+      weekend:{s:"등산·축제",lv:1,p:["등산·축제","시장","고령 나들이"],
+        r:"초안산 등산객과 축제 인파가 겹칩니다. 고령 나들이 실족·분실·미귀가를 함께 봅니다.",
+        f:[["8.8%","전체 10월"],["15.8%","폭행 일요일"]]}
+    },
+    winter:{
+      day:{s:"한파·화재",lv:3,p:["한파 고령 1인","빙판·낙상","화재(구 4등급)","방학 아동"],
+        r:"한파·빙판 낙상과 노후 주택 난방 화재가 같은 시간대에 겹칩니다. 방학 아동은 학원가로 이동합니다.",
+        f:[["28.2%","겨울 화재 비중(5년)"],["34.9%","겨울 화재 사망 비중"],["7.9%","전체 12월 — 연중 최저"]]},
+      eve:{s:"난방·빈집",lv:2,p:["난방·화재","빈집·주거침입","귀가"],
+        r:"심야 난방기·전기 사용이 몰리고, 연말 빈집·상가 절도가 낮 시간대와 함께 늘어납니다.",
+        f:[["18.7%","주거침입 09~11시 · 낮"],["16.2%","전체 21~23시"]]},
+      night:{s:"연말 음주",lv:2,p:["연말 음주·폭행","음주운전","화재"],
+        r:"연말 모임 뒤 음주운전·폭행, 그리고 심야 화재 조기 발견이 동시에 필요합니다.",
+        f:[["35.5%","음주운전 21~23시"],["16.5%","폭행 토요일"]]},
+      weekend:{s:"연말 시장·빙판",lv:2,p:["시장·연말 모임","화재","빙판"],
+        r:"연말 시장 혼잡과 모임이 겹치고, 빙판 보행과 상가 화재 위험이 함께 올라갑니다.",
+        f:[["34.9%","겨울 화재 사망 비중"],["15.8%","폭행 일요일"]]}
+    }
+  };
+  var PLAN = {
+    day:{t:"08~09 통학로 · 10~12 시장 · 13~15 하교",d:"월~목 기준"},
+    eve:{t:"18~21 덕릉로 변 · 시장 입구",d:"주취·소음·귀가"},
+    night:{t:"21~03 창동역 방면 · 대로변 · 시장",d:"2인 1조 가시 순찰"},
+    weekend:{t:"10~17 초안산 · 우이천 · 시장",d:"나들이 안전·실종 예방"}
+  };
+  var cur = {season:"winter", time:"day"};
+
+  function buildMatrix(){
+    var html = '<div class="mh" aria-hidden="true"></div>';
+    TIMES.forEach(function(t){
+      html += '<div class="mh"><b>'+t.n+'</b><small>'+t.m+'</small></div>';
+    });
+    SEASONS.forEach(function(s){
+      html += '<div class="mrow"><b>'+s.n+'</b><small>'+s.m+'</small></div>';
+      TIMES.forEach(function(t){
+        var c = M[s.id][t.id];
+        html += '<button type="button" class="cell" data-lv="'+c.lv+'" data-s="'+s.id+'" data-t="'+t.id+'" aria-pressed="false" aria-label="'+s.n+' '+t.n+' — '+c.s+'"><span class="cdot"></span><span class="ct">'+esc(c.s)+'</span></button>';
+      });
+    });
+    var mtx = $("#mtx");
+    mtx.innerHTML = html;
+    mtx.addEventListener("click", function(e){
+      var b = e.target.closest(".cell");
+      if(!b) return;
+      cur.season = b.getAttribute("data-s");
+      cur.time = b.getAttribute("data-t");
+      renderDetail();
+      var d = $("#detail");
+      var box = d.getBoundingClientRect();
+      if(box.top > window.innerHeight - 90){
+        try { d.scrollIntoView({behavior:"smooth", block:"start"}); } catch(err){ d.scrollIntoView(); }
+      }
+    });
+  }
+  function seasonName(id){ for(var i=0;i<SEASONS.length;i++) if(SEASONS[i].id===id) return SEASONS[i]; }
+  function timeName(id){ for(var i=0;i<TIMES.length;i++) if(TIMES[i].id===id) return TIMES[i]; }
+
+  function renderDetail(){
+    var s = seasonName(cur.season), t = timeName(cur.time), c = M[cur.season][cur.time];
+    Array.prototype.forEach.call(document.querySelectorAll(".cell"), function(b){
+      b.setAttribute("aria-pressed", (b.getAttribute("data-s")===cur.season && b.getAttribute("data-t")===cur.time) ? "true" : "false");
+    });
+    var lvTxt = c.lv===3?"위험 높음":c.lv===2?"위험 보통":"위험 낮음";
+    var html = '<div class="d-top"><span class="d-lv" data-lv="'+c.lv+'">'+lvTxt+'</span>'
+      + '<span class="d-sub" style="margin:0">'+s.m+' × '+t.m+'</span></div>'
+      + '<h3 class="d-title">'+s.n+' × <span>'+t.n+'</span></h3>'
+      + '<div class="d-sub">집중 순찰 포인트 '+c.p.length+'개 · 판단 근거는 아래 대리지표</div>'
+      + '<div class="d-h">집중 순찰 포인트</div>'
+      + '<ul class="d-points">'+c.p.map(function(p,i){
+          return '<li><span class="n">'+(i+1)+'</span><span>'+esc(p)+'</span></li>';
+        }).join("")+'</ul>'
+      + '<div class="d-risk"><b style="color:var(--amber);font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;display:block;margin-bottom:3px">주요 위험 · 분석 판단</b>'+esc(c.r)+'</div>'
+      + '<div class="d-h">대리지표 · 전국 2024년 발생</div>'
+      + '<div class="d-figs">'+c.f.map(function(f){
+          return '<div class="fig"><div class="fv">'+f[0]+'</div><div class="fl">'+esc(f[1])+'</div></div>';
+        }).join("")+'</div>'
+      + '<div class="d-plan"><b>권장 순찰</b> — <span class="mono">'+PLAN[cur.time].t+'</span><br>'
+      + '<span class="dim" style="font-size:10.5px">'+PLAN[cur.time].d+' · 매일 03~06 골목·공사장 빈집·화재 조기 발견</span></div>';
+    $("#detail").innerHTML = html;
+
+    var now = $("#nowPick");
+    if(now) now.textContent = s.n + " × " + t.n;
+    try { sessionStorage.setItem("c23.view", cur.season+"|"+cur.time); } catch(e){}
+  }
+
+  /* 시간대 분포 */
+  var DIST = [
+    {l:"00~02",v:7.2},{l:"03~05",v:7.0},{l:"06~08",v:7.0},{l:"09~11",v:9.9},
+    {l:"12~14",v:11.0},{l:"15~17",v:12.5},{l:"18~20",v:13.5},{l:"21~23",v:16.2}
+  ];
+  function buildDist(){
+    var max = 17, H = 80;
+    $("#distVals").innerHTML = DIST.map(function(d){
+      return '<div class="'+(d.l==="21~23"?"pk":"")+'">'+d.v.toFixed(1)+'</div>';
+    }).join("");
+    $("#distLabs").innerHTML = DIST.map(function(d){
+      return '<div class="'+(d.l==="21~23"?"pk":"")+'">'+d.l+'</div>';
+    }).join("");
+    var bw = 320/DIST.length, w = bw*0.62, gap = (bw-w)/2;
+    $("#dist").innerHTML = DIST.map(function(d,i){
+      var h = Math.max(2, d.v/max*(H-8));
+      var col = d.l==="21~23" ? "var(--amber)" : "var(--line2)";
+      return '<rect x="'+(i*bw+gap).toFixed(2)+'" y="'+(H-h).toFixed(2)+'" width="'+w.toFixed(2)+'" height="'+h.toFixed(2)+'" rx="1.5" fill="'+col+'"/>';
+    }).join("");
+  }
+
+  /* ── 04 우선순위 ─────────────────────── */
+  var PRIOS = [
+    {n:1,t:"등하교 안심구간",s:38,when:"평일 08~09 · 13~15",who:"아동·학부모",how:"스쿨존·횡단보도 점검, 초교 주변 CCTV 69대(2026 상반기) 연계"},
+    {n:2,t:"고령 1인가구 안부·보이스피싱",s:37,when:"평일 주간 · 한파·폭염",who:"60대 이상 1인 3,525가구",how:"경로당·복지센터·은행 협업, 방문·전화"},
+    {n:3,t:"금·토 심야 주취·폭행 순찰",s:36,when:"금·토 21~03",who:"시장·대로변 유동",how:"2인 1조 가시 순찰, 112 핫스팟"},
+    {n:4,t:"여성 귀가·성폭력 예방",s:35,when:"여름 · 금·토 21~03",who:"여성·청소년",how:"안심귀가 안내, 가로등·CCTV, 1366 연계"},
+    {n:5,t:"겨울 화재·빙판 대응",s:34,when:"12~2월 새벽·오전",who:"노후 주택·시장",how:"소방 합동점검, 제설·염화칼슘, 단독경보형감지기"}
+  ];
+  $("#prios").innerHTML = PRIOS.map(function(p){
+    return '<article class="pcard" data-card="pr'+p.n+'">'
+      + '<div class="pc-top"><span class="rank">'+String(p.n).padStart(2,"0")+'</span>'
+      + '<h3>'+esc(p.t)+'</h3><span class="score">'+p.s+'<small>/40</small></span></div>'
+      + '<div class="pbar"><i style="width:'+(p.s/40*100).toFixed(0)+'%"></i></div>'
+      + '<div class="pc-dl">'
+      + '<div><b>시기</b><span>'+esc(p.when)+'</span></div>'
+      + '<div><b>대상</b><span>'+esc(p.who)+'</span></div>'
+      + '<div><b>실행</b><span>'+esc(p.how)+'</span></div>'
+      + '</div>'
+      + '<label class="chk"><input type="checkbox" data-key="pr.'+p.n+'.chk" data-card="pr'+p.n+'"><span>확인</span></label>'
+      + '</article>';
+  }).join("");
+
+  /* ── 05 취약지 ───────────────────────── */
+  var SPOTS = [
+    {n:1,nm:"신창시장 · 창동골목시장 골목",risk:"혼잡·주정차·가스·전기 화재, 상인 고령, 현금 거래",time:"오전 09~11 · 저녁 17~19",co:"시장상인회 · 소방",act:"시장 순찰, 소방차 진입로 확보, CCTV·조명"},
+    {n:2,nm:"덕릉로 창림초교 · 시장입구 교차로",risk:"어린이·보행자 횡단, 버스·이륜차 통행",time:"등하교 08~09 · 13~15",co:"학교 · 구청",act:"스쿨존·신호·방호울타리 점검"},
+    {n:3,nm:"신화초 ~ 우이천로 통학로",risk:"통학·하천 접근, 야간 조명 부족",time:"등하교 · 야간",co:"학교 · 구청",act:"가로등·CCTV 보강, 하교 시간 순찰"},
+    {n:4,nm:"우이천 산책로 (신창교·초안교 일대)",risk:"야간 조명 부족, 자전거·보행 충돌, 여름 수위",time:"야간 · 집중호우",co:"구청 · 119",act:"수위 알림, 조명, 야간 순찰"},
+    {n:5,nm:"초안산 입구 · 등산로",risk:"실족·조난, 봄·가을 산행, 산불",time:"주말 낮 · 봄·가을",co:"119 · 구청",act:"입구 안내, 119 공동 대응"},
+    {n:6,nm:"창2동 608 · 주민센터 인근 공사장",risk:"소음·먼지, 철거·빈집, 가설물",time:"상시 (특히 새벽)",co:"구청 건축",act:"공사장 점검, 야간 소음 민원"},
+    {n:7,nm:"창3동 501-13 모아타운",risk:"공사 차량·통행로 변화, 이주 빈집",time:"상시",co:"구청 건축",act:"임시 통행로·조명, 빈집 점검"},
+    {n:8,nm:"창2동 남부 ~ 창동역 방면 덕릉로",risk:"유동인구·심야 귀가·음주",time:"금·토 22~03",co:"파출소 심야팀",act:"심야 순찰, 안심귀가 안내"}
+  ];
+  $("#spots").innerHTML = SPOTS.map(function(s){
+    return '<article class="spot" data-card="sp'+s.n+'">'
+      + '<div class="sp-h"><span class="no">'+String(s.n).padStart(2,"0")+'</span><h3>'+esc(s.nm)+'</h3></div>'
+      + '<p class="sp-risk">'+esc(s.risk)+'</p>'
+      + '<div class="tags"><span class="tg t">'+esc(s.time)+'</span><span class="tg">'+esc(s.co)+'</span></div>'
+      + '<p class="sp-act"><b>대응</b> — '+esc(s.act)+'</p>'
+      + '<label class="chk"><input type="checkbox" data-key="sp.'+s.n+'.chk" data-card="sp'+s.n+'"><span>점검 완료</span></label>'
+      + '<textarea class="memo" data-key="sp.'+s.n+'.memo" rows="2" placeholder="현장 메모 — 조명·CCTV 번호·진입로·특이사항"></textarea>'
+      + '</article>';
+  }).join("");
+
+  /* ── 06 한계·출처 ─────────────────────── */
+  var LIMS = [
+    ["동 단위 범죄·112 통계 비공개","경찰청·서울경찰청은 시·군·구 단위까지만 공개합니다. 이 보드의 범죄 패턴은 ① 도봉구 공식 수치 ② 전국 2024년 월·요일·시간 분포를 <b>대리지표</b>로 쓴 것이며, “창2동 폭행 ○건” 같은 동 단위 수치는 없습니다."],
+    ["기준일이 서로 다름","인구·세대는 주민등록 2026-11-30, 통계연보 수치는 2024-12-31, 학교는 2026년 공시입니다."],
+    ["전국 통계를 빌린 항목","보이스피싱·겨울 화재 비중은 전국 통계입니다. 창2·3동 자체 발생 분포가 아니라 선제 대응 근거로만 씁니다."],
+    ["취약지의 ‘취약 시간’은 추정","가로등 조도·CCTV 사각지대는 공개 자료로 확인되지 않아 지형·이용 패턴으로 추정했습니다. 현장 점검으로 확정해야 합니다."],
+    ["1인가구 정의 차이","주민등록 세대원수 기준입니다. 통계청 인구총조사(2024) 기준 도봉구 1인가구는 33.4%로 주민등록 39.0%보다 낮습니다."],
+    ["2025년 유형별 범죄는 인용 보류","도봉구 강력 103·절도 786·폭력 842건은 2차 요약값입니다. 경찰청 원자료 확인 전까지 대외 인용을 보류하며, 이 보드의 수치로 쓰지 않았습니다."],
+    ["바로잡음","창2·3동에 우이신설선은 지나지 않습니다. 창3동은 창동 5개 행정동 중 유일한 지하철 사각지대(창동역 도보 39분)이고, 창북중학교는 창3동이 아니라 창1동입니다."]
+  ];
+  $("#lims").innerHTML = LIMS.map(function(x,i){
+    return '<li><span class="i">'+(i+1)+'</span><span><b>'+x[0]+'</b> — '+x[1]+'</span></li>';
+  }).join("");
+
+  var SRCS = [
+    ["S1","행정안전부 주민등록 인구통계(행정동별) 2차 정리 — 인구·세대·연령·1인가구","2026-11-30"],
+    ["S2","도봉구청 인구현황(동별)","2026-07-01"],
+    ["S3","2025 도봉통계연보 — 가구·외국인·화재·교통·인구동태","2024-12-31"],
+    ["S4","서울도봉경찰서 지구대·파출소 안내(신창파출소 관할)","2026"],
+    ["S5","학교알리미 2026 공시 — 창림초·신창초·신화초","2026"],
+    ["S6","2025 범죄분석 — 월·요일·시간대 분포(2024년 발생)","2024년 발생"],
+    ["S7","도봉구 2024년 범죄 1,723건 · 2025 지역안전지수","2026-01-16"],
+    ["S8","소방청 겨울철 화재 통계(2020~2024)","2025-11"],
+    ["S9","경찰청 보이스피싱 현황(2024·2025)","2026-09"],
+    ["S10","도봉구 CCTV·어린이보호구역 자료","2026-11"],
+    ["S11","창2동 608 신통기획 · 창3동 501-13 모아타운 보도","2026"],
+    ["S12","카카오맵 도보 경로·지오코딩","2026-12-08 조회"],
+    ["S13","2026 상반기 특별조정교부금 — 초교 주변 CCTV 69대","2026-04"]
+  ];
+  $("#srcs").innerHTML = SRCS.map(function(s){
+    return '<div class="src"><span class="sid">'+s[0]+'</span><span class="sd">'+esc(s[1])+'<em>'+esc(s[2])+'</em></span></div>';
+  }).join("");
+
+  var URLS = [
+    ["S1","https://wooaingu.wooahouse.com/dong/서울/도봉구/창제2동/"],
+    ["S2","https://www.dobong.go.kr/Contents.asp?code=10009546"],
+    ["S3","https://www.dobong.go.kr/Contents.asp?code=10008868"],
+    ["S4","https://www.smpa.go.kr/user/nd23689.do"],
+    ["S5","https://www.schoolinfo.go.kr"],
+    ["S6","https://spo.go.kr/site/spo/crimeAnalysis.do"],
+    ["S7","https://www.fnnews.com/news/202601161054509751"],
+    ["S8","https://www.yna.co.kr/view/AKR20251031171400530"],
+    ["S9","https://www.fnnews.com/news/202609181527130612"],
+    ["S10","https://www.dobong.go.kr/Contents.asp?code=10009323"],
+    ["S12","https://map.kakao.com"]
+  ];
+  $("#urlList").innerHTML = URLS.map(function(u){
+    return '<li>'+u[0]+' · '+esc(u[1])+'</li>';
+  }).join("");
+
+  /* ── 저장·복원 ───────────────────────── */
+  var checks = Array.prototype.slice.call(document.querySelectorAll('input[type="checkbox"][data-key]'));
+  var memos = Array.prototype.slice.call(document.querySelectorAll("textarea[data-key]"));
+
+  checks.forEach(function(cb){
+    var key = cb.getAttribute("data-key");
+    if(store.get(key)==="1"){ cb.checked = true; paintCard(cb); }
+    cb.addEventListener("change", function(){
+      store.set(key, cb.checked ? "1" : "0");
+      paintCard(cb);
+      updateProgress();
+    });
+  });
+  function paintCard(cb){
+    var card = cb.closest(".pcard, .spot");
+    if(!card) return;
+    card.classList.toggle("done", cb.checked);
+  }
+  memos.forEach(function(ta){
+    var key = ta.getAttribute("data-key");
+    var v = store.get(key);
+    if(v!=null) ta.value = v;
+    var t = null;
+    ta.addEventListener("input", function(){
+      clearTimeout(t);
+      t = setTimeout(function(){ store.set(key, ta.value); }, 350);
+    });
+    ta.addEventListener("blur", function(){ clearTimeout(t); store.set(key, ta.value); });
+  });
+
+  var total = checks.length;
+  function updateProgress(){
+    var done = 0;
+    checks.forEach(function(cb){ if(cb.checked) done++; });
+    var n = $("#pgN"), bar = $("#pgBar");
+    if(n) n.textContent = done;
+    if(bar) bar.style.width = (total ? (done/total*100) : 0).toFixed(0) + "%";
+  }
+  updateProgress();
+
+  /* 초기화 — 두 번 눌러 확인 */
+  var resetBtn = $("#resetBtn"), armed = false, armTimer = null;
+  resetBtn.addEventListener("click", function(){
+    if(!armed){
+      armed = true;
+      resetBtn.classList.add("armed");
+      resetBtn.textContent = "한 번 더 누르면 모두 지웁니다";
+      clearTimeout(armTimer);
+      armTimer = setTimeout(disarm, 4000);
+      return;
+    }
+    clearTimeout(armTimer);
+    store.all().forEach(function(k){ store.del(k); });
+    checks.forEach(function(cb){ cb.checked = false; paintCard(cb); });
+    memos.forEach(function(ta){ ta.value = ""; });
+    disarm();
+    updateProgress();
+  });
+  function disarm(){
+    armed = false;
+    resetBtn.classList.remove("armed");
+    resetBtn.textContent = "점검 기록 지우기";
+  }
+
+  /* ── 지금 시각 자동 선택 ──────────────── */
+  function pickNow(){
+    var d = new Date();
+    var m = d.getMonth()+1, wd = d.getDay(), h = d.getHours();
+    var season = (m>=3&&m<=5) ? "spring" : (m>=6&&m<=8) ? "summer" : (m>=9&&m<=11) ? "autumn" : "winter";
+    var lateNight = (wd===5||wd===6) && (h>=22||h<3);
+    var time;
+    if(lateNight) time = "night";
+    else if((wd===0||wd===6)) time = (h>=22||h<3) ? "night" : "weekend";
+    else if(h>=6 && h<18) time = "day";
+    else if(h>=18) time = "eve";
+    else time = "night";
+    return {season:season, time:time};
+  }
+  function stamp(){
+    var d = new Date();
+    var names = ["일","월","화","수","목","금","토"];
+    var p = function(n){ return (n<10?"0":"")+n; };
+    var txt = d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" ("+names[d.getDay()]+") "+p(d.getHours())+":"+p(d.getMinutes());
+    $("#nowStamp").textContent = "NOW " + txt;
+    $("#nowStamp").setAttribute("datetime", d.toISOString());
+  }
+
+  buildMatrix();
+  buildDist();
+  var saved = null;
+  try { saved = sessionStorage.getItem("c23.view"); } catch(e){}
+  if(saved && saved.indexOf("|")>0){
+    var parts = saved.split("|");
+    if(M[parts[0]] && M[parts[0]][parts[1]] && PLAN[parts[1]]){ cur.season = parts[0]; cur.time = parts[1]; }
+    else { cur = pickNow(); }
+  } else {
+    cur = pickNow();
+  }
+  renderDetail();
+  stamp();
+})();
+</script>
+</body>
+</html>
