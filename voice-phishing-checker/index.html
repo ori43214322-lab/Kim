@@ -221,6 +221,7 @@
     cursor:pointer;
   }
   .lastrun b{color:var(--ink);font-size:16px}
+  .lastrun[hidden]{display:none}
 
   .note{
     margin-top:22px;
@@ -543,6 +544,7 @@
   .appnav b{color:var(--ink);font-weight:700;font-size:15px}
   .appnav a{color:var(--accent);text-decoration:none;font-weight:600;border-bottom:1px solid var(--line);padding-bottom:1px}
   .appnav span{color:var(--line)}
+  body > .appnav{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
 </style>
 <!-- PWA: 홈 화면 설치 -->
 <link rel="manifest" href="/Kim/manifest.json">
