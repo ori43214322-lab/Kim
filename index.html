@@ -454,6 +454,39 @@
     .inst-how{text-align:left}
   }
 
+
+  /* ── 설치 안내 시트 ── */
+  .sheet{position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-end;justify-content:center}
+  .sheet[hidden]{display:none}
+  .sheet-bg{position:absolute;inset:0;background:rgba(4,10,18,.62);backdrop-filter:blur(2px)}
+  .sheet-card{
+    position:relative;width:100%;max-width:520px;margin:0 auto;padding:22px clamp(16px,4vw,24px) calc(22px + env(safe-area-inset-bottom));
+    background:var(--panel);border:1px solid var(--line2);border-radius:20px 20px 0 0;box-shadow:0 -18px 60px rgba(0,0,0,.5);
+    max-height:88vh;overflow:auto;
+  }
+  @media (min-width:640px){
+    .sheet{align-items:center}
+    .sheet-card{border-radius:20px;padding-bottom:22px}
+  }
+  .sheet-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);
+    background:transparent;color:var(--ink2);font-size:16px;cursor:pointer}
+  .sheet-card h2{margin:0 34px 0 0;font-size:19px;letter-spacing:-.02em;line-height:1.35}
+  .sheet-env{margin:8px 0 0;font-size:12.5px;color:var(--mut)}
+  .sheet-steps{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+  .sheet-steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;font-size:14px;line-height:1.55;color:var(--ink2)}
+  .sheet-steps b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--amber);color:var(--amber-ink);font-size:13px;font-weight:800}
+  .sheet-steps strong{color:var(--ink);font-weight:700}
+  .sheet-note{margin:14px 0 0;font-size:12.5px;line-height:1.55;color:var(--mut);background:var(--panel2);
+    border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .sheet-btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;min-height:54px;border-radius:13px;
+    background:var(--amber);color:var(--amber-ink);font-size:16.5px;font-weight:800;text-decoration:none;border:0;cursor:pointer;
+    width:100%;
+  }
+  .sheet-btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2);font-size:14.5px;min-height:48px;margin-top:10px}
+  .sheet-close{width:100%;margin-top:10px;min-height:46px;border-radius:12px;border:1px solid var(--line);background:transparent;
+    color:var(--ink2);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+
 </style>
 <!-- PWA: 홈 화면 설치 -->
 <link rel="manifest" href="/Kim/manifest.json">
@@ -533,7 +566,7 @@
       <h2 id="instTitle">📱 휴대폰 홈 화면에 ‘신창파출소’ 앱으로 설치</h2>
       <p>주소창 없이 앱처럼 전체 화면으로 열리고, 한 번 열어 두면 인터넷이 끊겨도 저장된 화면이 뜹니다.</p>
       <div class="inst-acts">
-        <button type="button" id="installBtn" class="inst-btn" hidden>지금 설치하기</button>
+        <button type="button" id="installBtn" class="inst-btn">📱 설치하기</button>
         <span class="inst-done" id="instDone" hidden>이미 앱으로 설치되어 있습니다 ✓</span>
       </div>
       <ul class="inst-how">
@@ -675,31 +708,155 @@ if ('serviceWorker' in navigator) {
   "use strict";
   var btn = document.getElementById("installBtn");
   var done = document.getElementById("instDone");
+  var sheet = document.getElementById("installSheet");
+  var sheetEnv = document.getElementById("sheetEnv");
+  var sheetSteps = document.getElementById("sheetSteps");
+  var sheetNote = document.getElementById("sheetNote");
+  var chromeOpen = document.getElementById("chromeOpen");
   var deferred = null;
-  var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
-                   navigator.standalone === true;
-  if (standalone && done) { done.hidden = false; }
+
+  var ua = navigator.userAgent || "";
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var isSamsung = /SamsungBrowser/i.test(ua);
+  var isWhale = /Whale/i.test(ua);
+  var isFirefox = /FxiOS|Firefox/i.test(ua);
+  var inApp = /KAKAOTALK|NAVER|DaumApps|Instagram|FBAN|FBAV|Line\/|Twitter|Everytime|Pickle|; wv\)/i.test(ua);
+  var isChrome = /Chrome\//.test(ua) && !/SamsungBrowser|Whale|Edg|OPR|NAVER|Daum|KAKAOTALK|Instagram|FBAN|FBAV|Line\//i.test(ua);
+  var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+
+  function step(n, html){ return "<li><b>" + n + "</b><span>" + html + "</span></li>"; }
+
+  function plan(){
+    if (isIOS) {
+      var safari = !/CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua) && !inApp;
+      if (safari) {
+        return {
+          env: "아이폰 · 사파리",
+          steps: [step(1, "화면 <strong>아래 가운데 공유 버튼</strong>(⬆️)을 누릅니다."),
+                  step(2, "목록을 내려 <strong>‘홈 화면에 추가’</strong>를 누릅니다."),
+                  step(3, "오른쪽 위 <strong>‘추가’</strong>를 누르면 홈 화면에 ‘신창파출소’가 생깁니다.")],
+          note: "아이폰은 사파리에서만 홈 화면 설치가 됩니다. 지금 사파리로 열려 있다면 그대로 따라 하세요."
+        };
+      }
+      return {
+        env: "아이폰 · 사파리 외 브라우저",
+        steps: [step(1, "이 페이지 주소를 복사합니다."),
+                step(2, "<strong>사파리</strong>를 열고 주소창에 붙여 넣어 엽니다."),
+                step(3, "아래 <strong>공유 → 홈 화면에 추가</strong>를 누릅니다.")],
+        note: "카카오톡·인스타그램 같은 앱 안에서는 설치가 안 됩니다. 꼭 사파리에서 열어 주세요."
+      };
+    }
+    if (isAndroid) {
+      if (inApp || (!isChrome && !isSamsung && !isWhale && !isFirefox)) {
+        return {
+          env: "안드로이드 · 앱 안 브라우저",
+          steps: [step(1, "아래 <strong>‘크롬에서 열기’</strong>를 누릅니다."),
+                  step(2, "크롬이 열리면 오른쪽 위 <strong>⋮</strong>를 누릅니다."),
+                  step(3, "<strong>‘앱 설치’</strong> 또는 <strong>‘홈 화면에 추가’</strong>를 누릅니다.")],
+          note: "카카오톡·네이버·인스타그램 안에서는 설치 팝업이 뜨지 않습니다. 크롬으로 한 번만 넘어가면 됩니다.",
+          chrome: true
+        };
+      }
+      if (isSamsung) {
+        return {
+          env: "안드로이드 · 삼성 인터넷",
+          steps: [step(1, "오른쪽 아래 <strong>≡ 메뉴</strong>를 누릅니다."),
+                  step(2, "<strong>‘페이지 추가’</strong> → <strong>‘홈 화면’</strong>을 누릅니다."),
+                  step(3, "<strong>‘추가’</strong>를 누르면 설치가 끝납니다.")],
+          note: "삼성 인터넷은 메뉴 위치가 브라우저 버전마다 조금 다를 수 있습니다."
+        };
+      }
+      return {
+        env: "안드로이드 · 크롬",
+        steps: [step(1, "오른쪽 위 <strong>⋮</strong>를 누릅니다."),
+                step(2, "<strong>‘앱 설치’</strong>(또는 ‘홈 화면에 추가’)를 누릅니다."),
+                step(3, "<strong>‘설치’</strong>를 누르면 홈 화면에 ‘신창파출소’가 생깁니다.")],
+        note: "설치 팝업이 떴다면 화면의 ‘설치’만 누르면 됩니다."
+      };
+    }
+    return {
+      env: "컴퓨터 브라우저",
+      steps: [step(1, "주소창 오른쪽의 <strong>설치 아이콘</strong>(모니터 ⬇)을 누릅니다."),
+              step(2, "없으면 <strong>⋮ → 캐스트, 저장 및 공유 → 앱 설치</strong>를 누릅니다."),
+              step(3, "<strong>‘설치’</strong>를 누르면 앱처럼 창이 열립니다.")],
+      note: "휴대폰에서는 같은 주소를 열고 ‘홈 화면에 추가’를 하면 됩니다."
+    };
+  }
+
+  function openSheet(){
+    var p = plan();
+    sheetEnv.textContent = p.env;
+    sheetSteps.innerHTML = p.steps.join("");
+    sheetNote.textContent = p.note;
+    if (chromeOpen) chromeOpen.hidden = !p.chrome;
+    sheet.hidden = false;
+    document.body.style.overflow = "hidden";
+    var x = sheet.querySelector(".sheet-x");
+    if (x && x.focus) x.focus();
+  }
+  function closeSheet(){
+    sheet.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  if (standalone) {
+    if (done) { done.hidden = false; }
+    if (btn) { btn.textContent = "이미 앱으로 설치되어 있습니다 ✓"; }
+  }
+
   window.addEventListener("beforeinstallprompt", function(e){
     e.preventDefault();
     deferred = e;
-    if (btn) btn.hidden = false;
     if (done) done.hidden = true;
   });
+
   if (btn) btn.addEventListener("click", function(){
-    if (!deferred) return;
-    deferred.prompt();
-    deferred.userChoice.then(function(){
+    if (standalone) { openSheet(); return; }
+    if (deferred) {
+      var d = deferred;
       deferred = null;
-      btn.hidden = true;
-      if (done) done.hidden = false;
-    });
+      d.prompt();
+      d.userChoice.then(function(){
+        if (btn) btn.hidden = true;
+        if (done) done.hidden = false;
+        if (sheet) closeSheet();
+      }).catch(function(){ openSheet(); });
+      return;
+    }
+    openSheet();
   });
+
+  if (sheet) {
+    sheet.addEventListener("click", function(ev){
+      if (ev.target && ev.target.getAttribute && ev.target.getAttribute("data-close")) closeSheet();
+    });
+    document.addEventListener("keydown", function(ev){
+      if (ev.key === "Escape" && !sheet.hidden) closeSheet();
+    });
+  }
+
   window.addEventListener("appinstalled", function(){
     deferred = null;
     if (btn) btn.hidden = true;
     if (done) done.hidden = false;
+    if (sheet) closeSheet();
   });
 })();
 </script>
+
+<div class="sheet" id="installSheet" hidden>
+  <div class="sheet-bg" data-close="1"></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <button type="button" class="sheet-x" data-close="1" aria-label="닫기">✕</button>
+    <h2 id="sheetTitle">휴대폰 홈 화면에 ‘신창파출소’ 설치</h2>
+    <p class="sheet-env" id="sheetEnv"></p>
+    <ol class="sheet-steps" id="sheetSteps"></ol>
+    <a class="sheet-btn" id="chromeOpen" hidden
+       href="intent://ori43214322-lab.github.io/Kim/#Intent;scheme=https;package=com.android.chrome;end">크롬에서 열기</a>
+    <p class="sheet-note" id="sheetNote"></p>
+    <button type="button" class="sheet-close" data-close="1">닫기</button>
+  </div>
+</div>
 </body>
 </html>

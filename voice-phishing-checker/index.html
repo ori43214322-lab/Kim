@@ -1240,30 +1240,56 @@
     if(!btn.getAttribute("data-label")) btn.setAttribute("data-label", btn.textContent);
     btn.textContent = txt;
     clearTimeout(btn._t);
-    btn._t = setTimeout(function(){ btn.textContent = btn.getAttribute("data-label"); }, 1800);
+    btn._t = setTimeout(function(){ btn.textContent = btn.getAttribute("data-label"); }, 2200);
   }
-  function fallback(t){
-    var ta = document.createElement("textarea");
-    ta.value = t; ta.setAttribute("readonly","");
-    ta.style.position="fixed"; ta.style.top="-1000px"; ta.style.opacity="0";
-    document.body.appendChild(ta); ta.select();
-    var ok = false;
-    try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
-    document.body.removeChild(ta);
-    return ok;
+  function nearest(node, sel){
+    while (node && node !== document) {
+      if (node.nodeType === 1 && node.matches && node.matches(sel)) return node;
+      node = node.parentNode;
+    }
+    return null;
   }
-  function copy(t){
-    if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(t).catch(function(){ fallback(t); });
-    } else { fallback(t); }
+  function tryCopy(t){
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = t;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "0";
+      ta.style.left = "-9999px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, t.length);
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function selectUrl(btn){
+    var host = nearest(btn, ".qr-txt") || nearest(btn, "li") || btn.parentNode;
+    var t = host ? host.querySelector("code, a") : null;
+    if (!t) return;
+    try {
+      var r = document.createRange();
+      r.selectNodeContents(t);
+      var s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+    } catch (e) {}
   }
   document.addEventListener("click", function(ev){
-    var el = ev.target;
-    while (el && el !== document && !(el.getAttribute && el.getAttribute("data-copy"))) el = el.parentNode;
-    if (!el || el === document || !el.getAttribute) return;
-    var v = el.getAttribute("data-copy"); if(!v) return;
+    var btn = nearest(ev.target, "[data-copy]");
+    if (!btn) return;
+    var v = btn.getAttribute("data-copy");
+    if (!v) return;
     ev.preventDefault();
-    copy(v); label(el, "복사했어요 ✓");
+    if (tryCopy(v)) {
+      label(btn, "복사했어요 ✓");
+    } else {
+      selectUrl(btn);
+      label(btn, "길게 눌러 복사");
+    }
   });
 })();
 </script>
