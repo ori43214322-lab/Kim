@@ -6,8 +6,8 @@
   "scope": "/Kim/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "theme_color": "#0f223d",
-  "background_color": "#0f223d",
+  "theme_color": "#FFFBF2",
+  "background_color": "#FFFBF2",
   "lang": "ko",
   "dir": "ltr",
   "icons": [

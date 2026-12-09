@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <title>파출소 3초 생활민원·안전 도우미</title>
 <style>
   :root{
@@ -359,13 +359,150 @@
 </style>
 <!-- PWA: 홈 화면 설치 -->
 <link rel="manifest" href="/Kim/manifest.json">
-<meta name="theme-color" content="#0f223d">
+<meta name="theme-color" content="#FFFBF2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="신창파출소">
 <link rel="apple-touch-icon" href="/Kim/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/Kim/icons/favicon-64.png">
+<!-- 글씨체: Pretendard Variable (데스크핑 참고) -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style id="bright-theme">
+/* ═══ 2026-12-10 밝은 톤 개편 (데스크핑 글씨체·색감 참고) ═══ */
+:root{
+  --navy:#1F261E;--navy-2:#1F261E;
+  --ivory:#FFFBF2;--paper:#FFFFFF;
+  --ink:#1F261E;--muted:#5C6656;
+  --line:#E4D9BE;
+  --amber:#FFE566;--amber-ink:#6B5800;
+  --police:#2F6BD8;--district:#0E8C77;--fire:#E2402C;--gov:#6B7280;--women:#8B5CF6;--fss:#4EB857;
+  --police-ink:#1B4FA8;--district-ink:#0B6E5D;--fire-ink:#C81E42;--gov-ink:#4B5563;--women-ink:#6D28D9;--fss-ink:#2F7A3C;
+  --shadow:0 3px 0 #1F261E;--r:16px;
+}
+html{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+body{background-color:#FFFBF2;background-image:radial-gradient(rgba(31,38,30,.07) 1.3px,transparent 1.4px);background-size:22px 22px;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+h1,h2,h3,h4{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:800;letter-spacing:-.025em}
+.masthead{background:#FFF4B8;color:#1F261E;border-bottom:2px solid #1F261E}
+.masthead::before{background:radial-gradient(120% 90% at 88% -30%,rgba(255,255,255,.92),transparent 62%),repeating-linear-gradient(90deg,rgba(31,38,30,.045) 0 1px,transparent 1px 84px)}
+.masthead::after{height:8px;background:repeating-linear-gradient(135deg,#FFE566 0 14px,#1F261E 14px 28px)}
+.brandline{color:#4A5347}
+.badge-box{border:1.5px solid #1F261E;background:#FFFFFF;color:#1F261E;font-weight:700;letter-spacing:.06em}
+.badge-box i{background:#E11D48}
+h1{color:#1F261E}
+.lede{color:#3D463A}
+.tool{background:#FFFFFF;border:2px solid #1F261E;color:#1F261E;border-radius:10px;font-weight:700}
+.tool:hover{background:#FFF4B8}
+.tool[aria-pressed="true"]{background:#1F261E;color:#FFFBF2}
+.strip{border-top:1.5px solid #E4D9BE;border-left:1.5px solid #E4D9BE}
+.strip div{background:#FFFFFF;border-right:1.5px solid #E4D9BE;border-bottom:1.5px solid #E4D9BE}
+.strip b{color:#1F261E}
+.strip span{color:#6B7466}
+.navbar{background:#FFFFFF;border-bottom:2px solid #1F261E;box-shadow:0 2px 0 rgba(31,38,30,.08)}
+.navbar button{color:#5C6656;font-weight:700;border-radius:999px}
+.navbar button.on{background:#1F261E;color:#FFFBF2;border-color:#1F261E}
+.navbar button:hover{color:#1F261E}
+.navbar button.on:hover{color:#FFFBF2}
+.kicker{color:#8A6D00}
+.sec-head{border-bottom:2px dashed #E4D9BE}
+.sec-head .sub,.hint{color:#5C6656}
+.tile{background:#FFFFFF;border:2px solid #1F261E;border-radius:14px;box-shadow:0 3px 0 #1F261E}
+.tile .ico{color:#1F261E}
+.tile:active{transform:translateY(2px);box-shadow:none}
+.tile[aria-pressed="true"]{background:#FFE566;color:#1F261E;border-color:#1F261E;box-shadow:0 3px 0 #1F261E}
+.tile[aria-pressed="true"] .ts,.tile[aria-pressed="true"] .cnt{color:#5A4E00}
+.tile[aria-pressed="true"] .ico{color:#1F261E}
+.ticket{background:#FFFFFF;border:2px solid #1F261E;border-radius:16px;box-shadow:0 3px 0 #1F261E}
+.tk-top{background:#FFE566;color:#1F261E;border-bottom:2px solid #1F261E}
+.tk-top .no{color:#6B5800}
+.tk-main .who{color:#5C6656}
+.tk-steps li::before{background:#FFE566;color:#1F261E;border:1.5px solid #1F261E}
+.tk-note{background:#FFF4B8;border-left:4px solid #F2C230;border-radius:0 10px 10px 0;color:#3D463A}
+.call-main{color:#FFFFFF;border-radius:12px;box-shadow:0 2px 0 rgba(31,38,30,.22)}
+.call-subs a{background:#FFFFFF;border:1.5px solid #C7BFA8;border-radius:999px}
+.tk-foot{border-top:2px dashed #E4D9BE;color:#6B7466}
+.tk-foot button{background:#FFFFFF;border:1.5px solid #C7BFA8;border-radius:8px;color:#5C6656}
+.tk-empty{border:2px dashed #C7BFA8;color:#6B7466}
+.chips a{background:#FFFFFF;border:1.5px solid #C7BFA8}
+.more-chips{border-top:1.5px dashed #E4D9BE}
+.more-chips p{color:#6B7466}
+.search input{background:#FFFFFF;border:2px solid #1F261E;border-radius:12px}
+.faq-item{background:#FFFFFF;border:1.5px solid #D9D0BA;border-radius:14px}
+.faq-item.open{border:2px solid #1F261E;box-shadow:0 3px 0 #1F261E}
+.faq-a .local{background:#FFF9E0;border-radius:10px}
+.faq-a .local b{color:#6B5800}
+.faq-a .acts a{border:1.5px solid #1F261E;color:#1F261E;background:#FFFFFF}
+details.qa{background:#FFFFFF;border:1.5px solid #D9D0BA;border-radius:12px}
+details.qa summary .qq{color:#6B5800}
+.stat-box{background:#FFFFFF;border:1.5px solid #D9D0BA;border-radius:12px}
+.rank-row .rl{background:#F4EEE0}
+.rank-row .rl i{background:rgba(255,201,60,.62)}
+.area-card{background:#FFFFFF;border:1.5px solid #D9D0BA;border-radius:14px}
+.area-note{border-left-color:#F2C230}
+.reset-row{border-top:1.5px dashed #E4D9BE}
+.dialbar{background:#FFFFFF;border-top:2px solid #1F261E;box-shadow:0 -2px 0 rgba(31,38,30,.06)}
+.dialbar a{border:2px solid #1F261E;border-radius:12px;color:#FFFFFF}
+.dialbar a.n112{background:#E11D48}
+.dialbar a.n119{background:#EA580C}
+footer{border-top:1.5px dashed #E4D9BE;color:#6B7466}
+.appnav{border-top:1.5px dashed #E4D9BE;color:#6B7466}
+.appnav a{border-bottom-color:#C7BFA8}
+</style>
+<style id="bright-theme-dark">
+/* 2026-12-10: '밤 화면' 선택 시에도 같은 색 체계 유지 */
+html[data-theme="dark"] body{background-color:#12160F;background-image:radial-gradient(rgba(255,255,255,.05) 1.3px,transparent 1.4px)}
+html[data-theme="dark"] .masthead{background:#1B2117;color:#F3F0E4;border-bottom-color:#4A5340}
+html[data-theme="dark"] .masthead::before{background:radial-gradient(120% 90% at 88% -30%,rgba(255,229,102,.16),transparent 62%),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 84px)}
+html[data-theme="dark"] .masthead::after{background:repeating-linear-gradient(135deg,#FFE566 0 14px,#0B0E08 14px 28px)}
+html[data-theme="dark"] .brandline{color:#B9C0AF}
+html[data-theme="dark"] h1{color:#F6F3E7}
+html[data-theme="dark"] .lede{color:#CFD5C7}
+html[data-theme="dark"] .badge-box{background:#232A1D;border-color:#55603F;color:#E9E4D2}
+html[data-theme="dark"] .tool{background:#232A1D;border-color:#55603F;color:#F2EEE0}
+html[data-theme="dark"] .tool:hover{background:#2E3626}
+html[data-theme="dark"] .tool[aria-pressed="true"]{background:#FFE566;color:#1F261E}
+html[data-theme="dark"] .strip div{background:#1B2117;border-color:#3C4632}
+html[data-theme="dark"] .strip b{color:#F6F3E7}
+html[data-theme="dark"] .strip span{color:#AEB7A2}
+html[data-theme="dark"] .navbar{background:#161B12;border-bottom-color:#4A5340;box-shadow:none}
+html[data-theme="dark"] .navbar button{color:#C2C9B7}
+html[data-theme="dark"] .navbar button.on{background:#FFE566;color:#1F261E;border-color:#FFE566}
+html[data-theme="dark"] .navbar button:hover{color:#FFE566}
+html[data-theme="dark"] .navbar button.on:hover{color:#1F261E}
+html[data-theme="dark"] .sec-head{border-bottom-color:#3C4632}
+html[data-theme="dark"] .tile{background:#1B2117;border-color:#55603F;box-shadow:0 3px 0 #0B0E08;color:#F2EEE0}
+html[data-theme="dark"] .tile .ico{color:#FFE566}
+html[data-theme="dark"] .tile[aria-pressed="true"]{background:#3A4229;color:#FFE566;border-color:#FFE566}
+html[data-theme="dark"] .tile[aria-pressed="true"] .ts,html[data-theme="dark"] .tile[aria-pressed="true"] .cnt{color:#D7D3B8}
+html[data-theme="dark"] .ticket{background:#1B2117;border-color:#55603F;box-shadow:0 3px 0 #0B0E08}
+html[data-theme="dark"] .tk-top{background:#3A4229;color:#FFE566;border-bottom-color:#55603F}
+html[data-theme="dark"] .tk-top .no{color:#FFE566}
+html[data-theme="dark"] .tk-note{background:#2A2E1C;border-left-color:#FFE566;color:#EDE9D8}
+html[data-theme="dark"] .tk-steps li::before{background:#FFE566;color:#1F261E;border-color:#FFE566}
+html[data-theme="dark"] .call-subs a{background:#232A1D;border-color:#55603F;color:#F2EEE0}
+html[data-theme="dark"] .chips a{background:#232A1D;border-color:#55603F}
+html[data-theme="dark"] .tk-foot button{background:#232A1D;border-color:#55603F;color:#C2C9B7}
+html[data-theme="dark"] .more-chips{border-top-color:#3C4632}
+html[data-theme="dark"] .search input{background:#1B2117;border-color:#55603F;color:#F2EEE0}
+html[data-theme="dark"] .faq-item{background:#1B2117;border-color:#3C4632}
+html[data-theme="dark"] .faq-item.open{border-color:#FFE566;box-shadow:0 3px 0 #0B0E08}
+html[data-theme="dark"] .faq-a .local{background:#2A2E1C}
+html[data-theme="dark"] .faq-a .local b{color:#FFE566}
+html[data-theme="dark"] .faq-a .acts a{background:#232A1D;border-color:#FFE566;color:#FFE566}
+html[data-theme="dark"] details.qa{background:#1B2117;border-color:#3C4632}
+html[data-theme="dark"] details.qa summary .qq{color:#FFE566}
+html[data-theme="dark"] .stat-box{background:#1B2117;border-color:#3C4632}
+html[data-theme="dark"] .rank-row .rl{background:#2A2E1C}
+html[data-theme="dark"] .area-card{background:#1B2117;border-color:#3C4632}
+html[data-theme="dark"] .reset-row{border-top-color:#3C4632}
+html[data-theme="dark"] .dialbar{background:#161B12;border-top-color:#FFE566;box-shadow:none}
+html[data-theme="dark"] .dialbar a{border-color:#0B0E08}
+html[data-theme="dark"] footer{border-top-color:#3C4632;color:#AEB7A2}
+html[data-theme="dark"] footer b{color:#EDE9D8}
+html[data-theme="dark"] .appnav{border-top-color:#3C4632;color:#AEB7A2}
+html[data-theme="dark"] .appnav b{color:#EDE9D8}
+</style>
 </head>
 <body>
 
@@ -843,7 +980,7 @@
   if(prefDark === "1"){ dark = true; }
   else if(prefDark === "0"){ dark = false; }
   else {
-    try{ if(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) dark = true; }catch(e){}
+    dark = false; /* 2026-12-10: 밝은 톤이 기본, '밤 화면' 버튼으로만 전환 */
   }
   function applyTheme(){
     if(dark){ root.setAttribute("data-theme","dark"); } else { root.removeAttribute("data-theme"); }

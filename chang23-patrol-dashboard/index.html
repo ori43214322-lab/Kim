@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#080c10" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#efeae0" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFFBF2">
+
 <title>창2·3동 순찰·예방 대시보드</title>
 <style>
   :root{
@@ -293,13 +293,66 @@
 </style>
 <!-- PWA: 홈 화면 설치 -->
 <link rel="manifest" href="/Kim/manifest.json">
-<meta name="theme-color" content="#0f223d">
+<meta name="theme-color" content="#FFFBF2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="신창파출소">
 <link rel="apple-touch-icon" href="/Kim/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/Kim/icons/favicon-64.png">
+<!-- 글씨체: Pretendard Variable (데스크핑 참고) -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style id="bright-theme">
+/* ═══ 2026-12-10 밝은 톤 개편 (데스크핑 글씨체·색감 참고) ═══ */
+:root{
+  color-scheme:light;
+  --bg:#FFFBF2;--panel:#FFFFFF;--panel2:#FFF7E4;
+  --line:#1F261E;--line2:#1F261E;
+  --ink:#1F261E;--ink2:#3D463A;--mut:#6B7466;
+  --amber:#A07400;--amber-bg:#FFF4B8;--amber-bg2:#FFE566;
+  --cyan:#2F6BD8;--cyan-bg:#DCEEFF;
+  --red:#E11D48;--red-bg:#FFE4E6;
+  --green:#4EB857;
+  --grid:transparent;
+  --shadow:0 3px 0 #1F261E;
+  --body:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--display:var(--body);
+  --r:16px;
+}
+body{background-color:#FFFBF2;background-image:radial-gradient(rgba(31,38,30,.07) 1.3px,transparent 1.4px);background-size:22px 22px;font-family:var(--body)}
+h1,h2,h3,h4{font-family:var(--body);font-weight:800;letter-spacing:-.025em}
+.hd{border-bottom:2px solid #1F261E}
+.hd-facts{background:#1F261E;border:2px solid #1F261E;border-radius:16px;gap:2px;overflow:hidden}
+.hf{background:#FFFFFF}
+.nowbar{background:#FFF4B8;border:1.5px dashed #C7BFA8;border-radius:12px}
+.card{background:#FFFFFF;border:2px solid #1F261E;border-radius:16px;box-shadow:0 3px 0 #1F261E}
+.kpi{background:#FFFFFF;border:1.5px solid #1F261E;border-radius:14px;box-shadow:0 2px 0 #1F261E}
+.kpi::after{background:linear-gradient(90deg,#FFE566,#FFF4B8 42%,transparent 74%);opacity:1;height:3px}
+.pcard,.spot{background:#FFFFFF;border:1.5px solid #1F261E;border-radius:14px;box-shadow:0 2px 0 #1F261E}
+.cell{background:#FFFDF6;border:1.5px solid #D9D0BA;border-radius:9px}
+.cell[data-lv="2"]{background:#FFF4B8;border-color:#E7CB63}
+.cell[data-lv="3"]{background:#FFE4E6;border-color:#F0A9B4}
+.cell[aria-pressed="true"]{border-color:#1F261E;box-shadow:inset 0 0 0 1px #1F261E;background:#FFE566}
+.track,.pbar,.prog .pbar2{background:#FFF7E4;border-color:#D9D0BA}
+.fig{border:1.5px solid #D9D0BA;background:#FFFDF6}
+.d-risk{background:#FFF4B8;border-left:3px solid #F2C230;border-radius:0 10px 10px 0}
+.sp-h .no{background:#FFE566;color:#6B5800;border-radius:6px}
+.chk input{border:1.5px solid #1F261E;background:#FFFFFF;border-radius:5px}
+.chk input:checked{background:#4EB857;border-color:#1F261E}
+.chk input:checked::after{border-color:#FFFFFF}
+textarea.memo{background:#FFFFFF;border:1.5px solid #C7BFA8;border-radius:10px}
+textarea.memo:focus{border-color:#1F261E}
+.prog{background:#FFFFFF;border:1.5px solid #D9D0BA;border-radius:12px}
+.btnb{background:#FFFFFF;border:1.5px solid #1F261E;color:#1F261E;border-radius:8px}
+.tg{border:1px solid #D9D0BA}
+.srcs{background:#E4D9BE;border:1.5px solid #D9D0BA}
+.src{background:#FFFFFF}
+details.urls{background:#FFF7E4;border:1.5px solid #D9D0BA}
+.foot{border-top:2px dashed #E4D9BE}
+.foot .tel a{border:1.5px solid #1F261E;color:#1F261E;background:#FFFFFF}
+.appnav{border-top:1.5px dashed #E4D9BE}
+.appnav a{color:#1B4FA8;border-bottom-color:#C7BFA8}
+</style>
 </head>
 <body>
 <div class="wrap">
