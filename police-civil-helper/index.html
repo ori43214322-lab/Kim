@@ -346,7 +346,65 @@
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important;scroll-behavior:auto !important}
   }
+
+  /* ── 공개 웹 주소 · QR ───────────────────────────── */
+  .qrlink{margin:16px 0 0}
+  .qrlink-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+  .qr-box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;line-height:0;
+    box-shadow:0 0 0 6px rgba(255,255,255,.55) inset}
+  .qr-box svg{display:block;width:170px;height:170px;max-width:100%}
+  .qr-txt{min-width:0}
+  .qr-kicker{margin:0;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--police)}
+  .qr-txt h2{margin:4px 0 0;font-size:clamp(17px,2.6vw,21px);line-height:1.3;letter-spacing:-.01em;color:var(--ink)}
+  .qr-url{margin:8px 0 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;
+    line-height:1.45;color:var(--muted);word-break:break-all;background:var(--ivory);border:1px dashed var(--line);
+    border-radius:8px;padding:6px 8px;-webkit-user-select:all;user-select:all}
+  .qr-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .qr-copy,.qr-open{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;
+    border-radius:9px;font-size:13.5px;font-weight:700;text-decoration:none;cursor:pointer}
+  .qr-copy{background:var(--police);color:#ffffff;border:1px solid var(--police)}
+  .qr-open{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .qr-copy:active,.qr-open:active{transform:translateY(1px)}
+  .qr-note{margin:8px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+  .qr-more{margin:10px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:12.5px}
+  .qr-more b{color:var(--ink);font-weight:700}
+  .qr-more a{color:var(--police);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
+  .qr-sep{color:var(--muted)}
+  @media (max-width:620px){
+    .qrlink-in{grid-template-columns:1fr;gap:12px;padding:14px}
+    .qr-box{justify-self:center;padding:12px}
+    .qr-box svg{width:200px;height:200px}
+    .qr-txt{text-align:center}
+    .qr-act{justify-content:center}
+    .qr-more{justify-content:center}
+    .qr-url{font-size:11.5px}
+  }
+
+  /* ── 하단 공개 주소 목록 ─────────────────────────── */
+  .qrfoot{margin:26px 0 0;padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r)}
+  .qrfoot h2{margin:0;font-size:14.5px;letter-spacing:-.01em;color:var(--ink)}
+  .qrf-lede{margin:6px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted)}
+  .qrf-list{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+  .qrf-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;
+    border-top:1px solid var(--line);padding-top:8px;font-size:12.5px}
+  .qrf-list b{grid-column:1/-1;font-size:12px;color:var(--ink);font-weight:700}
+  .qrf-list a{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;color:var(--police);
+    text-decoration:none;word-break:break-all}
+  .qrf-list em{font-style:normal;font-size:11px;color:var(--muted)}
+  .qrf-copy{justify-self:end;min-height:32px;padding:0 10px;border-radius:7px;border:1px solid var(--line);
+    background:transparent;color:var(--ink);font-size:11.5px;font-weight:700;cursor:pointer}
+
 </style>
+<!-- PWA: 홈 화면 설치 -->
+<link rel="manifest" href="/Kim/manifest.json">
+<meta name="theme-color" content="#0f223d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="신창파출소">
+<link rel="apple-touch-icon" href="/Kim/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/Kim/icons/favicon-64.png">
 </head>
 <body>
 
@@ -388,6 +446,32 @@
 </nav>
 
 <main class="wrap">
+<section class="qrlink" aria-labelledby="qrTitle">
+    <div class="qrlink-in">
+      <div class="qr-box">
+        <svg class="qr-img" viewBox="0 0 41 41" xmlns="http://www.w3.org/2000/svg" role="img" shape-rendering="crispEdges" aria-label="QR 코드: https://ori43214322-lab.github.io/Kim/police-civil-helper/"><rect width="41" height="41" fill="#fff"/><path d="M4 4h7v1H4zM15 4h5v1H15zM22 4h2v1H22zM25 4h1v1H25zM27 4h2v1H27zM30 4h7v1H30zM4 5h1v1H4zM10 5h1v1H10zM15 5h5v1H15zM21 5h2v1H21zM25 5h1v1H25zM27 5h2v1H27zM30 5h1v1H30zM36 5h1v1H36zM4 6h1v1H4zM6 6h3v1H6zM10 6h1v1H10zM13 6h1v1H13zM17 6h1v1H17zM21 6h1v1H21zM24 6h1v1H24zM28 6h1v1H28zM30 6h1v1H30zM32 6h3v1H32zM36 6h1v1H36zM4 7h1v1H4zM6 7h3v1H6zM10 7h1v1H10zM13 7h1v1H13zM16 7h5v1H16zM22 7h1v1H22zM26 7h2v1H26zM30 7h1v1H30zM32 7h3v1H32zM36 7h1v1H36zM4 8h1v1H4zM6 8h3v1H6zM10 8h1v1H10zM13 8h1v1H13zM17 8h2v1H17zM22 8h1v1H22zM27 8h2v1H27zM30 8h1v1H30zM32 8h3v1H32zM36 8h1v1H36zM4 9h1v1H4zM10 9h1v1H10zM12 9h1v1H12zM14 9h2v1H14zM18 9h3v1H18zM23 9h2v1H23zM28 9h1v1H28zM30 9h1v1H30zM36 9h1v1H36zM4 10h7v1H4zM12 10h1v1H12zM14 10h1v1H14zM16 10h1v1H16zM18 10h1v1H18zM20 10h1v1H20zM22 10h1v1H22zM24 10h1v1H24zM26 10h1v1H26zM28 10h1v1H28zM30 10h7v1H30zM13 11h2v1H13zM19 11h4v1H19zM25 11h4v1H25zM4 12h1v1H4zM7 12h1v1H7zM9 12h2v1H9zM12 12h3v1H12zM17 12h1v1H17zM23 12h1v1H23zM25 12h3v1H25zM29 12h1v1H29zM31 12h1v1H31zM4 13h1v1H4zM8 13h1v1H8zM13 13h1v1H13zM15 13h1v1H15zM17 13h1v1H17zM20 13h1v1H20zM24 13h3v1H24zM29 13h3v1H29zM35 13h2v1H35zM7 14h1v1H7zM10 14h3v1H10zM17 14h2v1H17zM23 14h1v1H23zM25 14h1v1H25zM28 14h5v1H28zM34 14h3v1H34zM5 15h1v1H5zM7 15h2v1H7zM14 15h2v1H14zM17 15h1v1H17zM19 15h1v1H19zM23 15h1v1H23zM25 15h2v1H25zM28 15h3v1H28zM32 15h2v1H32zM5 16h1v1H5zM7 16h7v1H7zM15 16h1v1H15zM18 16h4v1H18zM23 16h3v1H23zM28 16h4v1H28zM33 16h1v1H33zM35 16h1v1H35zM8 17h1v1H8zM11 17h2v1H11zM15 17h5v1H15zM21 17h6v1H21zM28 17h1v1H28zM30 17h1v1H30zM32 17h1v1H32zM34 17h3v1H34zM5 18h3v1H5zM10 18h1v1H10zM12 18h2v1H12zM15 18h3v1H15zM19 18h2v1H19zM22 18h1v1H22zM24 18h1v1H24zM26 18h2v1H26zM29 18h3v1H29zM35 18h1v1H35zM6 19h1v1H6zM11 19h6v1H11zM18 19h1v1H18zM20 19h2v1H20zM23 19h4v1H23zM30 19h1v1H30zM32 19h1v1H32zM35 19h1v1H35zM6 20h3v1H6zM10 20h1v1H10zM13 20h2v1H13zM16 20h1v1H16zM18 20h2v1H18zM21 20h2v1H21zM24 20h2v1H24zM30 20h1v1H30zM32 20h1v1H32zM34 20h2v1H34zM4 21h3v1H4zM9 21h1v1H9zM11 21h1v1H11zM14 21h1v1H14zM16 21h1v1H16zM20 21h1v1H20zM24 21h1v1H24zM26 21h2v1H26zM29 21h1v1H29zM31 21h1v1H31zM33 21h1v1H33zM35 21h1v1H35zM4 22h1v1H4zM7 22h1v1H7zM9 22h3v1H9zM13 22h1v1H13zM16 22h3v1H16zM20 22h1v1H20zM22 22h1v1H22zM24 22h1v1H24zM26 22h1v1H26zM29 22h1v1H29zM34 22h3v1H34zM7 23h2v1H7zM13 23h2v1H13zM17 23h3v1H17zM21 23h1v1H21zM23 23h1v1H23zM25 23h1v1H25zM27 23h1v1H27zM29 23h3v1H29zM35 23h1v1H35zM5 24h2v1H5zM8 24h3v1H8zM14 24h1v1H14zM17 24h2v1H17zM20 24h1v1H20zM25 24h1v1H25zM28 24h2v1H28zM36 24h1v1H36zM6 25h3v1H6zM12 25h2v1H12zM16 25h1v1H16zM18 25h2v1H18zM25 25h2v1H25zM28 25h4v1H28zM33 25h4v1H33zM4 26h3v1H4zM8 26h4v1H8zM13 26h2v1H13zM16 26h2v1H16zM20 26h2v1H20zM23 26h2v1H23zM26 26h1v1H26zM31 26h1v1H31zM33 26h1v1H33zM36 26h1v1H36zM5 27h1v1H5zM7 27h1v1H7zM9 27h1v1H9zM15 27h2v1H15zM18 27h1v1H18zM20 27h1v1H20zM23 27h1v1H23zM25 27h1v1H25zM32 27h2v1H32zM35 27h1v1H35zM4 28h1v1H4zM7 28h1v1H7zM10 28h2v1H10zM14 28h6v1H14zM21 28h1v1H21zM23 28h1v1H23zM25 28h8v1H25zM12 29h2v1H12zM17 29h2v1H17zM21 29h1v1H21zM23 29h1v1H23zM25 29h1v1H25zM27 29h2v1H27zM32 29h2v1H32zM36 29h1v1H36zM4 30h7v1H4zM14 30h2v1H14zM18 30h1v1H18zM21 30h1v1H21zM25 30h1v1H25zM28 30h1v1H28zM30 30h1v1H30zM32 30h4v1H32zM4 31h1v1H4zM10 31h1v1H10zM12 31h1v1H12zM16 31h2v1H16zM19 31h1v1H19zM21 31h2v1H21zM25 31h1v1H25zM28 31h1v1H28zM32 31h1v1H32zM35 31h2v1H35zM4 32h1v1H4zM6 32h3v1H6zM10 32h1v1H10zM14 32h2v1H14zM18 32h2v1H18zM21 32h1v1H21zM23 32h4v1H23zM28 32h6v1H28zM4 33h1v1H4zM6 33h3v1H6zM10 33h1v1H10zM12 33h1v1H12zM14 33h2v1H14zM22 33h1v1H22zM25 33h1v1H25zM28 33h1v1H28zM30 33h1v1H30zM32 33h1v1H32zM34 33h1v1H34zM4 34h1v1H4zM6 34h3v1H6zM10 34h1v1H10zM14 34h5v1H14zM20 34h2v1H20zM25 34h2v1H25zM28 34h2v1H28zM32 34h3v1H32zM36 34h1v1H36zM4 35h1v1H4zM10 35h1v1H10zM13 35h1v1H13zM18 35h1v1H18zM20 35h3v1H20zM25 35h1v1H25zM27 35h4v1H27zM4 36h7v1H4zM12 36h1v1H12zM14 36h3v1H14zM18 36h1v1H18zM20 36h1v1H20zM23 36h4v1H23zM28 36h1v1H28zM32 36h2v1H32zM35 36h1v1H35z" fill="#0b1420"/></svg>
+      </div>
+      <div class="qr-txt">
+        <p class="qr-kicker">공개 웹 주소 · 휴대폰 카메라로 스캔</p>
+        <h2 id="qrTitle">QR을 찍으면 이 앱이 바로 열립니다</h2>
+        <p class="qr-url"><code>https://ori43214322-lab.github.io/Kim/police-civil-helper/</code></p>
+        <div class="qr-act">
+          <button type="button" class="qr-copy" data-copy="https://ori43214322-lab.github.io/Kim/police-civil-helper/">주소 복사</button>
+          <a class="qr-open" href="https://ori43214322-lab.github.io/Kim/police-civil-helper/">웹에서 열기</a>
+        </div>
+        <p class="qr-note">설치 없이 브라우저에서 열리고, QR을 찍은 기기에서도 같은 화면을 씁니다. 기록은 그 기기 브라우저에만 남습니다.</p>
+        <nav class="qr-more" aria-label="신창파출소 AI 안전 웹앱 3종 바로가기">
+          <b>신창파출소 AI 치안 웹앱 3종</b>
+          <a href="https://ori43214322-lab.github.io/Kim/">메인 포털</a>
+        <span class="qr-sep" aria-hidden="true">·</span>
+        <a href="https://ori43214322-lab.github.io/Kim/voice-phishing-checker/">② 어르신 보이스피싱 30초 판별기</a>
+        <span class="qr-sep" aria-hidden="true">·</span>
+        <a href="https://ori43214322-lab.github.io/Kim/chang23-patrol-dashboard/">③ 창2·3동 순찰·예방 대시보드</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
 
   <!-- 1. 관할 구분기 -->
   <section id="finder" aria-labelledby="hFinder">
@@ -461,7 +545,7 @@
       </div>
     </div>
     <div class="reset-row">
-      <p>기록은 이 기기의 피클 앱에만 저장됩니다. 통계를 새로 시작할 때만 지우세요.</p>
+      <p>기록은 현재 기기 브라우저에만 저장됩니다. 통계를 새로 시작할 때만 지우세요.</p>
       <button type="button" id="btnReset">기록 지우기</button>
     </div>
   </section>
@@ -498,6 +582,16 @@
       </div>
     </div>
   </section>
+<section class="qrfoot" aria-labelledby="qfTitle">
+  <h2 id="qfTitle">신창파출소 AI 치안 웹앱 3종 · 공개 웹 주소</h2>
+  <p class="qrf-lede">휴대폰 카메라로 위 QR을 찍거나, 주소를 눌러 바로 열 수 있습니다. 설치 없이 브라우저에서 동작합니다.</p>
+  <ul class="qrf-list">
+    <li><b>메인 포털</b><a href="https://ori43214322-lab.github.io/Kim/">https://ori43214322-lab.github.io/Kim/</a><button type="button" class="qrf-copy" data-copy="https://ori43214322-lab.github.io/Kim/" aria-label="메인 포털 주소 복사">복사</button></li>
+    <li><b>① 파출소 3초 생활민원·안전 도우미</b><a href="https://ori43214322-lab.github.io/Kim/police-civil-helper/">https://ori43214322-lab.github.io/Kim/police-civil-helper/</a> <em>이 화면</em><button type="button" class="qrf-copy" data-copy="https://ori43214322-lab.github.io/Kim/police-civil-helper/" aria-label="① 파출소 3초 생활민원·안전 도우미 주소 복사">복사</button></li>
+    <li><b>② 어르신 보이스피싱 30초 판별기</b><a href="https://ori43214322-lab.github.io/Kim/voice-phishing-checker/">https://ori43214322-lab.github.io/Kim/voice-phishing-checker/</a><button type="button" class="qrf-copy" data-copy="https://ori43214322-lab.github.io/Kim/voice-phishing-checker/" aria-label="② 어르신 보이스피싱 30초 판별기 주소 복사">복사</button></li>
+    <li><b>③ 창2·3동 순찰·예방 대시보드</b><a href="https://ori43214322-lab.github.io/Kim/chang23-patrol-dashboard/">https://ori43214322-lab.github.io/Kim/chang23-patrol-dashboard/</a><button type="button" class="qrf-copy" data-copy="https://ori43214322-lab.github.io/Kim/chang23-patrol-dashboard/" aria-label="③ 창2·3동 순찰·예방 대시보드 주소 복사">복사</button></li>
+  </ul>
+</section>
 </main>
 
 <footer>
@@ -1178,6 +1272,47 @@
   renderStats();
   onScroll();
 })();
+</script>
+<script>
+(function(){
+  "use strict";
+  function label(btn, txt){
+    if(!btn.getAttribute("data-label")) btn.setAttribute("data-label", btn.textContent);
+    btn.textContent = txt;
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function(){ btn.textContent = btn.getAttribute("data-label"); }, 1800);
+  }
+  function fallback(t){
+    var ta = document.createElement("textarea");
+    ta.value = t; ta.setAttribute("readonly","");
+    ta.style.position="fixed"; ta.style.top="-1000px"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copy(t){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).catch(function(){ fallback(t); });
+    } else { fallback(t); }
+  }
+  document.addEventListener("click", function(ev){
+    var el = ev.target;
+    while (el && el !== document && !(el.getAttribute && el.getAttribute("data-copy"))) el = el.parentNode;
+    if (!el || el === document || !el.getAttribute) return;
+    var v = el.getAttribute("data-copy"); if(!v) return;
+    ev.preventDefault();
+    copy(v); label(el, "복사했어요 ✓");
+  });
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/Kim/sw.js', { scope: '/Kim/' }).catch(function () {});
+  });
+}
 </script>
 </body>
 </html>

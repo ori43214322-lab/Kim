@@ -1,0 +1,27 @@
+{
+  "name": "신창파출소 AI 치안·민원 도우미",
+  "short_name": "신창파출소",
+  "description": "신창파출소(서울 도봉구 창2·3동) 현장용 AI 웹앱 3종 — 생활민원·안전 도우미, 보이스피싱 30초 판별기, 창2·3동 순찰·예방 대시보드.",
+  "start_url": "/Kim/",
+  "scope": "/Kim/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0f223d",
+  "background_color": "#0f223d",
+  "lang": "ko",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "/Kim/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/Kim/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
