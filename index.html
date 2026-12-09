@@ -597,6 +597,20 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
+
+<div class="sheet" id="installSheet" hidden>
+  <div class="sheet-bg" data-close="1"></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <button type="button" class="sheet-x" data-close="1" aria-label="닫기">✕</button>
+    <h2 id="sheetTitle">휴대폰 홈 화면에 ‘신창파출소’ 설치</h2>
+    <p class="sheet-env" id="sheetEnv"></p>
+    <ol class="sheet-steps" id="sheetSteps"></ol>
+    <a class="sheet-btn" id="chromeOpen" hidden
+       href="intent://ori43214322-lab.github.io/Kim/#Intent;scheme=https;package=com.android.chrome;end">크롬에서 열기</a>
+    <p class="sheet-note" id="sheetNote"></p>
+    <button type="button" class="sheet-close" data-close="1">닫기</button>
+  </div>
+</div>
 <script>
 (function(){
   "use strict";
@@ -738,19 +752,5 @@ if ('serviceWorker' in navigator) {
   });
 })();
 </script>
-
-<div class="sheet" id="installSheet" hidden>
-  <div class="sheet-bg" data-close="1"></div>
-  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-    <button type="button" class="sheet-x" data-close="1" aria-label="닫기">✕</button>
-    <h2 id="sheetTitle">휴대폰 홈 화면에 ‘신창파출소’ 설치</h2>
-    <p class="sheet-env" id="sheetEnv"></p>
-    <ol class="sheet-steps" id="sheetSteps"></ol>
-    <a class="sheet-btn" id="chromeOpen" hidden
-       href="intent://ori43214322-lab.github.io/Kim/#Intent;scheme=https;package=com.android.chrome;end">크롬에서 열기</a>
-    <p class="sheet-note" id="sheetNote"></p>
-    <button type="button" class="sheet-close" data-close="1">닫기</button>
-  </div>
-</div>
 </body>
 </html>
