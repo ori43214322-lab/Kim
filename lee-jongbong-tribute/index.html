@@ -335,7 +335,7 @@
         <div class="o-sub">서른일곱 해, 푸른 제복의 시간</div>
         <div class="o-seal"><i></i><span>利民爲本</span><i></i></div>
         <button class="playbtn" id="start" type="button">▶ 헌정 뮤직비디오 재생</button>
-        <div class="o-note">2분 35초 · 소리를 켜고 봐 주세요</div>
+        <div class="o-note">2분 34초 · 소리를 켜고 봐 주세요</div>
       </div>
 
       <div class="climax" id="climax" aria-hidden="true">
@@ -376,7 +376,7 @@
       <div class="seek" id="seek" role="slider" aria-label="재생 위치" aria-valuemin="0" aria-valuemax="155" aria-valuenow="0" tabindex="0">
         <div class="track"><div class="fill" id="fill"></div><div class="knob" id="knob"></div></div>
       </div>
-      <span class="time" id="time">0:00 / 2:35</span>
+      <span class="time" id="time">0:00 / 2:34</span>
       <button class="cbtn" id="mute" type="button" aria-label="소리 끄기">🔊</button>
     </div>
 
@@ -645,7 +645,7 @@
     if (li !== curLyric) setLyric(li);
     if (started) opening.classList.add('hide');
     climax.classList.toggle('on', t >= 112.5 && t < 145.2);
-    var endish = (t >= 145.2) || audio.ended;
+    var endish = audio.ended || (dur && t >= dur - 0.8);
     final.classList.toggle('on', !!endish);
   }
 
