@@ -78,7 +78,8 @@
       rgba(4,7,12,.62) 0%, rgba(4,7,12,.18) 20%, rgba(4,7,12,0) 40%,
       rgba(4,7,12,.10) 58%, rgba(4,7,12,.80) 86%, rgba(4,7,12,.94) 100%);
   }
-  .top{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;gap:7px;align-items:center;padding:13px 14px;flex-wrap:wrap}
+  .top{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;gap:7px;align-items:center;padding:13px 14px;flex-wrap:wrap;transition:opacity .8s ease}
+  .top.dim{opacity:0}
   .chip{
     font-size:11.5px;line-height:1.5;letter-spacing:.03em;color:#f7ead0;
     background:rgba(6,9,14,.56);border:1px solid rgba(216,178,94,.4);
@@ -536,7 +537,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var stage = $('stage'), slidesEl = $('slides'), audio = $('song');
   var opening = $('opening'), climax = $('climax'), final = $('final');
-  var eraChip = $('eraChip'), aiChip = $('aiChip');
+  var eraChip = $('eraChip'), aiChip = $('aiChip'), topBar = document.querySelector('.top');
   var capEra = $('capEra'), capQuote = $('capQuote');
   var fill = $('fill'), knob = $('knob'), timeEl = $('time'), seek = $('seek');
   var ppBtn = $('pp'), muteBtn = $('mute'), journeyEl = $('journey');
@@ -663,6 +664,7 @@
     if (li !== curLyric) setLyric(li);
     if (started) opening.classList.add('hide');
     climax.classList.toggle('on', t >= 112.5 && t < 145.2);
+    if (topBar) topBar.classList.toggle('dim', t >= 112.5 && t < 145.2);
     var endish = audio.ended || (dur && t >= dur - 0.8);
     final.classList.toggle('on', !!endish);
   }
