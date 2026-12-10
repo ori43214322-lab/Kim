@@ -226,18 +226,29 @@
   .app.a3{--accent:var(--green)}
   .app.a4{--accent:var(--rose,var(--amber))}
 
-  .app-top{
+  /* ── 카드 상단: 왼쪽 아이콘 + 바로 앞 번호 배지·제목 ── */
+  .app-head{
     display:flex;
     align-items:center;
-    gap:12px;
-    padding:clamp(16px,3vw,20px) clamp(16px,3vw,20px) 0;
+    gap:clamp(11px,1.6vw,14px);
+    margin:clamp(18px,2.4vw,21px) clamp(16px,3vw,20px) 0;
+  }
+  .app .app-head h3{
+    flex:1 1 auto;
+    min-width:0;
+    margin:0;
+    font-size:clamp(18.5px,2.7vw,20.5px);
+    line-height:1.34;
+    text-wrap:pretty;
+    overflow-wrap:anywhere;
   }
   .ico{
     flex:0 0 auto;
-    width:46px;height:46px;
+    width:48px;height:48px;
     display:grid;place-items:center;
-    font-size:23px;
-    border-radius:13px;
+    font-size:24px;
+    line-height:1;
+    border-radius:14px;
     background:var(--soft,var(--amber-soft));
     border:1px solid var(--line);
   }
@@ -262,17 +273,17 @@
     font-weight:800;
   }
   .app p.desc{
-    margin:8px clamp(16px,3vw,20px) 0;
+    margin:10px clamp(16px,3vw,20px) 0;
     color:var(--ink2);
     font-size:15.5px;
     line-height:1.68;
   }
   .feat{
-    margin:14px clamp(16px,3vw,20px) 0;
+    margin:15px clamp(16px,3vw,20px) 0;
     padding:0;
     list-style:none;
     display:grid;
-    gap:9px;
+    gap:10px;
     font-size:14.5px;
     color:var(--ink2);
     line-height:1.6;
@@ -318,7 +329,7 @@
   .app .open:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
   .app .open .arw{font-family:var(--mono);font-size:17px;line-height:1}
   .app .path{
-    margin:0 clamp(16px,3vw,20px) clamp(16px,3vw,20px);
+    margin:9px clamp(16px,3vw,20px) clamp(15px,2.6vw,18px);
     font-family:var(--mono);
     font-size:12.5px;
     color:var(--mut);
@@ -401,6 +412,11 @@
     .install h2{font-size:12.5px}
     .install h2 span{display:none}
     .inst-btn{min-height:34px;padding:0 11px;font-size:12.5px}
+    .app-head{gap:11px}
+    .app .ico{width:44px;height:44px;font-size:22px;border-radius:13px}
+    .app .app-head h3{font-size:18.5px;line-height:1.32}
+    .app p.desc{font-size:15px;line-height:1.64}
+    .feat{font-size:14px;line-height:1.58}
   }
 
 
@@ -512,10 +528,10 @@ h1 em{color:#1E293B;background:#E7D7A8;border-radius:6px;padding:1px 8px;box-dec
   grid-template-columns:auto minmax(0,1fr);
   grid-template-areas:"ico txt" "btn btn";
   align-items:center;
-  column-gap:12px;
-  padding:13px 15px;
+  column-gap:13px;
+  padding:14px 16px;
 }
-.app.a5 .ico{grid-area:ico;width:38px;height:38px;font-size:19px;border-radius:11px}
+.app.a5 .ico{grid-area:ico;width:40px;height:40px;font-size:20px;border-radius:12px}
 .app.a5 .a5-txt{grid-area:txt;min-width:0}
 .app.a5 h3{margin:0;font-size:17px;line-height:1.35}
 .app.a5 .a5-no{
@@ -536,9 +552,9 @@ h1 em{color:#1E293B;background:#E7D7A8;border-radius:6px;padding:1px 8px;box-dec
     grid-template-columns:auto minmax(0,1fr) auto;
     grid-template-areas:"ico txt btn";
     column-gap:16px;
-    padding:14px 20px;
+    padding:15px 20px;
   }
-  .app.a5 .ico{width:42px;height:42px;font-size:20px}
+  .app.a5 .ico{width:44px;height:44px;font-size:21px}
   .app.a5 h3{font-size:17.5px}
   .app.a5 p.desc{
     margin-top:3px;font-size:13.5px;
@@ -608,10 +624,10 @@ footer a{color:#1E293B;border-bottom-color:#AEB9C6}
   <main class="apps">
 
     <article class="app a1">
-      <div class="app-top">
+      <div class="app-head">
         <div class="ico" aria-hidden="true">☎️</div>
+        <h3><span class="card-no">01</span>파출소 3초 생활민원·안전 도우미</h3>
       </div>
-      <h3><span class="card-no">01</span>파출소 3초 생활민원·안전 도우미</h3>
       <p class="desc">전화를 받자마자 "어디를 어떻게 넘겨야 하나" 판단이 서도록, 관할 구분과 담당 기관 번호를 3초 안에 찾아 줍니다.</p>
       <ul class="feat">
         <li>3초 관할 구분기 — 창2·3동인지, 어느 부서로 넘길지</li>
@@ -623,10 +639,10 @@ footer a{color:#1E293B;border-bottom-color:#AEB9C6}
     </article>
 
     <article class="app a2">
-      <div class="app-top">
+      <div class="app-head">
         <div class="ico" aria-hidden="true">🛡️</div>
+        <h3><span class="card-no">02</span>어르신 보이스피싱·스캠 30초 판별기</h3>
       </div>
-      <h3><span class="card-no">02</span>어르신 보이스피싱·스캠 30초 판별기</h3>
       <p class="desc">어르신이 혼자서도 4문항만 누르면 지금 상황이 위험한지 30초 안에 신호등으로 알려 주고, 할 일을 1·2·3으로 보여 줍니다.</p>
       <ul class="feat">
         <li>초대형 버튼 4문항 → 🔴 고위험 / 🟠 주의 / 🟢 예방</li>
@@ -638,10 +654,10 @@ footer a{color:#1E293B;border-bottom-color:#AEB9C6}
     </article>
 
     <article class="app a3">
-      <div class="app-top">
+      <div class="app-head">
         <div class="ico" aria-hidden="true">🗺️</div>
+        <h3><span class="card-no">03</span>창2·3동 순찰·예방 대시보드</h3>
       </div>
-      <h3><span class="card-no">03</span>창2·3동 순찰·예방 대시보드</h3>
       <p class="desc">오늘 날짜와 지금 시각을 넣으면 이번 계절·요일·시간대에 무엇을 어디서 봐야 하는지 바로 짚어 주는 근무 전 브리핑 보드입니다.</p>
       <ul class="feat">
         <li>4×4 계절×시간대 상황판 — 집중 순찰 포인트 자동 전환</li>
@@ -653,10 +669,10 @@ footer a{color:#1E293B;border-bottom-color:#AEB9C6}
     </article>
 
     <article class="app a4">
-      <div class="app-top">
+      <div class="app-head">
         <div class="ico" aria-hidden="true">📸</div>
+        <h3><span class="card-no">04</span>파출소장 활약상</h3>
       </div>
-      <h3><span class="card-no">04</span>파출소장 활약상</h3>
       <p class="desc">비 오는 등굣길 학교앞부터 창2동 통장 회의·치안 간담회, 신창시장·창동골목시장 야간 합동순찰까지 — 파출소장이 직접 뛴 현장 사진 8장을 슬라이드로 봅니다.</p>
       <ul class="feat">
         <li>큰 사진 슬라이드 — 쓸어 넘기기·화살표·자동 넘김</li>
