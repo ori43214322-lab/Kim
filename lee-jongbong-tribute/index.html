@@ -65,6 +65,12 @@
     opacity:0;transition:opacity 1.15s ease;transform-origin:50% 45%;
   }
   .slide.on{opacity:1}
+  .bgslide{
+    z-index:0;background-size:cover;background-position:50% 50%;
+    filter:blur(26px) brightness(.42) saturate(.85);transform:scale(1.18);
+  }
+  .photo{z-index:1}
+  .photo.contain{filter:drop-shadow(0 18px 40px rgba(0,0,0,.65))}
   @keyframes kb{from{transform:scale(1.015)}to{transform:scale(1.085)}}
   .scrim{
     position:absolute;inset:0;pointer-events:none;
@@ -476,10 +482,10 @@
     { t: 38.9,  img: IMG + 'sinchang_patrol_dusk.jpg', pos: '50% 38%', ai: true,
       era: '신창파출소 1팀장 · 골목의 시간',
       quote: '해가 지면 더 또렷해지는 골목이 있었습니다. 그 곁에 늘 이종봉 팀장이 서 있었습니다.' },
-    { t: 63.8,  img: IMG + 'cafe_smile.jpg', pos: '42% 42%', ai: false,
+    { t: 63.8,  img: IMG + 'cafe_terrace.jpg', pos: '44% 52%', ai: false,
       era: '제복 밖의 얼굴 · 쉼표 같은 오후',
       quote: '사람을 편하게 만드는 그 웃음이, 사실은 그의 가장 오랜 경력이었습니다.' },
-    { t: 82.6,  img: IMG + 'plaque_portrait.jpg', pos: '50% 24%', ai: false,
+    { t: 82.6,  img: IMG + 'plaque_portrait.jpg', pos: '50% 50%', ai: false, fit: 'contain',
       era: '2026.12.31 · 쌍문파출소 소장',
       quote: '마지막 근무를 마치고 받아 든 감사패와 황금열쇠. 서른일곱 해의 무게가 두 손 안에 다 들어왔습니다.' },
     { t: 102.0, img: IMG + 'party_group.jpg', pos: '50% 44%', ai: false,
@@ -494,7 +500,7 @@
     { t: 134.0, img: IMG + 'party_laugh.jpg', pos: '50% 34%', ai: false,
       era: '웃음으로 남은 마지막 근무',
       quote: '서른일곱 해를 지켜낸 사람의 마지막 날이, 이렇게 환했습니다.' },
-    { t: 146.0, img: IMG + 'plaque_portrait.jpg', pos: '50% 22%', ai: false,
+    { t: 146.0, img: IMG + 'plaque_portrait.jpg', pos: '50% 50%', ai: false, fit: 'contain',
       era: '2026.12.31 · 정년퇴임',
       quote: '이제는 골목이, 후배들이, 우리가 당신을 지켜드릴 차례입니다.' }
   ];
@@ -536,15 +542,19 @@
   var imgEls = {}, curScene = -1, curLyric = -2, lyTop = 0;
   var dur = 154.8, started = false, rafOn = false, seeking = false;
 
-  /* 슬라이드 이미지 준비 */
+  /* 슬라이드 이미지 준비 (사진 + 흐림 배경) */
   SCENES.forEach(function (s) {
     if (imgEls[s.img]) return;
+    var bg = document.createElement('div');
+    bg.className = 'slide bgslide';
+    bg.style.backgroundImage = 'url("' + s.img + '")';
     var im = new Image();
-    im.className = 'slide';
+    im.className = 'slide photo';
     im.src = s.img;
     im.alt = '';
+    slidesEl.appendChild(bg);
     slidesEl.appendChild(im);
-    imgEls[s.img] = im;
+    imgEls[s.img] = { bg: bg, img: im };
   });
 
   /* 시대 이동 칩 */
@@ -588,16 +598,21 @@
 
   function applyScene(i) {
     var s = SCENES[i];
+    var contain = (s.fit === 'contain');
     Object.keys(imgEls).forEach(function (key) {
-      var el = imgEls[key];
-      if (key === s.img) {
-        el.style.objectPosition = s.pos || '50% 50%';
-        el.classList.add('on');
-        el.style.animation = 'none';
-        void el.offsetWidth;
-        el.style.animation = 'kb ' + (sceneDur(i) + 3).toFixed(1) + 's linear forwards';
-      } else {
-        el.classList.remove('on');
+      var o = imgEls[key];
+      var on = (key === s.img);
+      o.bg.classList.toggle('on', on && contain);
+      o.img.classList.toggle('on', on);
+      if (on) {
+        o.img.classList.toggle('contain', contain);
+        o.img.style.objectFit = contain ? 'contain' : 'cover';
+        o.img.style.objectPosition = s.pos || '50% 50%';
+        o.img.style.animation = 'none';
+        void o.img.offsetWidth;
+        if (!contain) {
+          o.img.style.animation = 'kb ' + (sceneDur(i) + 3).toFixed(1) + 's linear forwards';
+        }
       }
     });
     eraChip.textContent = s.era;
