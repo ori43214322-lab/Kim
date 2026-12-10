@@ -1,5 +1,5 @@
 /* 신창파출소 AI 치안 웹앱 · 오프라인 캐시 */
-const CACHE = 'sinchang-v8';
+const CACHE = 'sinchang-v9';
 const BASE = '/Kim/';
 const PAGES = [
   BASE,
