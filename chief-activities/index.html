@@ -177,7 +177,16 @@
     border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:5px 13px}
 
   @media (min-width:820px){
-    .stage{aspect-ratio:16/10}
+    .viewer{
+      display:grid;
+      grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);
+      grid-template-areas:"stage cap" "thumbs thumbs";
+    }
+    .stage{grid-area:stage;aspect-ratio:auto;height:clamp(430px,66vh,640px)}
+    .caption{grid-area:cap;border-top:0;border-left:1.5px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+    .thumbs{grid-area:thumbs;grid-auto-columns:1fr}
+    .thumbs .thumb{aspect-ratio:1/1}
+    .thumbs .thumb img{object-fit:cover}
   }
   @media (max-width:520px){
     .qbtn{flex:1 1 46%;justify-content:center;min-height:54px;font-size:16px;padding:0 12px}
