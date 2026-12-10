@@ -491,7 +491,14 @@ h1 em{color:#1E293B;background:#E7D7A8;border-radius:6px;padding:1px 8px;box-dec
 .ico{background:#EFF1EC;border:1.5px solid #CBD5E1;border-radius:12px}
 .app.a1 .ico{background:#F2EBD8}.app.a2 .ico{background:#E3EAF3}.app.a3 .ico{background:#E4EDE6}.app.a4 .ico{background:#F1E4DF}.app.a5 .ico{background:#EFEAE3}
 .no{font-family:var(--body);font-weight:700;color:#5B6874}
-.app h3{font-weight:800;color:#1E293B}
+.app h3{font-weight:800;color:#1E293B;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 9px}
+/* ── 01~05 제목 앞 번호 배지 ── */
+.card-no{
+  flex:0 0 auto;display:inline-block;margin:0;padding:1px 8px;border-radius:999px;
+  background:#EFF1EC;border:1.5px solid #CBD5E1;color:#5B6874;
+  font-family:var(--body);font-size:12.5px;font-weight:800;letter-spacing:.02em;line-height:1.55;
+  font-variant-numeric:tabular-nums;
+}
 .app p.desc,.feat{color:#3F4B58}
 .feat li::before{background:#8A97A4;opacity:1}
 .app .open{background:#4E7A5F;color:#F8F9F6;border:1.5px solid #3E644C;border-radius:12px;box-shadow:0 8px 16px -12px rgba(30,41,59,.7);font-weight:800}
@@ -603,9 +610,8 @@ footer a{color:#1E293B;border-bottom-color:#AEB9C6}
     <article class="app a1">
       <div class="app-top">
         <div class="ico" aria-hidden="true">☎️</div>
-        <span class="no">01</span>
       </div>
-      <h3>파출소 3초 생활민원·안전 도우미</h3>
+      <h3><span class="card-no">01</span>파출소 3초 생활민원·안전 도우미</h3>
       <p class="desc">전화를 받자마자 "어디를 어떻게 넘겨야 하나" 판단이 서도록, 관할 구분과 담당 기관 번호를 3초 안에 찾아 줍니다.</p>
       <ul class="feat">
         <li>3초 관할 구분기 — 창2·3동인지, 어느 부서로 넘길지</li>
@@ -619,9 +625,8 @@ footer a{color:#1E293B;border-bottom-color:#AEB9C6}
     <article class="app a2">
       <div class="app-top">
         <div class="ico" aria-hidden="true">🛡️</div>
-        <span class="no">02</span>
       </div>
-      <h3>어르신 보이스피싱·스캠 30초 판별기</h3>
+      <h3><span class="card-no">02</span>어르신 보이스피싱·스캠 30초 판별기</h3>
       <p class="desc">어르신이 혼자서도 4문항만 누르면 지금 상황이 위험한지 30초 안에 신호등으로 알려 주고, 할 일을 1·2·3으로 보여 줍니다.</p>
       <ul class="feat">
         <li>초대형 버튼 4문항 → 🔴 고위험 / 🟠 주의 / 🟢 예방</li>
@@ -635,9 +640,8 @@ footer a{color:#1E293B;border-bottom-color:#AEB9C6}
     <article class="app a3">
       <div class="app-top">
         <div class="ico" aria-hidden="true">🗺️</div>
-        <span class="no">03</span>
       </div>
-      <h3>창2·3동 순찰·예방 대시보드</h3>
+      <h3><span class="card-no">03</span>창2·3동 순찰·예방 대시보드</h3>
       <p class="desc">오늘 날짜와 지금 시각을 넣으면 이번 계절·요일·시간대에 무엇을 어디서 봐야 하는지 바로 짚어 주는 근무 전 브리핑 보드입니다.</p>
       <ul class="feat">
         <li>4×4 계절×시간대 상황판 — 집중 순찰 포인트 자동 전환</li>
@@ -651,9 +655,8 @@ footer a{color:#1E293B;border-bottom-color:#AEB9C6}
     <article class="app a4">
       <div class="app-top">
         <div class="ico" aria-hidden="true">📸</div>
-        <span class="no">04</span>
       </div>
-      <h3>파출소장 활약상</h3>
+      <h3><span class="card-no">04</span>파출소장 활약상</h3>
       <p class="desc">비 오는 등굣길 학교앞부터 창2동 통장 회의·치안 간담회, 신창시장·창동골목시장 야간 합동순찰까지 — 파출소장이 직접 뛴 현장 사진 8장을 슬라이드로 봅니다.</p>
       <ul class="feat">
         <li>큰 사진 슬라이드 — 쓸어 넘기기·화살표·자동 넘김</li>
@@ -667,7 +670,7 @@ footer a{color:#1E293B;border-bottom-color:#AEB9C6}
     <article class="app a5">
       <div class="ico" aria-hidden="true">🎵</div>
       <div class="a5-txt">
-        <h3><span class="no a5-no">05</span>범죄예방송<small>신창파출소 1집 · THE PROMISE</small></h3>
+        <h3><span class="card-no a5-no">05</span>범죄예방송<small>신창파출소 1집 · THE PROMISE</small></h3>
         <p class="desc">관리반 직접 작사·작곡 6트랙 — 노래와 큰 자막으로 익히는 학교안전·사이버·보이스피싱·귀가길 안전송</p>
       </div>
       <a class="open" href="./crime-prevention-song/">바로 열기 <span class="arw" aria-hidden="true">→</span></a>
