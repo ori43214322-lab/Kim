@@ -237,16 +237,24 @@
     flex:1 1 auto;
     min-width:0;
     margin:0;
+    display:flex;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:2px 8px;
     font-size:clamp(18.5px,2.7vw,20.5px);
     line-height:1.34;
     text-wrap:pretty;
     overflow-wrap:anywhere;
   }
+  .app .app-head h3 .ttl{
+    flex:1 1 190px;
+    min-width:0;
+  }
   .ico{
     flex:0 0 auto;
     width:48px;height:48px;
     display:grid;place-items:center;
-    font-size:24px;
+    font-size:26px;
     line-height:1;
     border-radius:14px;
     background:var(--soft,var(--amber-soft));
@@ -279,7 +287,7 @@
     line-height:1.68;
   }
   .feat{
-    margin:15px clamp(16px,3vw,20px) 0;
+    margin:15px clamp(16px,3vw,20px) 18px;
     padding:0;
     list-style:none;
     display:grid;
@@ -303,7 +311,7 @@
     opacity:.85;
   }
   .app .open{
-    margin:clamp(16px,3vw,20px);
+    margin:0 clamp(16px,3vw,20px);
     margin-top:auto;
     display:flex;
     align-items:center;
@@ -510,9 +518,9 @@ h1 em{color:#1E293B;background:#E7D7A8;border-radius:6px;padding:1px 8px;box-dec
 .app h3{font-weight:800;color:#1E293B}
 /* ── 01~05 제목 앞 번호 배지 ── */
 .card-no{
-  display:inline-block;margin:0 9px 0 0;vertical-align:baseline;padding:1px 8px;border-radius:999px;
-  background:#EFF1EC;border:1.5px solid #CBD5E1;color:#5B6874;
-  font-family:var(--body);font-size:12.5px;font-weight:800;letter-spacing:.02em;line-height:1.55;
+  display:inline-block;margin:0;padding:1px 8px;border-radius:999px;
+  background:#E8ECE6;border:1.5px solid #C3CDD8;color:#55616D;
+  font-family:var(--body);font-size:12.5px;font-weight:800;letter-spacing:.02em;line-height:1.5;
   font-variant-numeric:tabular-nums;
 }
 .app p.desc,.feat{color:#3F4B58}
@@ -533,13 +541,16 @@ h1 em{color:#1E293B;background:#E7D7A8;border-radius:6px;padding:1px 8px;box-dec
 }
 .app.a5 .ico{grid-area:ico;width:40px;height:40px;font-size:20px;border-radius:12px}
 .app.a5 .a5-txt{grid-area:txt;min-width:0}
-.app.a5 h3{margin:0;font-size:17px;line-height:1.35}
+.app.a5 h3{margin:0;font-size:18px;line-height:1.35;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}
 .app.a5 .a5-no{
-  display:inline-block;margin:0 8px 0 0;padding:1px 7px;border-radius:999px;
-  background:#EFF1EC;border:1px solid #CBD5E1;color:#5B6874;
-  font-family:var(--body);font-size:11px;font-weight:800;letter-spacing:.02em;line-height:1.6;
+  display:inline-block;margin:0;padding:1px 7px;border-radius:999px;
+  background:#E8ECE6;border:1.5px solid #C3CDD8;color:#55616D;
+  font-family:var(--body);font-size:12px;font-weight:800;letter-spacing:.02em;line-height:1.5;
 }
-.app.a5 h3 small{display:inline;margin:0 0 0 8px;font-size:12.5px;font-weight:700;color:#5B6874;letter-spacing:0}
+.app.a5 h3 small{display:inline;margin:0;font-size:12.5px;font-weight:700;color:#5B6874;letter-spacing:0}
+@media (max-width:620px){
+  .app.a5 h3 small{flex:0 0 100%;margin-top:3px;font-size:12px}
+}
 .app.a5 p.desc{
   margin:4px 0 0;font-size:13.5px;line-height:1.5;color:#3F4B58;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
@@ -626,7 +637,7 @@ footer a{color:#1E293B;border-bottom-color:#AEB9C6}
     <article class="app a1">
       <div class="app-head">
         <div class="ico" aria-hidden="true">☎️</div>
-        <h3><span class="card-no">01</span>파출소 3초 생활민원·안전 도우미</h3>
+        <h3><span class="card-no">01</span><span class="ttl">파출소 3초 생활민원·안전 도우미</span></h3>
       </div>
       <p class="desc">전화를 받자마자 "어디를 어떻게 넘겨야 하나" 판단이 서도록, 관할 구분과 담당 기관 번호를 3초 안에 찾아 줍니다.</p>
       <ul class="feat">
@@ -641,7 +652,7 @@ footer a{color:#1E293B;border-bottom-color:#AEB9C6}
     <article class="app a2">
       <div class="app-head">
         <div class="ico" aria-hidden="true">🛡️</div>
-        <h3><span class="card-no">02</span>어르신 보이스피싱·스캠 30초 판별기</h3>
+        <h3><span class="card-no">02</span><span class="ttl">어르신 보이스피싱·스캠 30초 판별기</span></h3>
       </div>
       <p class="desc">어르신이 혼자서도 4문항만 누르면 지금 상황이 위험한지 30초 안에 신호등으로 알려 주고, 할 일을 1·2·3으로 보여 줍니다.</p>
       <ul class="feat">
@@ -656,7 +667,7 @@ footer a{color:#1E293B;border-bottom-color:#AEB9C6}
     <article class="app a3">
       <div class="app-head">
         <div class="ico" aria-hidden="true">🗺️</div>
-        <h3><span class="card-no">03</span>창2·3동 순찰·예방 대시보드</h3>
+        <h3><span class="card-no">03</span><span class="ttl">창2·3동 순찰·예방 대시보드</span></h3>
       </div>
       <p class="desc">오늘 날짜와 지금 시각을 넣으면 이번 계절·요일·시간대에 무엇을 어디서 봐야 하는지 바로 짚어 주는 근무 전 브리핑 보드입니다.</p>
       <ul class="feat">
@@ -671,7 +682,7 @@ footer a{color:#1E293B;border-bottom-color:#AEB9C6}
     <article class="app a4">
       <div class="app-head">
         <div class="ico" aria-hidden="true">📸</div>
-        <h3><span class="card-no">04</span>파출소장 활약상</h3>
+        <h3><span class="card-no">04</span><span class="ttl">파출소장 활약상</span></h3>
       </div>
       <p class="desc">비 오는 등굣길 학교앞부터 창2동 통장 회의·치안 간담회, 신창시장·창동골목시장 야간 합동순찰까지 — 파출소장이 직접 뛴 현장 사진 8장을 슬라이드로 봅니다.</p>
       <ul class="feat">
@@ -686,7 +697,7 @@ footer a{color:#1E293B;border-bottom-color:#AEB9C6}
     <article class="app a5">
       <div class="ico" aria-hidden="true">🎵</div>
       <div class="a5-txt">
-        <h3><span class="card-no a5-no">05</span>범죄예방송<small>신창파출소 1집 · THE PROMISE</small></h3>
+        <h3><span class="card-no a5-no">05</span><span class="ttl">범죄예방송</span><small>신창파출소 1집 · THE PROMISE</small></h3>
         <p class="desc">관리반 직접 작사·작곡 6트랙 — 노래와 큰 자막으로 익히는 학교안전·사이버·보이스피싱·귀가길 안전송</p>
       </div>
       <a class="open" href="./crime-prevention-song/">바로 열기 <span class="arw" aria-hidden="true">→</span></a>
