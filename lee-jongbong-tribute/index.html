@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#080b12">
+<title>경감 이종봉 · 서른일곱 해의 헌신 | 헌정 뮤직비디오</title>
+<meta name="description" content="2026년 12월 31일 정년퇴임하시는 경감 이종봉 선생님의 37년 경찰 근무를 기리는 헌정 뮤직비디오와 디지털 감사패. 101경비단(청와대) 입직부터 신창파출소 1팀장, 쌍문파출소 소장까지 — 利民爲本.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="경감 이종봉 · 서른일곱 해의 헌신">
+<meta property="og:description" content="37년, 푸른 제복의 시간. 101경비단에서 쌍문파출소 소장까지 — 고생 많으셨습니다, 경감 이종봉.">
+<meta property="og:image" content="https://ori43214322-lab.github.io/Kim/lee-jongbong-tribute/img/plaque_portrait.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0f18'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23d8b25e' font-family='serif'%3E%E5%88%A9%3C/text%3E%3C/svg%3E">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --ink:#f4efe3;
+    --ink2:#ded6c4;
+    --mut:#a9a291;
+    --gold:#d8b25e;
+    --gold-l:#f4e0ad;
+    --gold-d:#a97f2c;
+    --bg:#070a11;
+    --bg2:#0c1119;
+    --panel:#0e141d;
+    --line:rgba(216,178,94,.22);
+    --line2:rgba(255,255,255,.09);
+    --serif:"Nanum Myeongjo","Noto Serif KR","Apple SD Gothic Neo","Batang",serif;
+    --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    --max:960px;
+  }
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+    font-size:16.5px;line-height:1.7;letter-spacing:-.004em;word-break:keep-all;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(900px 500px at 50% -140px, rgba(216,178,94,.13), transparent 70%),
+      radial-gradient(700px 420px at 90% 20%, rgba(70,110,160,.10), transparent 70%);
+    background-repeat:no-repeat;
+  }
+  img{display:block;max-width:100%}
+  h1,h2,h3,p,li{word-break:keep-all;overflow-wrap:break-word}
+  .wrap{max-width:var(--max);margin:0 auto;padding:18px 16px 70px}
+
+  /* ── 상단 브랜드 라인 ── */
+  .brand{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--mut);letter-spacing:.02em;padding:6px 4px 14px}
+  .brand b{color:var(--gold-l);font-weight:600;letter-spacing:.02em}
+  .brand .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(216,178,94,.13)}
+  .brand .r{margin-left:auto;color:#8d8677;font-variant-numeric:tabular-nums}
+
+  /* ── 뮤직비디오 스테이지 ── */
+  .mv{position:relative}
+  .stage{
+    position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;
+    border-radius:20px;background:#04060b;
+    border:1px solid rgba(216,178,94,.26);
+    box-shadow:0 40px 80px -40px rgba(0,0,0,.95), 0 0 0 1px rgba(0,0,0,.5) inset;
+    cursor:pointer;
+  }
+  .slides{position:absolute;inset:0}
+  .slide{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    opacity:0;transition:opacity 1.15s ease;transform-origin:50% 45%;
+  }
+  .slide.on{opacity:1}
+  @keyframes kb{from{transform:scale(1.015)}to{transform:scale(1.085)}}
+  .scrim{
+    position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(to bottom,
+      rgba(4,7,12,.62) 0%, rgba(4,7,12,.18) 20%, rgba(4,7,12,0) 40%,
+      rgba(4,7,12,.10) 58%, rgba(4,7,12,.80) 86%, rgba(4,7,12,.94) 100%);
+  }
+  .top{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;gap:7px;align-items:center;padding:13px 14px;flex-wrap:wrap}
+  .chip{
+    font-size:11.5px;line-height:1.5;letter-spacing:.03em;color:#f7ead0;
+    background:rgba(6,9,14,.56);border:1px solid rgba(216,178,94,.4);
+    padding:4px 10px;border-radius:999px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    white-space:nowrap;
+  }
+  .chip.ai{color:#cfe1f1;border-color:rgba(255,255,255,.24);display:none}
+  .chip.ai.show{display:inline-block}
+
+  /* 오프닝 카드 */
+  .opening{
+    position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;padding:22px;
+    background:radial-gradient(ellipse at 50% 50%, rgba(5,8,13,.55), rgba(5,8,13,.86) 78%);
+    transition:opacity .9s ease, visibility .9s ease;
+  }
+  .opening.hide{opacity:0;visibility:hidden}
+  .o-kicker{font-size:11.5px;letter-spacing:.34em;color:var(--gold);margin-bottom:10px;padding-left:.34em}
+  .opening h1{
+    margin:0;font-family:var(--serif);font-weight:700;
+    font-size:clamp(30px,7.2vw,58px);letter-spacing:.06em;line-height:1.2;
+    background:linear-gradient(180deg,#fff8e6,#efd9a4 55%,#c9a253);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 4px 26px rgba(216,178,94,.28));
+  }
+  .o-sub{margin-top:9px;font-size:clamp(13px,3.3vw,16px);color:#e6dcc6;letter-spacing:.06em}
+  .o-seal{
+    margin-top:14px;display:flex;gap:clamp(10px,2.4vw,18px);align-items:center;justify-content:center;
+    font-family:var(--serif);font-size:clamp(18px,4.6vw,26px);letter-spacing:.1em;color:var(--gold-l);
+    text-shadow:0 0 26px rgba(216,178,94,.45);
+  }
+  .o-seal i{display:block;width:clamp(26px,6vw,44px);height:1px;background:linear-gradient(90deg,transparent,rgba(216,178,94,.85),transparent)}
+  .playbtn{
+    margin-top:clamp(18px,4vw,28px);display:inline-flex;align-items:center;gap:10px;
+    font-family:inherit;font-size:clamp(14px,3.6vw,16.5px);font-weight:800;letter-spacing:-.01em;
+    color:#251a06;background:linear-gradient(180deg,#f7e3b3,#d8b25e 62%,#c39a45);
+    border:0;border-radius:999px;padding:13px 26px;cursor:pointer;
+    box-shadow:0 14px 34px -12px rgba(216,178,94,.7), inset 0 1px 0 rgba(255,255,255,.55);
+    transition:transform .18s ease, box-shadow .25s ease;
+  }
+  .playbtn:hover{transform:translateY(-1px);box-shadow:0 18px 40px -12px rgba(216,178,94,.8), inset 0 1px 0 rgba(255,255,255,.6)}
+  .playbtn:active{transform:translateY(0) scale(.985)}
+  .o-note{margin-top:11px;font-size:11.5px;color:#9c9484;letter-spacing:.04em}
+
+  /* 가사 자막 */
+  .lyricbar{
+    position:absolute;left:0;right:0;bottom:0;z-index:7;pointer-events:none;
+    padding:40px 14px 11px;text-align:center;
+    background:linear-gradient(to top, rgba(4,7,12,.93) 0%, rgba(4,7,12,.62) 48%, rgba(4,7,12,0) 100%);
+  }
+  .lyricwrap{position:relative;height:1.7em;max-width:min(94%,720px);margin:0 auto}
+  .lyric{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-size:clamp(12.5px,3.3vw,16.5px);line-height:1.7;letter-spacing:.005em;color:#fbf7ee;
+    text-shadow:0 1px 3px rgba(0,0,0,.95), 0 0 18px rgba(0,0,0,.85);
+    opacity:0;transform:translateY(5px);transition:opacity .5s ease, transform .55s ease;
+  }
+  .lyric.on{opacity:1;transform:none}
+
+  /* 클라이맥스 利民爲本 */
+  .climax{
+    position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:9px;padding:16px;text-align:center;
+    opacity:0;transition:opacity 2.4s ease;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 46%, rgba(5,8,14,.60), rgba(5,8,14,.28) 52%, rgba(5,8,14,0) 74%);
+  }
+  .climax.on{opacity:1}
+  .c-seal{
+    font-family:var(--serif);font-weight:700;font-size:clamp(34px,8.6vw,68px);
+    letter-spacing:.16em;padding-left:.16em;line-height:1.15;
+    background:linear-gradient(180deg,#fffaea,#f0d8a2 42%,#b98c33 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 6px 30px rgba(216,178,94,.6));
+  }
+  .c-rule{width:clamp(120px,42%,300px);height:1px;background:linear-gradient(90deg,transparent,rgba(240,216,154,.95),transparent)}
+  .c-sub{font-family:var(--serif);font-size:clamp(12px,3vw,15px);color:#f3e6c8;letter-spacing:.06em;text-shadow:0 2px 14px rgba(0,0,0,.9)}
+  .c-name{font-size:clamp(10.5px,2.6vw,12.5px);letter-spacing:.2em;color:#cdb78f;padding-left:.2em}
+
+  /* 엔딩 카드 */
+  .final{
+    position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;
+    background:radial-gradient(ellipse at 50% 50%, rgba(5,8,14,.72), rgba(5,8,14,.93) 76%);
+    opacity:0;visibility:hidden;transition:opacity 2s ease, visibility 2s ease;
+  }
+  .final.on{opacity:1;visibility:visible}
+  .f-kicker{font-size:10.5px;letter-spacing:.34em;color:var(--gold);padding-left:.34em}
+  .final h2{
+    margin:0;font-family:var(--serif);font-weight:700;line-height:1.36;
+    font-size:clamp(19px,4.9vw,34px);letter-spacing:.02em;
+    background:linear-gradient(180deg,#fff9ec,#f0d8a2 55%,#c9a253);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 4px 22px rgba(216,178,94,.3));
+  }
+  .f-body{margin:2px 0 0;font-family:var(--serif);font-size:clamp(12px,3vw,15px);color:#e8dfcb;line-height:1.85}
+  .f-sign{font-size:11px;letter-spacing:.13em;color:#b8a888}
+  .f-actions{display:flex;gap:9px;margin-top:8px;flex-wrap:wrap;justify-content:center}
+  .f-btn{
+    font-family:inherit;font-size:12.5px;font-weight:700;letter-spacing:.02em;
+    padding:9px 18px;border-radius:999px;cursor:pointer;
+    color:#251a06;background:linear-gradient(180deg,#f7e3b3,#d8b25e);border:0;
+    box-shadow:0 10px 24px -12px rgba(216,178,94,.8);
+  }
+  .f-btn.ghost{background:transparent;color:var(--gold-l);border:1px solid rgba(216,178,94,.5);box-shadow:none}
+
+  /* 시절 설명 캡션 */
+  .scene-cap{display:flex;gap:14px;align-items:flex-start;padding:16px 2px 0;min-height:76px}
+  .cap-era{
+    flex:0 0 auto;font-size:11.5px;line-height:1.62;letter-spacing:.03em;color:var(--gold-l);
+    border-left:2px solid rgba(216,178,94,.75);padding-left:10px;padding-top:1px;max-width:38%;
+    transition:opacity .45s ease;
+  }
+  .cap-quote{
+    margin:0;font-family:var(--serif);font-size:clamp(14.5px,3.7vw,18px);line-height:1.72;
+    color:#efe8d8;transition:opacity .45s ease;
+  }
+  .cap-fade{opacity:0}
+
+  /* 컨트롤 */
+  .ctl{display:flex;align-items:center;gap:9px;margin-top:14px}
+  .cbtn{
+    flex:0 0 auto;width:38px;height:38px;border-radius:50%;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;
+    color:var(--gold-l);background:rgba(255,255,255,.045);
+    border:1px solid rgba(216,178,94,.32);font-size:13px;font-family:inherit;
+    transition:background .2s ease, border-color .2s ease, transform .15s ease;
+  }
+  .cbtn:hover{background:rgba(216,178,94,.15);border-color:rgba(216,178,94,.6)}
+  .cbtn:active{transform:scale(.94)}
+  .cbtn.main{width:44px;height:44px;font-size:14px;background:linear-gradient(180deg,#f4dfae,#d3ac57);color:#251a06;border:0;box-shadow:0 8px 22px -12px rgba(216,178,94,.9)}
+  .seek{position:relative;flex:1;height:22px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+  .track{position:relative;width:100%;height:5px;border-radius:999px;background:rgba(255,255,255,.13);overflow:visible}
+  .fill{position:absolute;left:0;top:0;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#a87e30,#f2dca8)}
+  .knob{position:absolute;top:50%;left:0;width:12px;height:12px;margin-left:-6px;margin-top:-6px;border-radius:50%;background:#fbeec9;box-shadow:0 0 0 4px rgba(216,178,94,.16)}
+  .time{flex:0 0 auto;font-size:12px;color:#b3ab98;font-variant-numeric:tabular-nums;min-width:88px;text-align:right}
+
+  /* 시대 이동 칩 */
+  .journey{display:flex;gap:7px;overflow-x:auto;padding:14px 2px 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .journey::-webkit-scrollbar{display:none}
+  .jchip{
+    flex:0 0 auto;font-family:inherit;font-size:11.5px;letter-spacing:.02em;cursor:pointer;
+    padding:6px 12px;border-radius:999px;color:#cfc7b4;
+    background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.1);white-space:nowrap;
+    transition:all .22s ease;
+  }
+  .jchip.on{color:#241a06;background:linear-gradient(180deg,#f4dfae,#d3ac57);border-color:transparent;font-weight:700}
+
+  /* ── 본문 섹션 ── */
+  .sec{padding:58px 2px 0}
+  .kicker{font-size:11px;letter-spacing:.32em;color:var(--gold);margin:0 0 12px;padding-left:.32em}
+  .sec h2{
+    margin:0 0 18px;font-family:var(--serif);font-weight:700;
+    font-size:clamp(21px,5.2vw,30px);line-height:1.45;letter-spacing:-.01em;color:#fbf6ea;
+  }
+  .letter p{margin:0 0 15px;font-size:clamp(14.5px,3.7vw,16.5px);line-height:1.95;color:#ddd5c5}
+  .letter p.strong{color:#fbf2dc;font-family:var(--serif);font-size:clamp(16px,4.1vw,19px);line-height:1.85}
+  .letter .sign{margin-top:22px;font-family:var(--serif);color:var(--gold-l);font-size:clamp(14px,3.7vw,16px);letter-spacing:.01em}
+  .hr{height:1px;background:linear-gradient(90deg,transparent,rgba(216,178,94,.4),transparent);margin:52px 0 0}
+
+  /* 타임라인 */
+  .tl{list-style:none;margin:26px 0 0;padding:0 0 0 26px;position:relative}
+  .tl::before{content:"";position:absolute;left:6px;top:9px;bottom:14px;width:1px;background:linear-gradient(180deg,rgba(216,178,94,.7),rgba(216,178,94,.12))}
+  .tl li{position:relative;padding:0 0 26px}
+  .tl li:last-child{padding-bottom:0}
+  .tl li::before{
+    content:"";position:absolute;left:-25px;top:7px;width:11px;height:11px;border-radius:50%;
+    background:#0a0e15;border:1.5px solid var(--gold);box-shadow:0 0 0 4px rgba(216,178,94,.12);
+  }
+  .tl h3{margin:0 0 5px;font-size:clamp(15px,3.9vw,17px);font-weight:700;color:#fbf3e0;letter-spacing:-.01em}
+  .tl h3 span{display:block;font-size:11px;font-weight:500;letter-spacing:.08em;color:var(--gold);margin-bottom:4px}
+  .tl p{margin:0;font-size:14.5px;line-height:1.8;color:#bdb5a4}
+
+  /* 디지털 감사패 */
+  .plaque{
+    position:relative;margin-top:26px;padding:38px 22px 30px;border-radius:14px;text-align:center;
+    background:linear-gradient(158deg,#231906,#3c2c0f 38%,#1f1607 74%,#2e2309);
+    border:1px solid rgba(216,178,94,.55);
+    box-shadow:inset 0 0 70px rgba(216,178,94,.13), 0 36px 70px -34px rgba(0,0,0,.95);
+  }
+  .plaque::before{content:"";position:absolute;inset:7px;border:1px solid rgba(216,178,94,.3);border-radius:9px;pointer-events:none}
+  .p-title{margin:0 0 4px;font-family:var(--serif);font-size:20px;letter-spacing:.66em;color:#f6e3b0;padding-left:.66em}
+  .p-name{margin:14px 0 16px;font-family:var(--serif);font-size:clamp(18px,4.4vw,23px);letter-spacing:.16em;color:#fdf3da;padding-left:.16em}
+  .p-body{margin:0 auto;max-width:34em;font-family:var(--serif);font-size:clamp(13px,3.3vw,15.5px);line-height:2.05;color:#eee0c2}
+  .p-seal{
+    margin:22px auto 0;width:56px;height:56px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid rgba(216,178,94,.65);color:#f0d79d;font-family:var(--serif);font-size:15px;
+    letter-spacing:.02em;background:radial-gradient(circle at 50% 35%,rgba(216,178,94,.22),transparent 70%);
+  }
+  .p-date{margin:16px 0 0;font-size:11.5px;letter-spacing:.14em;color:#c0ad84}
+  .p-from{margin:5px 0 0;font-size:12px;letter-spacing:.06em;color:#dccca6}
+
+  .photo-note{margin-top:26px;display:flex;gap:14px;align-items:center;padding:12px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line2)}
+  .photo-note img{width:96px;height:96px;object-fit:cover;border-radius:10px;flex:0 0 auto}
+  .photo-note p{margin:0;font-size:12.5px;line-height:1.75;color:#b9b1a0}
+  .photo-note b{display:block;color:#efe6d2;font-size:13px;margin-bottom:3px;font-weight:600}
+
+  /* 공유 */
+  .share{margin-top:50px;padding:22px;border-radius:16px;background:linear-gradient(180deg,rgba(216,178,94,.09),rgba(255,255,255,.02));border:1px solid var(--line);text-align:center}
+  .share h3{margin:0 0 6px;font-size:15.5px;color:#fbf3e0}
+  .share p{margin:0 0 16px;font-size:12.5px;color:#b3ab99;line-height:1.7}
+  .btn{
+    font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
+    padding:11px 22px;border-radius:999px;border:0;color:#241a06;
+    background:linear-gradient(180deg,#f6e1af,#d3ac57);
+    box-shadow:0 12px 28px -14px rgba(216,178,94,.9);
+    transition:transform .16s ease;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn.ghost{background:transparent;color:var(--gold-l);border:1px solid rgba(216,178,94,.45);box-shadow:none;margin-left:8px}
+  .copied{display:block;margin-top:11px;font-size:12px;color:var(--gold-l);min-height:18px}
+
+  footer{margin-top:54px;padding-top:22px;border-top:1px solid var(--line2);font-size:11.5px;line-height:1.85;color:#8b8474}
+  footer b{color:#b3aa96;font-weight:600}
+
+  @media (max-width:700px){
+    .wrap{padding:12px 12px 56px}
+    .stage{aspect-ratio:4/5;border-radius:16px}
+    .scene-cap{flex-direction:column;gap:7px;padding-top:13px}
+    .cap-era{max-width:none;border-left:0;border-top:0;padding-left:0}
+    .cap-era::before{content:"";display:inline-block;width:16px;height:1px;background:rgba(216,178,94,.75);vertical-align:middle;margin-right:8px}
+    .ctl{gap:7px}
+    .cbtn{width:36px;height:36px}
+    .cbtn.main{width:42px;height:42px}
+    .time{min-width:80px;font-size:11px}
+    .sec{padding-top:46px}
+    .plaque{padding:32px 14px 26px}
+    .photo-note{flex-direction:row}
+    .lyricbar{padding:34px 10px 9px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .slide,.lyric,.climax,.final{transition-duration:.01ms}
+    .slide.on{animation:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="brand">
+    <span class="dot" aria-hidden="true"></span>
+    <span><b>경감 이종봉</b> · 정년퇴임 헌정 페이지</span>
+    <span class="r">2026.12.31</span>
+  </header>
+
+  <!-- ══════ 뮤직비디오 ══════ -->
+  <section class="mv" aria-label="헌정 뮤직비디오">
+    <div class="stage" id="stage">
+      <div class="slides" id="slides"></div>
+      <div class="scrim"></div>
+
+      <div class="top">
+        <span class="chip" id="eraChip">1980년대 말 · 101경비단 · 청와대</span>
+        <span class="chip ai" id="aiChip">AI 복원 이미지</span>
+      </div>
+
+      <div class="opening" id="opening">
+        <div class="o-kicker">정년퇴임 헌정</div>
+        <h1>경감 이종봉</h1>
+        <div class="o-sub">서른일곱 해, 푸른 제복의 시간</div>
+        <div class="o-seal"><i></i><span>利民爲本</span><i></i></div>
+        <button class="playbtn" id="start" type="button">▶ 헌정 뮤직비디오 재생</button>
+        <div class="o-note">2분 35초 · 소리를 켜고 봐 주세요</div>
+      </div>
+
+      <div class="climax" id="climax" aria-hidden="true">
+        <div class="c-seal">利民爲本</div>
+        <div class="c-rule"></div>
+        <div class="c-sub">백성을 이롭게 하는 것을 근본으로 삼는다</div>
+        <div class="c-name">경감 이종봉 · 서른일곱 해의 헌신</div>
+      </div>
+
+      <div class="final" id="final" aria-hidden="true">
+        <div class="f-kicker">2026.12.31 · 정년퇴임</div>
+        <h2>고생 많으셨습니다<br>경감 이종봉</h2>
+        <p class="f-body">37년, 그 긴 시간을 골목과 사람에게 내어 주셨습니다.<br>이제는 우리가 그 자리를 지키겠습니다.</p>
+        <div class="f-sign">쌍문파출소 · 신창파출소 동료·후배 일동</div>
+        <div class="f-actions">
+          <button class="f-btn" id="replay" type="button">처음부터 다시 보기</button>
+          <button class="f-btn ghost" id="closeFinal" type="button">감사패 보기</button>
+        </div>
+      </div>
+
+      <div class="lyricbar" aria-live="polite">
+        <div class="lyricwrap">
+          <span class="lyric" id="ly1"></span>
+          <span class="lyric" id="ly2"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene-cap">
+      <div class="cap-era" id="capEra"></div>
+      <p class="cap-quote" id="capQuote"></p>
+    </div>
+
+    <div class="ctl">
+      <button class="cbtn main" id="pp" type="button" aria-label="재생">▶</button>
+      <button class="cbtn" id="prev" type="button" aria-label="이전 장면">◀◀</button>
+      <button class="cbtn" id="next" type="button" aria-label="다음 장면">▶▶</button>
+      <div class="seek" id="seek" role="slider" aria-label="재생 위치" aria-valuemin="0" aria-valuemax="155" aria-valuenow="0" tabindex="0">
+        <div class="track"><div class="fill" id="fill"></div><div class="knob" id="knob"></div></div>
+      </div>
+      <span class="time" id="time">0:00 / 2:35</span>
+      <button class="cbtn" id="mute" type="button" aria-label="소리 끄기">🔊</button>
+    </div>
+
+    <div class="journey" id="journey" aria-label="시대별 이동"></div>
+
+    <audio id="song" src="tribute-song.mp3" preload="auto" playsinline></audio>
+  </section>
+
+  <!-- ══════ 헌정의 글 ══════ -->
+  <div class="hr"></div>
+  <section class="sec letter">
+    <p class="kicker">헌정의 글</p>
+    <h2>서른일곱 해, 한 사람의 골목</h2>
+    <p>푸른 제복을 처음 입던 날, 그는 아마 아무것도 몰랐을 것입니다. 청와대 101경비단의 푸른 기와 아래에서, 지키는 일이 무엇인지 처음 배웠습니다. 그때의 다짐 하나가 37년을 버텼습니다.</p>
+    <p>신창파출소 1팀장이 되었을 때, 그가 가장 먼저 익힌 것은 서류가 아니라 골목의 얼굴들이었습니다. 비가 오는 밤에도, 눈이 쌓인 새벽에도 발걸음은 같은 자리를 다시 밟았습니다. 누군가는 그 시간을 근무라고 부르지만, 그 골목의 사람들은 그것을 ‘지켜짐’이라고 불렀습니다.</p>
+    <p>쌍문파출소 소장으로 마지막 마침표를 찍는 날, 후배들은 그에게 왕관을 씌우고 케이크를 건넸습니다. 떠나는 사람의 마지막 날을 이렇게 웃으며 보낼 수 있는 파출소는, 그가 오랫동안 만들어 온 자리입니다.</p>
+    <p class="strong">利民爲本 — 백성을 이롭게 하는 것을 근본으로 삼는다.</p>
+    <p>그는 이 여섯 글자를 벽에 걸어 두지 않고, 발걸음으로 37년을 걸었습니다. 서류에 남지 않는 일, 누가 알아주지 않는 일을 하루도 거르지 않았습니다. 그 조용한 반복이 지금 이 동네의 밤을 지키고 있습니다.</p>
+    <p class="strong">고생 많으셨습니다, 경감 이종봉 선생님.<br>이제는 우리가 그 골목을 지키겠습니다.</p>
+    <p class="sign">— 쌍문파출소·신창파출소 동료와 후배 일동</p>
+  </section>
+
+  <!-- ══════ 37년 발자취 ══════ -->
+  <div class="hr"></div>
+  <section class="sec">
+    <p class="kicker">37년 발자취</p>
+    <h2>푸른 제복이 지나온 길</h2>
+    <ul class="tl">
+      <li>
+        <h3><span>01 · 첫 발걸음</span>101경비단 · 청와대</h3>
+        <p>경찰관으로서의 첫발. 청와대 101경비단에서 서른일곱 해의 시간이 시작되었습니다. 푸른 제복을 처음 입던 날의 다짐 하나로.</p>
+      </li>
+      <li>
+        <h3><span>02 · 골목의 시간</span>신창파출소 1팀장</h3>
+        <p>해가 진 뒤에도 꺼지지 않는 골목의 불빛. 수많은 밤을 시민의 곁에서 묵묵히 지킨 시간이었습니다.</p>
+      </li>
+      <li>
+        <h3><span>03 · 어른의 자리</span>쌍문파출소 소장</h3>
+        <p>후배들의 어깨를 두드리며 걸어온 길. 이제는 지역의 어른으로, 파출소의 중심에 서 있었습니다.</p>
+      </li>
+      <li>
+        <h3><span>04 · 마침표</span>2026년 12월 31일 정년퇴임</h3>
+        <p>서른일곱 해의 마침표. 그러나 그가 지켜 온 골목과 사람들은 그대로 남아 있습니다.</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ══════ 디지털 감사패 ══════ -->
+  <div class="hr"></div>
+  <section class="sec">
+    <p class="kicker">디지털 감사패</p>
+    <h2>利民爲本, 그 여섯 글자에 담아</h2>
+    <div class="plaque">
+      <p class="p-title">감 사 패</p>
+      <p class="p-name">경감 이종봉</p>
+      <p class="p-body">
+        37년의 세월을 푸른 제복과 함께하셨습니다.<br>
+        수많은 밤을 시민의 곁에 서서, 말없이 골목을 지키셨습니다.<br>
+        그 노고에 깊이 감사드리며, 앞으로의 날들이<br>
+        건강과 행운으로 가득하기를 기원합니다.
+      </p>
+      <div class="p-seal">利民</div>
+      <p class="p-date">2026년 12월 31일</p>
+      <p class="p-from">쌍문파출소 직원 일동</p>
+    </div>
+
+    <div class="photo-note">
+      <img src="img/plaque_portrait.jpg" alt="쌍문파출소에서 감사패와 황금열쇠를 받아 든 이종봉 경감" loading="lazy">
+      <p><b>마지막 근무일의 감사패와 황금열쇠</b>2026년 12월 31일, 쌍문파출소 직원 일동이 전한 감사패. 서른일곱 해의 무게가 두 손 안에 다 들어왔습니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════ 공유 ══════ -->
+  <section class="share">
+    <h3>이 마음을 함께 보내 주세요</h3>
+    <p>링크를 복사해 가족·동료에게 전하면, 받는 분은 앱 설치 없이 바로 볼 수 있습니다.</p>
+    <button class="btn" id="copy" type="button">링크 복사</button>
+    <button class="btn ghost" id="shareBtn" type="button">공유하기</button>
+    <span class="copied" id="copied"></span>
+  </section>
+
+  <footer>
+    <p><b>안내</b> · 101경비단(청와대) 시절과 신창파출소 1팀장 시절 이미지는 실제 사진을 바탕으로 AI로 재현한 <b>‘시절 복원 이미지’</b>입니다. 감사패·퇴임 파티·카페 사진은 실제 사진입니다.</p>
+    <p>2026년 12월 31일 정년퇴임 · 경감 이종봉 · 서른일곱 해의 헌신</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var IMG = 'img/';
+  var SCENES = [
+    { t: 0.0,   img: IMG + 'young_101_cheongwadae.jpg', pos: '50% 22%', ai: true,
+      era: '1980년대 말 · 101경비단 · 청와대',
+      quote: '푸른 제복을 처음 입던 날의 다짐을, 그는 서른일곱 해 동안 한 번도 저버리지 않았습니다.' },
+    { t: 38.9,  img: IMG + 'sinchang_team1.jpg', pos: '50% 26%', ai: true,
+      era: '신창파출소 1팀장 · 골목의 시간',
+      quote: '해가 지면 더 또렷해지는 골목이 있었습니다. 그 곁에 늘 이종봉 팀장이 서 있었습니다.' },
+    { t: 63.8,  img: IMG + 'cafe_smile.jpg', pos: '42% 42%', ai: false,
+      era: '제복 밖의 얼굴 · 쉼표 같은 오후',
+      quote: '사람을 편하게 만드는 그 웃음이, 사실은 그의 가장 오랜 경력이었습니다.' },
+    { t: 82.6,  img: IMG + 'plaque_portrait.jpg', pos: '50% 24%', ai: false,
+      era: '2026.12.31 · 쌍문파출소 소장',
+      quote: '마지막 근무를 마치고 받아 든 감사패와 황금열쇠. 서른일곱 해의 무게가 두 손 안에 다 들어왔습니다.' },
+    { t: 102.0, img: IMG + 'party_group.jpg', pos: '50% 44%', ai: false,
+      era: '쌍문파출소 · 퇴임 파티',
+      quote: '떠나는 사람을 이렇게 웃으며 보내는 파출소는, 그가 남긴 가장 따뜻한 유산입니다.' },
+    { t: 114.0, img: IMG + 'party_cake.jpg', pos: '50% 40%', ai: false,
+      era: '利民爲本 · 백성을 이롭게 하는 것을 근본으로',
+      quote: '케이크 촛불 앞에서도 그는 자리보다 사람을 먼저 봤습니다. 그게 37년 내내 같았던 사람입니다.' },
+    { t: 124.0, img: IMG + 'party_crown.jpg', pos: '50% 30%', ai: false,
+      era: '후배들이 씌워 준 왕관',
+      quote: '왕관은 잠깐이었지만, 그를 향한 존경은 오래 남을 것입니다.' },
+    { t: 134.0, img: IMG + 'party_laugh.jpg', pos: '50% 34%', ai: false,
+      era: '웃음으로 남은 마지막 근무',
+      quote: '서른일곱 해를 지켜낸 사람의 마지막 날이, 이렇게 환했습니다.' },
+    { t: 146.0, img: IMG + 'plaque_portrait.jpg', pos: '50% 22%', ai: false,
+      era: '2026.12.31 · 정년퇴임',
+      quote: '이제는 골목이, 후배들이, 우리가 당신을 지켜드릴 차례입니다.' }
+  ];
+
+  var LYRICS = [
+    { t: 14.9,  txt: '푸른 제복을 처음 입던 날' },
+    { t: 26.2,  txt: '101단의 젊은 그 다짐 하나로' },
+    { t: 38.9,  txt: '비바람 몰아치던 수많은 밤을' },
+    { t: 51.2,  txt: '묵묵히 시민의 곁을 지켰네' },
+    { t: 63.8,  txt: '신창파출소 1팀장으로 뛰던 날들' },
+    { t: 73.2,  txt: '후배들 어깨를 두드리며 걸어온 길' },
+    { t: 82.6,  txt: '쌍문파출소 소장으로 마침표 찍기까지' },
+    { t: 92.3,  txt: '서른일곱 해가 별처럼 빛나네' },
+    { t: 114.0, txt: '이민위본, 백성을 위하던 그 마음' },
+    { t: 122.0, txt: '37년의 발걸음마다 깊게 새겨져' },
+    { t: 130.0, txt: '당신이 지킨 골목과 사람들의 내일에' },
+    { t: 138.0, txt: '오늘 우리가 존경의 박수를 보냅니다' },
+    { t: 146.0, txt: '고생 많으셨습니다, 경감 이종봉' }
+  ];
+
+  var JOURNEY = [
+    { t: 0.0,   label: '101경비단' },
+    { t: 38.9,  label: '신창 1팀장' },
+    { t: 63.8,  label: '제복 밖의 얼굴' },
+    { t: 82.6,  label: '쌍문 소장' },
+    { t: 102.0, label: '퇴임 파티' },
+    { t: 146.0, label: '정년퇴임' }
+  ];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var stage = $('stage'), slidesEl = $('slides'), audio = $('song');
+  var opening = $('opening'), climax = $('climax'), final = $('final');
+  var eraChip = $('eraChip'), aiChip = $('aiChip');
+  var capEra = $('capEra'), capQuote = $('capQuote');
+  var fill = $('fill'), knob = $('knob'), timeEl = $('time'), seek = $('seek');
+  var ppBtn = $('pp'), muteBtn = $('mute'), journeyEl = $('journey');
+  var ly1 = $('ly1'), ly2 = $('ly2');
+
+  var imgEls = {}, curScene = -1, curLyric = -2, lyTop = 0;
+  var dur = 155, started = false, rafOn = false, seeking = false;
+
+  /* 슬라이드 이미지 준비 */
+  SCENES.forEach(function (s) {
+    if (imgEls[s.img]) return;
+    var im = new Image();
+    im.className = 'slide';
+    im.src = s.img;
+    im.alt = '';
+    slidesEl.appendChild(im);
+    imgEls[s.img] = im;
+  });
+
+  /* 시대 이동 칩 */
+  var chips = JOURNEY.map(function (j, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'jchip';
+    b.textContent = j.label;
+    b.addEventListener('click', function () {
+      audio.currentTime = j.t;
+      if (!started) { started = true; }
+      opening.classList.add('hide');
+      render(audio.currentTime);
+    });
+    journeyEl.appendChild(b);
+    return b;
+  });
+
+  function fmt(s) {
+    if (!isFinite(s) || s < 0) s = 0;
+    var m = Math.floor(s / 60), x = Math.floor(s % 60);
+    return m + ':' + (x < 10 ? '0' : '') + x;
+  }
+
+  function sceneAt(t) {
+    var i = 0;
+    for (var k = 0; k < SCENES.length; k++) { if (t >= SCENES[k].t - 0.05) i = k; }
+    return i;
+  }
+
+  function lyricAt(t) {
+    var idx = -1;
+    for (var k = 0; k < LYRICS.length; k++) { if (t >= LYRICS[k].t - 0.05) idx = k; }
+    return idx;
+  }
+
+  function sceneDur(i) {
+    var end = (i + 1 < SCENES.length) ? SCENES[i + 1].t : (dur || 155);
+    return Math.max(2, end - SCENES[i].t);
+  }
+
+  function applyScene(i) {
+    var s = SCENES[i];
+    Object.keys(imgEls).forEach(function (key) {
+      var el = imgEls[key];
+      if (key === s.img) {
+        el.style.objectPosition = s.pos || '50% 50%';
+        el.classList.add('on');
+        el.style.animation = 'none';
+        void el.offsetWidth;
+        el.style.animation = 'kb ' + (sceneDur(i) + 3).toFixed(1) + 's linear forwards';
+      } else {
+        el.classList.remove('on');
+      }
+    });
+    eraChip.textContent = s.era;
+    aiChip.classList.toggle('show', !!s.ai);
+    capEra.classList.add('cap-fade');
+    capQuote.classList.add('cap-fade');
+    window.setTimeout(function () {
+      capEra.textContent = s.era;
+      capQuote.textContent = s.quote;
+      capEra.classList.remove('cap-fade');
+      capQuote.classList.remove('cap-fade');
+    }, 180);
+    var g = 0;
+    for (var k = 0; k < JOURNEY.length; k++) { if (SCENES[i].t >= JOURNEY[k].t - 0.05) g = k; }
+    chips.forEach(function (c, k) { c.classList.toggle('on', k === g); });
+    curScene = i;
+  }
+
+  function setLyric(i) {
+    curLyric = i;
+    if (i < 0) {
+      ly1.classList.remove('on');
+      ly2.classList.remove('on');
+      return;
+    }
+    var next = lyTop ? 0 : 1;
+    var showEl = next ? ly2 : ly1;
+    var hideEl = next ? ly1 : ly2;
+    showEl.textContent = LYRICS[i].txt;
+    showEl.classList.add('on');
+    hideEl.classList.remove('on');
+    lyTop = next;
+  }
+
+  function render(t) {
+    if (!dur) dur = 155;
+    var si = sceneAt(t);
+    if (si !== curScene) applyScene(si);
+    var p = Math.max(0, Math.min(100, (t / dur) * 100));
+    fill.style.width = p + '%';
+    knob.style.left = p + '%';
+    timeEl.textContent = fmt(t) + ' / ' + fmt(dur);
+    seek.setAttribute('aria-valuenow', Math.round(t));
+    var li = lyricAt(t);
+    if (li !== curLyric) setLyric(li);
+    if (started) opening.classList.add('hide');
+    climax.classList.toggle('on', t >= 112.5 && t < 145.2);
+    var endish = (t >= 145.2) || audio.ended;
+    final.classList.toggle('on', !!endish);
+  }
+
+  function loop() {
+    if (!rafOn) return;
+    render(audio.currentTime);
+    window.requestAnimationFrame(loop);
+  }
+
+  function startLoop() { if (!rafOn) { rafOn = true; loop(); } }
+  function stopLoop() { rafOn = false; }
+
+  function play() {
+    started = true;
+    opening.classList.add('hide');
+    if (audio.ended || (dur && audio.currentTime >= dur - 0.25)) { audio.currentTime = 0; render(0); }
+    var pr = audio.play();
+    if (pr && pr.catch) pr.catch(function () { /* 자동재생 차단 시 사용자가 다시 누르면 재생 */ });
+  }
+
+  audio.addEventListener('loadedmetadata', function () {
+    if (isFinite(audio.duration) && audio.duration > 1) dur = audio.duration;
+    render(audio.currentTime);
+  });
+  audio.addEventListener('play', function () {
+    ppBtn.textContent = '❚❚';
+    ppBtn.setAttribute('aria-label', '일시정지');
+    startLoop();
+  });
+  audio.addEventListener('pause', function () {
+    ppBtn.textContent = '▶';
+    ppBtn.setAttribute('aria-label', '재생');
+    stopLoop();
+    render(audio.currentTime);
+  });
+  audio.addEventListener('timeupdate', function () { if (!rafOn) render(audio.currentTime); });
+  audio.addEventListener('ended', function () {
+    render(dur);
+    final.classList.add('on');
+  });
+  audio.addEventListener('volumechange', function () {
+    muteBtn.textContent = audio.muted ? '🔇' : '🔊';
+    muteBtn.setAttribute('aria-label', audio.muted ? '소리 켜기' : '소리 끄기');
+  });
+
+  $('start').addEventListener('click', function (e) { e.stopPropagation(); play(); });
+  $('replay').addEventListener('click', function (e) {
+    e.stopPropagation();
+    audio.currentTime = 0;
+    render(0);
+    play();
+  });
+  $('closeFinal').addEventListener('click', function (e) {
+    e.stopPropagation();
+    audio.pause();
+    final.classList.remove('on');
+    var y = document.querySelector('.plaque');
+    if (y) y.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  function toggle() {
+    if (audio.paused) play(); else audio.pause();
+  }
+  ppBtn.addEventListener('click', function (e) { e.stopPropagation(); toggle(); });
+  stage.addEventListener('click', function (e) {
+    if (e.target.closest('button')) return;
+    toggle();
+  });
+
+  $('prev').addEventListener('click', function (e) {
+    e.stopPropagation();
+    var i = sceneAt(audio.currentTime);
+    var target = (audio.currentTime - SCENES[i].t > 1.4 && i > 0) ? SCENES[i].t : SCENES[Math.max(0, i - 1)].t;
+    audio.currentTime = target;
+    render(target);
+  });
+  $('next').addEventListener('click', function (e) {
+    e.stopPropagation();
+    var i = sceneAt(audio.currentTime);
+    var t = (i + 1 < SCENES.length) ? SCENES[i + 1].t : dur - 0.3;
+    audio.currentTime = t;
+    render(t);
+  });
+
+  muteBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    audio.muted = !audio.muted;
+    muteBtn.textContent = audio.muted ? '🔇' : '🔊';
+  });
+
+  function seekTo(clientX) {
+    var r = seek.getBoundingClientRect();
+    var x = (clientX - r.left) / r.width;
+    x = Math.max(0, Math.min(1, x));
+    audio.currentTime = x * dur;
+    render(audio.currentTime);
+  }
+  seek.addEventListener('pointerdown', function (e) {
+    seeking = true;
+    if (seek.setPointerCapture) { try { seek.setPointerCapture(e.pointerId); } catch (err) {} }
+    seekTo(e.clientX);
+    e.preventDefault();
+  });
+  seek.addEventListener('pointermove', function (e) { if (seeking) seekTo(e.clientX); });
+  seek.addEventListener('pointerup', function () { seeking = false; });
+  seek.addEventListener('pointercancel', function () { seeking = false; });
+  seek.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { audio.currentTime = Math.min(dur, audio.currentTime + 5); render(audio.currentTime); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { audio.currentTime = Math.max(0, audio.currentTime - 5); render(audio.currentTime); e.preventDefault(); }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+    if (tag === 'input' || tag === 'textarea' || e.target === seek) return;
+    if (e.code === 'Space') { e.preventDefault(); toggle(); }
+    if (e.code === 'ArrowRight') { audio.currentTime = Math.min(dur, audio.currentTime + 5); render(audio.currentTime); }
+    if (e.code === 'ArrowLeft') { audio.currentTime = Math.max(0, audio.currentTime - 5); render(audio.currentTime); }
+  });
+
+  /* 링크 복사 · 공유 */
+  var copied = $('copied');
+  function flash(msg) {
+    copied.textContent = msg;
+    window.setTimeout(function () { copied.textContent = ''; }, 2600);
+  }
+  $('copy').addEventListener('click', function () {
+    var url = location.href.split('#')[0];
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { flash('링크를 복사했습니다.'); },
+        function () { legacyCopy(url); });
+    } else { legacyCopy(url); }
+  });
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); flash('링크를 복사했습니다.'); }
+    catch (err) { flash('주소창의 주소를 복사해 주세요.'); }
+    document.body.removeChild(ta);
+  }
+  $('shareBtn').addEventListener('click', function () {
+    var url = location.href.split('#')[0];
+    if (navigator.share) {
+      navigator.share({
+        title: '경감 이종봉 · 서른일곱 해의 헌신',
+        text: '고생 많으셨습니다, 경감 이종봉. 37년의 헌정 뮤직비디오입니다.',
+        url: url
+      }).catch(function () {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(function () { flash('공유 기능이 없어 링크를 복사했습니다.'); });
+    } else { legacyCopy(url); }
+  });
+
+  /* 첫 화면 */
+  applyScene(0);
+  render(0);
+})();
+</script>
+</body>
+</html>
