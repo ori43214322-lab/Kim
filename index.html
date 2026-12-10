@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#E9EBE6">
 
-<title>신창파출소 AI 안전 웹앱 3종 · 범죄예방송 · 창2·3동</title>
-<meta name="description" content="신창파출소(서울 도봉구 창2·3동) 현장용 AI 웹앱 3종 — 파출소 3초 생활민원 도우미, 어르신 보이스피싱 30초 판별기, 창2·3동 순찰·예방 대시보드 — 와 관리반이 만든 1집 앨범 《범죄예방송 THE PROMISE》 6트랙·북릿 12장.">
+<title>신창파출소 AI 안전 웹앱 3종 · 파출소장 활약상 · 범죄예방송 · 창2·3동</title>
+<meta name="description" content="신창파출소(서울 도봉구 창2·3동) 현장용 AI 웹앱 3종 — 파출소 3초 생활민원 도우미, 어르신 보이스피싱 30초 판별기, 창2·3동 순찰·예방 대시보드 — 와 파출소장 야간 합동순찰 현장 사진 7컷, 관리반이 만든 1집 앨범 《범죄예방송 THE PROMISE》 6트랙·북릿 12장.">
 <style>
   *,*::before,*::after{box-sizing:border-box}
   html{
@@ -377,30 +377,30 @@
   footer a{color:var(--ink2);text-decoration:none;border-bottom:1px dotted var(--line2)}
   footer .kb{font-family:var(--mono);font-size:11.5px}
 
-  /* ── 홈 화면 설치 (PWA) ── */
+  /* ── 홈 화면 설치 (PWA) · 슬림 1줄 바 ── */
   .install{
-    display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(12px,2.4vw,20px);align-items:center;
-    margin-top:clamp(20px,4vw,30px);padding:clamp(16px,3vw,22px);
+    display:flex;align-items:center;gap:10px;
+    margin-top:clamp(14px,2.6vw,20px);padding:7px 10px;
     background:linear-gradient(135deg,rgba(255,180,74,.10),transparent 60%),var(--panel);
-    border:1px solid rgba(255,180,74,.38);border-radius:var(--r);box-shadow:var(--shadow);
+    border:1px solid rgba(255,180,74,.38);border-radius:14px;box-shadow:var(--shadow);
   }
-  .install img{width:clamp(64px,14vw,88px);height:auto;border-radius:22%;box-shadow:0 10px 24px -12px rgba(0,0,0,.7);display:block}
-  .install h2{margin:0;font-size:clamp(15.5px,2.6vw,18px);letter-spacing:-.015em;line-height:1.35}
-  .install p{margin:8px 0 0;font-size:14.5px;line-height:1.65;color:var(--ink2)}
-  .inst-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+  .install img{width:38px;height:38px;flex:0 0 auto;border-radius:22%;box-shadow:0 6px 14px -8px rgba(0,0,0,.7);display:block}
+  .install h2{margin:0;min-width:0;flex:1 1 auto;font-size:14px;letter-spacing:-.015em;line-height:1.35;font-weight:800}
+  .install h2 span{display:block;font-size:11.5px;font-weight:600;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .install p{margin:0;font-size:12.5px;line-height:1.5;color:var(--ink2)}
+  .inst-acts{display:flex;align-items:center;gap:8px;margin:0 0 0 auto;flex:0 0 auto}
   .inst-btn{
-    display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border:0;border-radius:11px;
-    background:var(--amber);color:var(--amber-ink);font:inherit;font-size:14.5px;font-weight:800;cursor:pointer;
+    display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border:0;border-radius:10px;
+    background:var(--amber);color:var(--amber-ink);font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;white-space:nowrap;
   }
   .inst-btn:active{transform:translateY(1px)}
-  .inst-done{font-size:12.5px;color:var(--green);font-weight:700}
-  .inst-how{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:13.5px;line-height:1.6;color:var(--mut)}
-  .inst-how b{color:var(--ink2);font-weight:700}
-  .inst-how span{color:var(--ink);font-weight:600}
-  @media (max-width:560px){
-    .install{grid-template-columns:1fr;text-align:center;justify-items:center}
-    .inst-acts{justify-content:center}
-    .inst-how{text-align:left}
+  .inst-done{font-size:12px;color:var(--green);font-weight:700;white-space:nowrap}
+  @media (max-width:430px){
+    .install{gap:8px;padding:6px 8px}
+    .install img{width:32px;height:32px}
+    .install h2{font-size:12.5px}
+    .install h2 span{display:none}
+    .inst-btn{min-height:34px;padding:0 11px;font-size:12.5px}
   }
 
 
@@ -483,13 +483,13 @@ h1 em{color:#1E293B;background:#E7D7A8;border-radius:6px;padding:1px 8px;box-dec
 .section-head h2{font-family:var(--body);font-size:15px;letter-spacing:0;text-transform:none;color:#1E293B;font-weight:800}
 .section-head span{font-family:var(--body);font-size:13px;color:#5B6874}
 .apps{gap:clamp(16px,2.4vw,22px)}
-@media (min-width:820px){.apps{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:820px){.apps{grid-template-columns:repeat(2,1fr)}}
 .app{background:#F8F9F6;border:1.5px solid #CBD5E1;border-radius:16px;box-shadow:var(--shadow)}
 @media (hover:hover){.app:hover{transform:translateY(-2px);box-shadow:0 1px 2px rgba(30,41,59,.06),0 20px 34px -24px rgba(30,41,59,.7)}}
 .app::after{height:6px;opacity:1;border-bottom:0}
-.app.a1{--accent:#D9BE7E}.app.a2{--accent:#96B3D1}.app.a3{--accent:#A6C4AF}.app.a4{--accent:#D3A79B}
+.app.a1{--accent:#D9BE7E}.app.a2{--accent:#96B3D1}.app.a3{--accent:#A6C4AF}.app.a4{--accent:#D3A79B}.app.a5{--accent:#C9B7A6}
 .ico{background:#EFF1EC;border:1.5px solid #CBD5E1;border-radius:12px}
-.app.a1 .ico{background:#F2EBD8}.app.a2 .ico{background:#E3EAF3}.app.a3 .ico{background:#E4EDE6}.app.a4 .ico{background:#F1E4DF}
+.app.a1 .ico{background:#F2EBD8}.app.a2 .ico{background:#E3EAF3}.app.a3 .ico{background:#E4EDE6}.app.a4 .ico{background:#F1E4DF}.app.a5 .ico{background:#EFEAE3}
 .no{font-family:var(--body);font-weight:700;color:#5B6874}
 .app h3{font-weight:800;color:#1E293B}
 .app p.desc,.feat{color:#3F4B58}
@@ -499,8 +499,8 @@ h1 em{color:#1E293B;background:#E7D7A8;border-radius:6px;padding:1px 8px;box-dec
 .app .open:hover{filter:brightness(1.06)}
 .app .open:active{transform:translateY(1px);box-shadow:0 3px 8px -6px rgba(30,41,59,.7)}
 .app .path{font-family:var(--body);font-size:13px;color:#63707D}
-/* ── 04 범죄예방송 · 슬림 가로형 컴팩트 카드 ── */
-.app.a4{
+/* ── 05 범죄예방송 · 슬림 가로형 컴팩트 카드 ── */
+.app.a5{
   display:grid;
   grid-template-columns:auto minmax(0,1fr);
   grid-template-areas:"ico txt" "btn btn";
@@ -508,36 +508,36 @@ h1 em{color:#1E293B;background:#E7D7A8;border-radius:6px;padding:1px 8px;box-dec
   column-gap:12px;
   padding:13px 15px;
 }
-.app.a4 .ico{grid-area:ico;width:38px;height:38px;font-size:19px;border-radius:11px}
-.app.a4 .a4-txt{grid-area:txt;min-width:0}
-.app.a4 h3{margin:0;font-size:17px;line-height:1.35;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
-.app.a4 .a4-no{
+.app.a5 .ico{grid-area:ico;width:38px;height:38px;font-size:19px;border-radius:11px}
+.app.a5 .a5-txt{grid-area:txt;min-width:0}
+.app.a5 h3{margin:0;font-size:17px;line-height:1.35;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+.app.a5 .a5-no{
   display:inline-block;margin:0;padding:1px 7px;border-radius:999px;
   background:#EFF1EC;border:1px solid #CBD5E1;color:#5B6874;
   font-family:var(--body);font-size:11px;font-weight:800;letter-spacing:.02em;line-height:1.6;
 }
-.app.a4 h3 small{display:inline;margin:0;font-size:12.5px;font-weight:700;color:#5B6874;letter-spacing:0}
-.app.a4 p.desc{
+.app.a5 h3 small{display:inline;margin:0;font-size:12.5px;font-weight:700;color:#5B6874;letter-spacing:0}
+.app.a5 p.desc{
   margin:4px 0 0;font-size:13.5px;line-height:1.5;color:#3F4B58;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
 }
-.app.a4 .open{grid-area:btn;margin:10px 0 0;min-height:42px;padding:0 14px;font-size:14.5px;justify-content:center;gap:8px}
-.app.a4 .open .arw{font-size:15px}
+.app.a5 .open{grid-area:btn;margin:10px 0 0;min-height:42px;padding:0 14px;font-size:14.5px;justify-content:center;gap:8px}
+.app.a5 .open .arw{font-size:15px}
 @media (min-width:820px){
-  .app.a4{
+  .app.a5{
     grid-column:1 / -1;
     grid-template-columns:auto minmax(0,1fr) auto;
     grid-template-areas:"ico txt btn";
     column-gap:16px;
     padding:14px 20px;
   }
-  .app.a4 .ico{width:42px;height:42px;font-size:20px}
-  .app.a4 h3{font-size:17.5px}
-  .app.a4 p.desc{
+  .app.a5 .ico{width:42px;height:42px;font-size:20px}
+  .app.a5 h3{font-size:17.5px}
+  .app.a5 p.desc{
     margin-top:3px;font-size:13.5px;
     display:block;-webkit-line-clamp:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
-  .app.a4 .open{margin:0;min-height:44px;padding:0 18px;font-size:15px;justify-self:end}
+  .app.a5 .open{margin:0;min-height:44px;padding:0 18px;font-size:15px;justify-self:end}
 }
 .g{background:#F8F9F6;border:1.5px solid #CBD5E1;border-radius:16px;box-shadow:var(--shadow)}
 .g p{color:#3F4B58}
@@ -567,16 +567,17 @@ footer a{color:#1E293B;border-bottom-color:#AEB9C6}
 
   <header class="hero">
     <span class="eyebrow"><span class="live" aria-hidden="true"></span>신창파출소 · 도봉구 창2·3동</span>
-    <h1>현장에서 바로 쓰는<br><em>안전 웹앱 3종 · 범죄예방송</em></h1>
+    <h1>현장에서 바로 쓰는<br><em>안전 웹앱 3종 · 활약상 · 범죄예방송</em></h1>
     <p class="lede">
       창2·3동 관할 데이터와 현장 목소리로 만든 파출소용 웹앱입니다. 설치 없이 브라우저에서 바로 열리고,
-      인터넷이 느린 현장에서도 화면이 뜨면 그대로 동작합니다. 신창파출소 관리반이 직접 작사·작곡한
-      <b>범죄예방송 6트랙</b>(1집 《THE PROMISE》)도 함께 담았습니다.
+      인터넷이 느린 현장에서도 화면이 뜨면 그대로 동작합니다. 파출소장이 직접 뛴 야간 합동순찰 현장 사진 7컷과,
+      신창파출소 관리반이 직접 작사·작곡한 <b>범죄예방송 6트랙</b>(1집 《THE PROMISE》)도 함께 담았습니다.
     </p>
     <ul class="facts">
       <li>관할 <b>39,843명</b> · 1.72㎢</li>
       <li>65세 이상 <b>26.3%</b></li>
       <li>1인가구 <b>40.0%</b></li>
+      <li>현장 사진 <b>7컷</b></li>
       <li>범죄예방송 <b>6트랙</b></li>
       <li>데이터 기준 <b>2026-12</b></li>
     </ul>
@@ -584,24 +585,17 @@ footer a{color:#1E293B;border-bottom-color:#AEB9C6}
 
 
   <section class="install" aria-labelledby="instTitle">
-    <img src="./icons/icon-192.png" alt="신창파출소 앱 아이콘" width="88" height="88" loading="lazy">
-    <div>
-      <h2 id="instTitle">📱 휴대폰 홈 화면에 ‘신창파출소’ 앱으로 설치</h2>
-      <p>주소창 없이 앱처럼 전체 화면으로 열리고, 한 번 열어 두면 인터넷이 끊겨도 저장된 화면이 뜹니다.</p>
-      <div class="inst-acts">
-        <button type="button" id="installBtn" class="inst-btn">📱 설치하기</button>
-        <span class="inst-done" id="instDone" hidden>이미 앱으로 설치되어 있습니다 ✓</span>
-      </div>
-      <ul class="inst-how">
-        <li><b>안드로이드(크롬)</b> — 오른쪽 위 ⋮ → <span>앱 설치</span> 또는 <span>홈 화면에 추가</span></li>
-        <li><b>아이폰(사파리)</b> — 아래 공유 버튼 → <span>홈 화면에 추가</span></li>
-      </ul>
+    <img src="./icons/icon-192.png" alt="신창파출소 앱 아이콘" width="38" height="38" loading="lazy">
+    <h2 id="instTitle">신창파출소 앱 설치<span>주소창 없이 전체 화면 · 인터넷 끊겨도 저장된 화면</span></h2>
+    <div class="inst-acts">
+      <button type="button" id="installBtn" class="inst-btn">📱 설치하기</button>
+      <span class="inst-done" id="instDone" hidden>설치됨 ✓</span>
     </div>
   </section>
 
   <div class="section-head">
-    <h2>웹앱 3종 · 범죄예방송</h2>
-    <span>클릭하면 새 화면으로 열립니다</span>
+    <h2>웹앱 3종 · 활약상 · 범죄예방송</h2>
+    <span>카드를 누르면 새 화면으로 열립니다</span>
   </div>
 
   <main class="apps">
@@ -655,9 +649,25 @@ footer a{color:#1E293B;border-bottom-color:#AEB9C6}
     </article>
 
     <article class="app a4">
+      <div class="app-top">
+        <div class="ico" aria-hidden="true">📸</div>
+        <span class="no">04</span>
+      </div>
+      <h3>파출소장 활약상</h3>
+      <p class="desc">통장 회의·치안 간담회부터 신창시장·창동골목시장 야간 합동순찰까지 — 파출소장이 직접 뛴 밤의 현장 사진 7장을 슬라이드로 봅니다.</p>
+      <ul class="feat">
+        <li>큰 사진 슬라이드 — 쓸어 넘기기·화살표·자동 넘김</li>
+        <li>사진별 현장 설명·태그, 썸네일로 바로 찾기</li>
+        <li>사진을 누르면 전체 화면 크게 보기, 얼굴은 모자이크</li>
+      </ul>
+      <a class="open" href="./chief-activities/">바로 열기 <span class="arw" aria-hidden="true">→</span></a>
+      <p class="path">/chief-activities/</p>
+    </article>
+
+    <article class="app a5">
       <div class="ico" aria-hidden="true">🎵</div>
-      <div class="a4-txt">
-        <h3><span class="no a4-no">04</span>범죄예방송<small>신창파출소 1집 · THE PROMISE</small></h3>
+      <div class="a5-txt">
+        <h3><span class="no a5-no">05</span>범죄예방송<small>신창파출소 1집 · THE PROMISE</small></h3>
         <p class="desc">관리반 직접 작사·작곡 6트랙 — 노래와 큰 자막으로 익히는 학교안전·사이버·보이스피싱·귀가길 안전송</p>
       </div>
       <a class="open" href="./crime-prevention-song/">바로 열기 <span class="arw" aria-hidden="true">→</span></a>
@@ -672,7 +682,7 @@ footer a{color:#1E293B;border-bottom-color:#AEB9C6}
     </div>
     <div class="g">
       <h4>🔒 개인정보 없음</h4>
-      <p>세 앱과 노래 페이지 모두 공개 자료·자체 제작 영상과 공공번호만 담았습니다. 입력한 판별 기록·점검 체크는 서버로 보내지 않고 그 브라우저에만 남습니다.</p>
+      <p>세 앱과 활약상·노래 페이지 모두 공개 자료·자체 촬영 사진·영상과 공공번호만 담았습니다. 사진 속 얼굴은 모자이크 처리했고, 입력한 판별 기록·점검 체크는 서버로 보내지 않고 그 브라우저에만 남습니다.</p>
     </div>
     <div class="g">
       <h4>📌 참고용 안내</h4>

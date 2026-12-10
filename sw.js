@@ -1,5 +1,5 @@
 /* 신창파출소 AI 치안 웹앱 · 오프라인 캐시 */
-const CACHE = 'sinchang-v7';
+const CACHE = 'sinchang-v8';
 const BASE = '/Kim/';
 const PAGES = [
   BASE,
@@ -12,6 +12,15 @@ const PAGES = [
   BASE + 'chang23-patrol-dashboard/index.html',
   BASE + 'crime-prevention-song/',
   BASE + 'crime-prevention-song/index.html',
+  BASE + 'chief-activities/',
+  BASE + 'chief-activities/index.html',
+  BASE + 'chief-activities/photos/01.jpg',
+  BASE + 'chief-activities/photos/02.jpg',
+  BASE + 'chief-activities/photos/03.jpg',
+  BASE + 'chief-activities/photos/04.jpg',
+  BASE + 'chief-activities/photos/05.jpg',
+  BASE + 'chief-activities/photos/06.jpg',
+  BASE + 'chief-activities/photos/07.jpg',
   BASE + 'manifest.json',
   BASE + 'icons/icon-192.png',
   BASE + 'icons/icon-512.png',
