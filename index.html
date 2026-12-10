@@ -224,6 +224,7 @@
   .app.a1{--accent:var(--amber)}
   .app.a2{--accent:var(--cyan)}
   .app.a3{--accent:var(--green)}
+  .app.a4{--accent:var(--rose,var(--amber))}
 
   .app-top{
     display:flex;
@@ -482,7 +483,7 @@ h1 em{color:#1E293B;background:#E7D7A8;border-radius:6px;padding:1px 8px;box-dec
 .section-head h2{font-family:var(--body);font-size:15px;letter-spacing:0;text-transform:none;color:#1E293B;font-weight:800}
 .section-head span{font-family:var(--body);font-size:13px;color:#5B6874}
 .apps{gap:clamp(16px,2.4vw,22px)}
-@media (min-width:820px){.apps{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:820px){.apps{grid-template-columns:repeat(3,1fr)}}
 .app{background:#F8F9F6;border:1.5px solid #CBD5E1;border-radius:16px;box-shadow:var(--shadow)}
 @media (hover:hover){.app:hover{transform:translateY(-2px);box-shadow:0 1px 2px rgba(30,41,59,.06),0 20px 34px -24px rgba(30,41,59,.7)}}
 .app::after{height:6px;opacity:1;border-bottom:0}
@@ -498,6 +499,46 @@ h1 em{color:#1E293B;background:#E7D7A8;border-radius:6px;padding:1px 8px;box-dec
 .app .open:hover{filter:brightness(1.06)}
 .app .open:active{transform:translateY(1px);box-shadow:0 3px 8px -6px rgba(30,41,59,.7)}
 .app .path{font-family:var(--body);font-size:13px;color:#63707D}
+/* ── 04 범죄예방송 · 슬림 가로형 컴팩트 카드 ── */
+.app.a4{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  grid-template-areas:"ico txt" "btn btn";
+  align-items:center;
+  column-gap:12px;
+  padding:13px 15px;
+}
+.app.a4 .ico{grid-area:ico;width:38px;height:38px;font-size:19px;border-radius:11px}
+.app.a4 .a4-txt{grid-area:txt;min-width:0}
+.app.a4 h3{margin:0;font-size:17px;line-height:1.35;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+.app.a4 .a4-no{
+  display:inline-block;margin:0;padding:1px 7px;border-radius:999px;
+  background:#EFF1EC;border:1px solid #CBD5E1;color:#5B6874;
+  font-family:var(--body);font-size:11px;font-weight:800;letter-spacing:.02em;line-height:1.6;
+}
+.app.a4 h3 small{display:inline;margin:0;font-size:12.5px;font-weight:700;color:#5B6874;letter-spacing:0}
+.app.a4 p.desc{
+  margin:4px 0 0;font-size:13.5px;line-height:1.5;color:#3F4B58;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.app.a4 .open{grid-area:btn;margin:10px 0 0;min-height:42px;padding:0 14px;font-size:14.5px;justify-content:center;gap:8px}
+.app.a4 .open .arw{font-size:15px}
+@media (min-width:820px){
+  .app.a4{
+    grid-column:1 / -1;
+    grid-template-columns:auto minmax(0,1fr) auto;
+    grid-template-areas:"ico txt btn";
+    column-gap:16px;
+    padding:14px 20px;
+  }
+  .app.a4 .ico{width:42px;height:42px;font-size:20px}
+  .app.a4 h3{font-size:17.5px}
+  .app.a4 p.desc{
+    margin-top:3px;font-size:13.5px;
+    display:block;-webkit-line-clamp:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .app.a4 .open{margin:0;min-height:44px;padding:0 18px;font-size:15px;justify-self:end}
+}
 .g{background:#F8F9F6;border:1.5px solid #CBD5E1;border-radius:16px;box-shadow:var(--shadow)}
 .g p{color:#3F4B58}
 .g kbd{font-family:var(--body);font-weight:800;background:#F2EBD8;border:1.5px solid #CBD5E1;border-radius:6px;color:#1E293B}
@@ -614,19 +655,12 @@ footer a{color:#1E293B;border-bottom-color:#AEB9C6}
     </article>
 
     <article class="app a4">
-      <div class="app-top">
-        <div class="ico" aria-hidden="true">🎵</div>
-        <span class="no">04</span>
+      <div class="ico" aria-hidden="true">🎵</div>
+      <div class="a4-txt">
+        <h3><span class="no a4-no">04</span>범죄예방송<small>신창파출소 1집 · THE PROMISE</small></h3>
+        <p class="desc">관리반 직접 작사·작곡 6트랙 — 노래와 큰 자막으로 익히는 학교안전·사이버·보이스피싱·귀가길 안전송</p>
       </div>
-      <h3>범죄예방송<small style="display:block;margin-top:5px;font-size:13.5px;font-weight:700;color:#5B6874;letter-spacing:0">신창파출소 1집 · THE PROMISE</small></h3>
-      <p class="desc">관리반이 직접 작사·작곡한 6트랙 앨범 《THE PROMISE》입니다. 학교안전·사이버·보이스피싱·귀가길·학폭·캠페인송을 노래와 큰 자막으로 익힙니다.</p>
-      <ul class="feat">
-        <li>수록곡 6트랙 + 앨범 북릿 12장</li>
-        <li>카드를 누르면 바로 재생 — 전체 화면·음량 조절</li>
-        <li>어르신도 따라 부르기 쉬운 후렴과 큰 자막</li>
-      </ul>
       <a class="open" href="./crime-prevention-song/">바로 열기 <span class="arw" aria-hidden="true">→</span></a>
-      <p class="path">/crime-prevention-song/</p>
     </article>
 
   </main>
