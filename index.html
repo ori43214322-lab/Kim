@@ -598,6 +598,41 @@ footer a{color:#1E293B;border-bottom-color:#AEB9C6}
 .sheet-btn.ghost{background:#F8F9F6;color:#1E293B;border:1.5px solid #CBD5E1;box-shadow:none}
 .sheet-close,.sheet-x{border:1.5px solid #CBD5E1;color:#1E293B}
 @media (max-width:560px){.sheet-card{border-radius:20px 20px 0 0}}
+/* ── 맨 아래 메인 포털 QR ── */
+.qr-main{
+  grid-column:1 / -1;
+  display:flex;align-items:center;gap:clamp(12px,2.4vw,18px);
+  margin:0;padding:13px clamp(13px,3vw,17px);
+  background:#F8F9F6;border:1.5px solid #CBD5E1;border-radius:16px;box-shadow:var(--shadow);
+}
+.qr-main figure{
+  margin:0;flex:0 0 auto;display:grid;place-items:center;
+  padding:6px;background:#FFFDF9;border:1.5px solid #E1E5DE;border-radius:13px;
+}
+.qr-main figure img{
+  display:block;width:clamp(80px,20vw,106px);height:auto;border-radius:7px;
+}
+.qr-main .qr-txt{min-width:0;flex:1 1 auto}
+.qr-main h3{
+  margin:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 8px;
+  font-size:clamp(15px,2.6vw,16.5px);font-weight:800;color:#1E293B;letter-spacing:-.02em;line-height:1.38;
+}
+.qr-main .qr-chip{
+  display:inline-block;padding:1px 8px;border-radius:999px;
+  background:#F2EBD8;border:1.5px solid #D9C58C;color:#7A6330;
+  font-size:11.5px;font-weight:800;letter-spacing:.04em;line-height:1.55;
+}
+.qr-main p{margin:6px 0 0;font-size:13.5px;line-height:1.55;color:#3F4B58}
+.qr-main .qr-url{
+  display:inline-block;margin-top:7px;max-width:100%;
+  font-size:12.5px;font-weight:700;color:#1E293B;text-decoration:none;
+  border-bottom:1.5px dotted #AEB9C6;word-break:break-all;
+}
+.qr-main .qr-url:hover{border-bottom-style:solid}
+@media (max-width:420px){
+  .qr-main{gap:11px;padding:12px 12px}
+  .qr-main p{font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -706,6 +741,17 @@ footer a{color:#1E293B;border-bottom-color:#AEB9C6}
       </div>
       <a class="open" href="./crime-prevention-song/">바로 열기 <span class="arw" aria-hidden="true">→</span></a>
     </article>
+
+    <section class="qr-main" aria-labelledby="qrMainTitle">
+      <figure>
+        <img src="./qr-main.png" alt="신창파출소 AI치안 포털 주소로 연결되는 QR코드" width="106" height="106" loading="lazy" decoding="async">
+      </figure>
+      <div class="qr-txt">
+        <h3 id="qrMainTitle"><span class="qr-chip">QR</span>신창파출소 AI치안 메인 포털</h3>
+        <p>휴대폰 카메라로 QR을 비추면 이 포털이 그대로 열립니다. 가까운 분께 바로 보여 주세요.</p>
+        <a class="qr-url" href="https://ori43214322-lab.github.io/Kim/">ori43214322-lab.github.io/Kim/</a>
+      </div>
+    </section>
 
   </main>
 
