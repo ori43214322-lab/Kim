@@ -12,7 +12,7 @@
 | 01 | 파출소 3초 생활민원·안전 도우미 | https://ori43214322-lab.github.io/Kim/police-civil-helper/ |
 | 02 | 어르신 보이스피싱·스캠 30초 판별기 | https://ori43214322-lab.github.io/Kim/voice-phishing-checker/ |
 | 03 | 창2·3동 순찰·예방 대시보드 | https://ori43214322-lab.github.io/Kim/chang23-patrol-dashboard/ |
-| 04 | 파출소장 활약상 — 야간 합동순찰 현장 7컷 | https://ori43214322-lab.github.io/Kim/chief-activities/ |
+| 04 | 파출소장 활약상 — 현장 기록 8컷 | https://ori43214322-lab.github.io/Kim/chief-activities/ |
 | 05 | 범죄예방송 — 신창파출소 1집 《THE PROMISE》 | https://ori43214322-lab.github.io/Kim/crime-prevention-song/ |
 
 ## 각 앱 소개
@@ -36,7 +36,7 @@
 - 입력한 체크·메모는 항목별로 브라우저에 저장
 
 ### 04 · 파출소장 활약상 — `chief-activities/`
-파출소장이 직접 뛴 밤의 현장 기록 7컷입니다. 통장 회의·치안 간담회, 신창시장·창동골목시장 야간 합동순찰.
+파출소장이 직접 뛴 현장 기록 8컷입니다. 비 오는 등굣길 서울신화초등학교 앞, 창2동 통장 회의·치안 간담회, 신창시장·창동골목시장 야간 합동순찰.
 - 큰 사진 슬라이드(좌우 화살표·손가락 쓸어 넘기기·6초 자동 넘김 토글), `1 / 7` 배지
 - 사진별 현장 설명·태그, 아래 썸네일 스트립으로 바로 이동, 누르면 전체 화면 라이트박스
 - 상단 112 긴급신고·02-2289-9823 버튼, 하단 앱 이동 링크 ①~⑤
@@ -58,7 +58,7 @@
 ├── voice-phishing-checker/index.html
 ├── chang23-patrol-dashboard/index.html
 ├── chief-activities/index.html             # 파출소장 활약상 (슬라이드)
-├── chief-activities/photos/01~07.jpg       # 모자이크 처리한 현장 사진 7장
+├── chief-activities/photos/01~08.jpg       # 모자이크 처리한 현장 사진 8장
 ├── crime-prevention-song/index.html        # 범죄예방송 (1집 THE PROMISE)
 ├── crime-prevention-song/videos/*.mp4|jpg  # 트랙 6편 영상 + 썸네일
 ├── crime-prevention-song/booklet/*.jpg     # 앨범 북릿 12장
