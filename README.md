@@ -1,4 +1,4 @@
-# 신창파출소 AI 안전 웹앱 3종 · 범죄예방송
+# 신창파출소 AI 안전 웹앱 3종 · 범죄예방송 (1집 THE PROMISE)
 
 서울 도봉구 **창2·3동 관할(신창파출소)** 현장 업무를 돕는 단독 실행형 웹앱 3종입니다.
 설치·로그인·서버 없이 브라우저에서 바로 열리며, 세 앱 모두 외부 이미지·폰트·스크립트를 쓰지 않는
@@ -12,7 +12,7 @@
 | 01 | 파출소 3초 생활민원·안전 도우미 | https://ori43214322-lab.github.io/Kim/police-civil-helper/ |
 | 02 | 어르신 보이스피싱·스캠 30초 판별기 | https://ori43214322-lab.github.io/Kim/voice-phishing-checker/ |
 | 03 | 창2·3동 순찰·예방 대시보드 | https://ori43214322-lab.github.io/Kim/chang23-patrol-dashboard/ |
-| 04 | 범죄예방송 6곡(관리반 작사·작곡) | https://ori43214322-lab.github.io/Kim/crime-prevention-song/ |
+| 04 | 범죄예방송 — 신창파출소 1집 《THE PROMISE》 | https://ori43214322-lab.github.io/Kim/crime-prevention-song/ |
 
 ## 각 앱 소개
 
@@ -34,11 +34,12 @@
 - 창2동 vs 창3동 비교 차트, 우선순위 Top 5, 취약지 8곳 점검 체크리스트 + 현장 메모
 - 입력한 체크·메모는 항목별로 브라우저에 저장
 
-### 04 · 범죄예방송 6곡 — `crime-prevention-song/`
-신창파출소 관리반이 직접 작사·작곡한 노래 6곡을 카드형 플레이어로 모았습니다.
-- 01 클릭 전에 한 번 더(사이버·SNS) · 02 친구야, 너 편이야(학교폭력) · 03 당신 곁을 지켜요(야간 순찰)
-- 04 보이스피싱 속지마세요!(0:45) · 05 신창파출소의 약속(어린이 보호구역) · 06 인사 한 번 웃음 한 번(어르신 안부)
-- 영상은 `crime-prevention-song/videos/`(썸네일 jpg 함께), 서비스워커는 mp4를 오프라인 캐시에서 제외합니다.
+### 04 · 범죄예방송 — 신창파출소 1집 《THE PROMISE》 — `crime-prevention-song/`
+관리반(김대영)이 작사·작곡한 6트랙 앨범입니다. Chief producer 신창소장 조주형 · SINCE 1990 // RELEASE 2026.
+- Track 01 신창파출소의 약속(학교안전·Main Title, 4:02) · Track 02 클릭 전에 한번 더(사이버 힙합, 2:11)
+- Track 03 사칭전화 확인(보이스피싱 Synth-Pop, 0:45 · 영상 제목 ‘보이스피싱 속지마세요!’) · Track 04 당신곁을 지켜요(귀가길 안전송, 3:36)
+- Track 05 친구야 네편(학폭 발라드, 2:20) · Track 06 안전한 우리동네(캠페인송, 2:59 · 영상 속 후렴 ‘인사 한 번 웃음 한 번’)
+- 앨범 북릿 12장은 `crime-prevention-song/booklet/`, 영상·썸네일은 `videos/`. 서비스워커는 mp4를 오프라인 캐시에서 제외합니다.
 
 ## 저장소 구조
 
@@ -48,8 +49,9 @@
 ├── police-civil-helper/index.html
 ├── voice-phishing-checker/index.html
 ├── chang23-patrol-dashboard/index.html
-├── crime-prevention-song/index.html        # 범죄예방송 6곡
-├── crime-prevention-song/videos/*.mp4|jpg  # 영상 6편 + 썸네일
+├── crime-prevention-song/index.html        # 범죄예방송 (1집 THE PROMISE)
+├── crime-prevention-song/videos/*.mp4|jpg  # 트랙 6편 영상 + 썸네일
+├── crime-prevention-song/booklet/*.jpg     # 앨범 북릿 12장
 └── .nojekyll                     # GitHub Pages에서 Jekyll 처리 생략
 ```
 
