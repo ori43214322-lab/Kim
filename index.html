@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#FFFBF2">
+<meta name="theme-color" content="#E9EBE6">
 
-<title>신창파출소 AI 안전 웹앱 3종 · 창2·3동</title>
-<meta name="description" content="신창파출소(서울 도봉구 창2·3동) 현장용 AI 웹앱 3종 — 파출소 3초 생활민원 도우미, 어르신 보이스피싱 30초 판별기, 창2·3동 순찰·예방 대시보드.">
+<title>신창파출소 AI 안전 웹앱 3종 · 범죄예방송 · 창2·3동</title>
+<meta name="description" content="신창파출소(서울 도봉구 창2·3동) 현장용 AI 웹앱 3종 — 파출소 3초 생활민원 도우미, 어르신 보이스피싱 30초 판별기, 창2·3동 순찰·예방 대시보드 — 와 관리반이 직접 만든 범죄예방송 6곡.">
 <style>
   *,*::before,*::after{box-sizing:border-box}
   html{
@@ -438,7 +438,7 @@
 </style>
 <!-- PWA: 홈 화면 설치 -->
 <link rel="manifest" href="/Kim/manifest.json">
-<meta name="theme-color" content="#FFFBF2">
+<meta name="theme-color" content="#E9EBE6">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -448,72 +448,77 @@
 <!-- 글씨체: Pretendard Variable (데스크핑 참고) -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<style id="bright-theme">
-/* ═══ 2026-12-10 밝은 톤 개편 (데스크핑 글씨체·색감 참고) ═══ */
+<style id="mid-theme">
+/* ═══ 2026-12-10 중간 밝기 톤 (웜 스톤 배경 · 슬레이트 테두리 · 차분한 포인트) ═══ */
 :root{
   color-scheme:light;
-  --bg:#FFFBF2;--bg2:#FFFBF2;
-  --panel:#FFFFFF;--panel2:#FFFFFF;
-  --line:#1F261E;--line2:#1F261E;
-  --ink:#1F261E;--ink2:#3D463A;--mut:#6B7466;
-  --amber:#FFE566;--amber-ink:#1F261E;--amber-soft:#FFF4B8;
-  --cyan:#2F6BD8;--cyan-soft:#DCEEFF;
-  --red:#E11D48;--red-soft:#FFE4E6;
-  --green:#4EB857;
+  --bg:#E9EBE6;--bg2:#EFF1EC;
+  --panel:#F8F9F6;--panel2:#F2F4EF;
+  --line:#CBD5E1;--line2:#AEB9C6;
+  --ink:#1E293B;--ink2:#3F4B58;--mut:#5B6874;
+  --amber:#C9A75C;--amber-ink:#2A2413;--amber-soft:#F2EBD8;
+  --blue:#4A6E9C;--blue-soft:#E3EAF3;
+  --rose:#B07A6E;--rose-soft:#F1E4DF;
+  --red:#B4453F;--red-soft:#F6E5E4;
+  --green:#4E8B62;--green-soft:#E4EDE6;
   --grid:transparent;
-  --shadow:0 3px 0 #1F261E;
+  --shadow:0 1px 2px rgba(30,41,59,.05), 0 16px 28px -24px rgba(30,41,59,.62);
   --body:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--display:var(--body);
 }
-body{background:#FFFBF2;font-family:var(--body);font-size:17.5px}
+body{background:#E9EBE6;font-family:var(--body);font-size:17.5px}
 body::before{
-  background-image:radial-gradient(rgba(31,38,30,.075) 1.3px,transparent 1.4px);
+  background-image:radial-gradient(rgba(30,41,59,.10) 1.3px,transparent 1.4px);
   background-size:22px 22px;mask-image:none;-webkit-mask-image:none;
 }
 h1,h2,h3,h4{font-family:var(--body);font-weight:800;letter-spacing:-.03em}
-h1 em{color:#1F261E;background:linear-gradient(180deg,transparent 60%,#FFE566 60%);border-radius:3px;padding:0 2px}
-.eyebrow{background:#FFF4B8;border:2px solid #1F261E;color:#1F261E;font-family:var(--body);font-size:13px;font-weight:800;letter-spacing:0;text-transform:none}
-.live{background:#E11D48;box-shadow:0 0 0 3px rgba(225,29,72,.16)}
-.lede{color:#3D463A}
-.facts li{background:#FFFFFF;border:1.5px solid #E4D9BE;color:#5C6656;font-family:var(--body);font-size:13.5px}
-.facts li b{color:#1F261E}
-.section-head{border-bottom:2px dashed #E4D9BE}
-.section-head h2{font-family:var(--body);font-size:15px;letter-spacing:0;text-transform:none;color:#1F261E;font-weight:800}
-.section-head span{font-family:var(--body);font-size:13px;color:#6B7466}
-.app{background:#FFFFFF;border:2px solid #1F261E;border-radius:16px;box-shadow:0 3px 0 #1F261E}
-@media (hover:hover){.app:hover{transform:translateY(-2px);box-shadow:0 5px 0 #1F261E}}
-.app::after{height:8px;opacity:1;border-bottom:2px solid #1F261E}
-.app.a1{--accent:#FFE566}.app.a2{--accent:#DCEEFF}.app.a3{--accent:#E8F7E9}
-.ico{background:#FFFBF2;border:2px solid #1F261E;border-radius:12px}
-.app.a1 .ico{background:#FFF4B8}.app.a2 .ico{background:#DCEEFF}.app.a3 .ico{background:#E8F7E9}
-.no{font-family:var(--body);font-weight:700;color:#6B7466}
-.app h3{font-weight:800}
-.app p.desc,.feat{color:#3D463A}
-.feat li::before{background:#1F261E;opacity:1}
-.app .open{background:#4EB857;color:#FFFFFF;border:2px solid #1F261E;border-radius:12px;box-shadow:0 3px 0 #1F261E;font-weight:800}
-.app.a2 .open,.app.a3 .open{background:#4EB857;color:#FFFFFF}
-.app .open:hover{filter:brightness(1.04)}
-.app .open:active{transform:translateY(2px);box-shadow:none}
-.app .path{font-family:var(--body);font-size:13px;color:#6B7466}
-.g{background:#FFFFFF;border:2px solid #1F261E;border-radius:16px;box-shadow:0 3px 0 #1F261E}
-.g p{color:#3D463A}
-.g kbd{font-family:var(--body);font-weight:800;background:#FFF4B8;border:1.5px solid #1F261E;border-radius:6px;color:#1F261E}
-.install{background:#FFF4B8;border:2px solid #1F261E;border-radius:16px;box-shadow:0 3px 0 #1F261E}
-.install p{color:#3D463A}
-.inst-btn{background:#4EB857;color:#FFFFFF;border:2px solid #1F261E;border-radius:12px;box-shadow:0 3px 0 #1F261E;font-weight:800}
-.inst-btn:active{transform:translateY(2px);box-shadow:none}
-.inst-done{color:#2F7A3C}
-.inst-how{color:#5C6656}
-footer{border-top:2px dashed #E4D9BE;color:#6B7466}
-footer a{color:#1F261E;border-bottom-color:#C7BFA8}
-.sheet-bg{background:rgba(31,38,30,.45)}
-.sheet-card{background:#FFFBF2;border:2px solid #1F261E;border-radius:20px;box-shadow:0 -18px 50px rgba(31,38,30,.3)}
-.sheet-card h2{font-weight:800}
-.sheet-steps li{color:#3D463A}
-.sheet-steps b{background:#FFE566;color:#1F261E;border:2px solid #1F261E}
-.sheet-note{background:#FFFFFF;border:1.5px solid #E4D9BE;border-radius:12px;color:#5C6656}
-.sheet-btn{background:#4EB857;color:#FFFFFF;border:2px solid #1F261E;border-radius:12px;box-shadow:0 3px 0 #1F261E}
-.sheet-btn.ghost{background:#FFFFFF;color:#1F261E;border:2px solid #1F261E;box-shadow:none}
-.sheet-close,.sheet-x{border:2px solid #1F261E;color:#1F261E}
+h1{font-size:clamp(28px,5.6vw,46px);color:#1E293B}
+h1 em{color:#1E293B;background:linear-gradient(180deg,transparent 62%,#E0C57B 62%);border-radius:3px;padding:0 2px}
+.eyebrow{background:#F2EBD8;border:1.5px solid #CBD5E1;color:#7A6330;font-family:var(--body);font-size:13px;font-weight:800;letter-spacing:0;text-transform:none}
+.live{background:#B4453F;box-shadow:0 0 0 3px rgba(180,69,63,.16)}
+.lede{color:#3F4B58}
+.facts li{background:#F8F9F6;border:1.5px solid #CBD5E1;color:#5B6874;font-family:var(--body);font-size:13.5px}
+.facts li b{color:#1E293B}
+.section-head{border-bottom:1.5px dashed #C9D1DA}
+.section-head h2{font-family:var(--body);font-size:15px;letter-spacing:0;text-transform:none;color:#1E293B;font-weight:800}
+.section-head span{font-family:var(--body);font-size:13px;color:#5B6874}
+.apps{gap:clamp(16px,2.4vw,22px)}
+@media (min-width:820px){.apps{grid-template-columns:repeat(2,1fr)}}
+.app{background:#F8F9F6;border:1.5px solid #CBD5E1;border-radius:16px;box-shadow:var(--shadow)}
+@media (hover:hover){.app:hover{transform:translateY(-2px);box-shadow:0 1px 2px rgba(30,41,59,.06),0 20px 34px -24px rgba(30,41,59,.7)}}
+.app::after{height:6px;opacity:1;border-bottom:0}
+.app.a1{--accent:#D9BE7E}.app.a2{--accent:#96B3D1}.app.a3{--accent:#A6C4AF}.app.a4{--accent:#D3A79B}
+.ico{background:#EFF1EC;border:1.5px solid #CBD5E1;border-radius:12px}
+.app.a1 .ico{background:#F2EBD8}.app.a2 .ico{background:#E3EAF3}.app.a3 .ico{background:#E4EDE6}.app.a4 .ico{background:#F1E4DF}
+.no{font-family:var(--body);font-weight:700;color:#5B6874}
+.app h3{font-weight:800;color:#1E293B}
+.app p.desc,.feat{color:#3F4B58}
+.feat li::before{background:#8A97A4;opacity:1}
+.app .open{background:#4E7A5F;color:#F8F9F6;border:1.5px solid #3E644C;border-radius:12px;box-shadow:0 8px 16px -12px rgba(30,41,59,.7);font-weight:800}
+.app.a2 .open,.app.a3 .open,.app.a4 .open{background:#4E7A5F;color:#F8F9F6}
+.app .open:hover{filter:brightness(1.06)}
+.app .open:active{transform:translateY(1px);box-shadow:0 3px 8px -6px rgba(30,41,59,.7)}
+.app .path{font-family:var(--body);font-size:13px;color:#63707D}
+.g{background:#F8F9F6;border:1.5px solid #CBD5E1;border-radius:16px;box-shadow:var(--shadow)}
+.g p{color:#3F4B58}
+.g kbd{font-family:var(--body);font-weight:800;background:#F2EBD8;border:1.5px solid #CBD5E1;border-radius:6px;color:#1E293B}
+.install{background:linear-gradient(135deg,rgba(224,197,123,.20),transparent 62%),#F8F9F6;border:1.5px solid #C6B489;border-radius:16px;box-shadow:var(--shadow)}
+.install p{color:#3F4B58}
+.inst-btn{background:#4E7A5F;color:#F8F9F6;border:1.5px solid #3E644C;border-radius:12px;box-shadow:0 8px 16px -12px rgba(30,41,59,.7);font-weight:800}
+.inst-btn:active{transform:translateY(1px);box-shadow:0 3px 8px -6px rgba(30,41,59,.7)}
+.inst-done{color:#3F7650}
+.inst-how{color:#5B6874}
+footer{border-top:1.5px dashed #C9D1DA;color:#5B6874}
+footer a{color:#1E293B;border-bottom-color:#AEB9C6}
+.sheet-bg{background:rgba(30,41,59,.45)}
+.sheet-card{background:#F8F9F6;border:1.5px solid #CBD5E1;border-radius:20px;box-shadow:0 -18px 50px rgba(30,41,59,.28)}
+.sheet-card h2{font-weight:800;color:#1E293B}
+.sheet-steps li{color:#3F4B58}
+.sheet-steps b{background:#E0C57B;color:#1E293B;border:1.5px solid #C9A75C}
+.sheet-note{background:#EFF1EC;border:1.5px solid #CBD5E1;border-radius:12px;color:#5B6874}
+.sheet-btn{background:#4E7A5F;color:#F8F9F6;border:1.5px solid #3E644C;border-radius:12px;box-shadow:0 8px 16px -12px rgba(30,41,59,.7)}
+.sheet-btn.ghost{background:#F8F9F6;color:#1E293B;border:1.5px solid #CBD5E1;box-shadow:none}
+.sheet-close,.sheet-x{border:1.5px solid #CBD5E1;color:#1E293B}
+@media (max-width:560px){.sheet-card{border-radius:20px 20px 0 0}}
 </style>
 </head>
 <body>
@@ -521,15 +526,17 @@ footer a{color:#1F261E;border-bottom-color:#C7BFA8}
 
   <header class="hero">
     <span class="eyebrow"><span class="live" aria-hidden="true"></span>신창파출소 · 도봉구 창2·3동</span>
-    <h1>현장에서 바로 쓰는<br><em>안전 웹앱 3종</em></h1>
+    <h1>현장에서 바로 쓰는<br><em>안전 웹앱 3종 · 범죄예방송</em></h1>
     <p class="lede">
       창2·3동 관할 데이터와 현장 목소리로 만든 파출소용 웹앱입니다. 설치 없이 브라우저에서 바로 열리고,
-      인터넷이 느린 현장에서도 화면이 뜨면 그대로 동작합니다. 휴대폰·태블릿·PC 어디서나 같은 화면입니다.
+      인터넷이 느린 현장에서도 화면이 뜨면 그대로 동작합니다. 신창파출소 관리반이 직접 작사·작곡한
+      <b>범죄예방송 6곡</b>도 함께 담았습니다.
     </p>
     <ul class="facts">
       <li>관할 <b>39,843명</b> · 1.72㎢</li>
       <li>65세 이상 <b>26.3%</b></li>
       <li>1인가구 <b>40.0%</b></li>
+      <li>범죄예방송 <b>6곡</b></li>
       <li>데이터 기준 <b>2026-12</b></li>
     </ul>
   </header>
@@ -552,7 +559,7 @@ footer a{color:#1F261E;border-bottom-color:#C7BFA8}
   </section>
 
   <div class="section-head">
-    <h2>웹앱 3종</h2>
+    <h2>웹앱 3종 · 범죄예방송</h2>
     <span>클릭하면 새 화면으로 열립니다</span>
   </div>
 
@@ -606,6 +613,22 @@ footer a{color:#1F261E;border-bottom-color:#C7BFA8}
       <p class="path">/chang23-patrol-dashboard/</p>
     </article>
 
+    <article class="app a4">
+      <div class="app-top">
+        <div class="ico" aria-hidden="true">🎵</div>
+        <span class="no">04</span>
+      </div>
+      <h3>범죄예방송 6곡</h3>
+      <p class="desc">신창파출소 관리반이 직접 작사·작곡한 노래 6곡입니다. 보이스피싱·학교폭력·야간 순찰·어린이 보호구역을 노래와 자막으로 익힙니다.</p>
+      <ul class="feat">
+        <li>보이스피싱·학교폭력·사이버·교통안전 6곡</li>
+        <li>카드를 누르면 바로 재생 — 전체 화면·음량 조절</li>
+        <li>어르신도 따라 부르기 쉬운 후렴과 큰 자막</li>
+      </ul>
+      <a class="open" href="./crime-prevention-song/">바로 열기 <span class="arw" aria-hidden="true">→</span></a>
+      <p class="path">/crime-prevention-song/</p>
+    </article>
+
   </main>
 
   <div class="guide">
@@ -615,7 +638,7 @@ footer a{color:#1F261E;border-bottom-color:#C7BFA8}
     </div>
     <div class="g">
       <h4>🔒 개인정보 없음</h4>
-      <p>세 앱 모두 공개 자료와 공공번호만 담았습니다. 입력한 판별 기록·점검 체크는 서버로 보내지 않고 그 브라우저에만 남습니다.</p>
+      <p>세 앱과 노래 페이지 모두 공개 자료·자체 제작 영상과 공공번호만 담았습니다. 입력한 판별 기록·점검 체크는 서버로 보내지 않고 그 브라우저에만 남습니다.</p>
     </div>
     <div class="g">
       <h4>📌 참고용 안내</h4>

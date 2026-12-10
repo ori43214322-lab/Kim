@@ -548,7 +548,7 @@
 </style>
 <!-- PWA: 홈 화면 설치 -->
 <link rel="manifest" href="/Kim/manifest.json">
-<meta name="theme-color" content="#FFFBF2">
+<meta name="theme-color" content="#E9EBE6">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -561,58 +561,58 @@
 <style id="bright-theme">
 /* ═══ 2026-12-10 밝은 톤 개편 (데스크핑 글씨체·색감 참고) ═══ */
 :root{
-  --bg:#FFFBF2;--bg-glass:rgba(255,251,242,.94);
-  --surface:#FFFFFF;--surface-2:#FFF7E4;
-  --ink:#1F261E;--ink-dim:#3D463A;
-  --line:#E4D9BE;
-  --accent:#4EB857;--accent-ink:#FFFFFF;--accent-soft:#E8F7E9;
-  --red:#E11D48;--red-soft:#FFE4E6;--red-lamp:#E11D48;
-  --amber:#8A6200;--amber-soft:#FFF4B8;--amber-lamp:#F0A202;
-  --green:#2F7A3C;--green-soft:#E8F7E9;--green-lamp:#4EB857;
-  --shadow:0 3px 0 #1F261E;--focus:#F2C230;--radius:16px;
+  --bg:#E9EBE6;--bg-glass:rgba(233,235,230,.94);
+  --surface:#F8F9F6;--surface-2:#EEF0EA;
+  --ink:#1E293B;--ink-dim:#3F4B58;
+  --line:#C9D1DA;
+  --accent:#4E8B62;--accent-ink:#F8F9F6;--accent-soft:#E4EDE6;
+  --red:#B4453F;--red-soft:#F6E5E4;--red-lamp:#B4453F;
+  --amber:#83682C;--amber-soft:#EEE9D7;--amber-lamp:#C08A45;
+  --green:#3F7650;--green-soft:#E4EDE6;--green-lamp:#4E8B62;
+  --shadow:0 3px 0 #1E293B;--focus:#C9A75C;--radius:16px;
 }
-body{background-color:#FFFBF2;background-image:radial-gradient(rgba(31,38,30,.07) 1.3px,transparent 1.4px);background-size:22px 22px;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+body{background-color:#FFFFFF;background-image:radial-gradient(rgba(30,41,59,.10) 1.3px,transparent 1.4px);background-size:22px 22px;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 h1,h2,h3,h4{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:800;letter-spacing:-.025em}
 .lede{font-weight:800}
-.post{background:#FFF4B8;color:#6B5800}
-.hero{border:2px solid #1F261E;box-shadow:0 3px 0 #1F261E}
-.qcard{border:2px solid #1F261E;box-shadow:0 3px 0 #1F261E;border-radius:16px}
-.qcard:active{background:#FFF4B8}
-.verdict{box-shadow:0 3px 0 #1F261E}
-.verdict.high{background:#FFE4E6}
-.verdict.mid{background:#FFF4B8}
-.verdict.low{background:#E8F7E9}
-.opt{border:2px solid #1F261E;border-radius:14px;background:#FFFFFF;box-shadow:0 2px 0 rgba(31,38,30,.18)}
-.opt[aria-pressed="true"]{border-color:#1F261E;background:#E8F7E9;box-shadow:0 3px 0 #1F261E}
-.tile{border:2px solid #1F261E;background:#FFFFFF;box-shadow:0 3px 0 #1F261E}
-.btn{border:2px solid #1F261E;border-radius:16px;box-shadow:0 3px 0 #1F261E}
-.btn.ghost{background:#FFFFFF;border:2px solid #1F261E;box-shadow:0 3px 0 #1F261E}
-.call{border:2px solid #1F261E;border-radius:14px;box-shadow:0 3px 0 #1F261E}
+.post{background:#EEE9D7;color:#64552A}
+.hero{border:1.5px solid #CBD5E1;box-shadow:0 8px 18px -14px rgba(30,41,59,.55)}
+.qcard{border:1.5px solid #CBD5E1;box-shadow:0 8px 18px -14px rgba(30,41,59,.55);border-radius:16px}
+.qcard:active{background:#EEE9D7}
+.verdict{box-shadow:0 8px 18px -14px rgba(30,41,59,.55)}
+.verdict.high{background:#F6E5E4}
+.verdict.mid{background:#EEE9D7}
+.verdict.low{background:#E4EDE6}
+.opt{border:1.5px solid #CBD5E1;border-radius:14px;background:#F8F9F6;box-shadow:0 4px 10px -8px rgba(30,41,59,.42)}
+.opt[aria-pressed="true"]{border-color:#CBD5E1;background:#E4EDE6;box-shadow:0 8px 18px -14px rgba(30,41,59,.55)}
+.tile{border:1.5px solid #CBD5E1;background:#F8F9F6;box-shadow:0 8px 18px -14px rgba(30,41,59,.55)}
+.btn{border:1.5px solid #CBD5E1;border-radius:16px;box-shadow:0 8px 18px -14px rgba(30,41,59,.55)}
+.btn.ghost{background:#F8F9F6;border:1.5px solid #CBD5E1;box-shadow:0 8px 18px -14px rgba(30,41,59,.55)}
+.call{border:1.5px solid #CBD5E1;border-radius:14px;box-shadow:0 8px 18px -14px rgba(30,41,59,.55)}
 .call.police{color:#FFFFFF}
-.urgent{border:3px solid #E11D48;background:#FFFFFF;border-radius:16px}
-.warn{border:2px dashed #C79A00;background:#FFF9E0;border-radius:16px}
-.lastrun{background:#FFFFFF;border:2px solid #1F261E;border-radius:16px;box-shadow:0 3px 0 #1F261E}
-.theme-btn{border:2px solid #1F261E;background:#FFFFFF;color:#1F261E}
-.gbar{background:#FFF7E4;border:1.5px solid #1F261E}
+.urgent{border:3px solid #B4453F;background:#F8F9F6;border-radius:16px}
+.warn{border:1.5px dashed #C3B183;background:#F3EFDC;border-radius:16px}
+.lastrun{background:#F8F9F6;border:1.5px solid #CBD5E1;border-radius:16px;box-shadow:0 8px 18px -14px rgba(30,41,59,.55)}
+.theme-btn{border:1.5px solid #CBD5E1;background:#F8F9F6;color:#1E293B}
+.gbar{background:#EEF0EA;border:1.5px solid #CBD5E1}
 </style>
 <style id="bright-theme-dark">
 /* 2026-12-10: 어둡게 보기 선택 시에도 같은 색 체계 유지 */
-html[data-theme="dark"] body,body[data-theme="dark"]{background-color:#12160F;background-image:radial-gradient(rgba(255,255,255,.05) 1.3px,transparent 1.4px)}
-:root[data-theme="dark"] body{background-color:#12160F}
-html[data-theme="dark"] .hero,html[data-theme="dark"] .qcard,html[data-theme="dark"] .lastrun{background:#1B2117;border-color:#55603F;box-shadow:0 3px 0 #0B0E08}
-html[data-theme="dark"] .qcard:active{background:#2A2E1C}
-html[data-theme="dark"] .opt{background:#1B2117;border-color:#55603F}
-html[data-theme="dark"] .opt[aria-pressed="true"]{background:#3A4229;border-color:#FFE566}
-html[data-theme="dark"] .tile{background:#1B2117;border-color:#55603F;box-shadow:0 3px 0 #0B0E08}
-html[data-theme="dark"] .btn.ghost{background:#1B2117;border-color:#55603F;color:#F2EEE0;box-shadow:0 3px 0 #0B0E08}
-html[data-theme="dark"] .theme-btn{background:#1B2117;border-color:#55603F;color:#F2EEE0}
-html[data-theme="dark"] .verdict.high{background:#2A1618}
-html[data-theme="dark"] .verdict.mid{background:#2A2618}
-html[data-theme="dark"] .verdict.low{background:#152A1B}
-html[data-theme="dark"] .urgent{background:#1B2117}
-html[data-theme="dark"] .warn{background:#2A2618}
-html[data-theme="dark"] .gbar{background:#2A2E1C}
-html[data-theme="dark"] .post{background:#3A4229;color:#FFE566}
+html[data-theme="dark"] body,body[data-theme="dark"]{background-color:#141A20;background-image:radial-gradient(rgba(255,255,255,.05) 1.3px,transparent 1.4px)}
+:root[data-theme="dark"] body{background-color:#141A20}
+html[data-theme="dark"] .hero,html[data-theme="dark"] .qcard,html[data-theme="dark"] .lastrun{background:#1C2229;border-color:#3E4954;box-shadow:0 6px 14px -10px rgba(0,0,0,.6)}
+html[data-theme="dark"] .qcard:active{background:#252B31}
+html[data-theme="dark"] .opt{background:#1C2229;border-color:#3E4954}
+html[data-theme="dark"] .opt[aria-pressed="true"]{background:#333C44;border-color:#DCC379}
+html[data-theme="dark"] .tile{background:#1C2229;border-color:#3E4954;box-shadow:0 6px 14px -10px rgba(0,0,0,.6)}
+html[data-theme="dark"] .btn.ghost{background:#1C2229;border-color:#3E4954;color:#E4E7E3;box-shadow:0 6px 14px -10px rgba(0,0,0,.6)}
+html[data-theme="dark"] .theme-btn{background:#1C2229;border-color:#3E4954;color:#E4E7E3}
+html[data-theme="dark"] .verdict.high{background:#2A2023}
+html[data-theme="dark"] .verdict.mid{background:#272622}
+html[data-theme="dark"] .verdict.low{background:#1A2620}
+html[data-theme="dark"] .urgent{background:#1C2229}
+html[data-theme="dark"] .warn{background:#272622}
+html[data-theme="dark"] .gbar{background:#252B31}
+html[data-theme="dark"] .post{background:#333C44;color:#DCC379}
 </style>
 </head>
 <body>
@@ -1217,7 +1217,7 @@ html[data-theme="dark"] .post{background:#3A4229;color:#FFE566}
 })();
 </script>
 
-<nav class="appnav" aria-label="신창파출소 AI 치안 웹앱 3종">
+<nav class="appnav" aria-label="신창파출소 안전 웹앱">
   <b>신창파출소 AI 웹앱</b>
   <span aria-hidden="true">|</span>
   <a href="https://ori43214322-lab.github.io/Kim/">메인 포털</a>
@@ -1227,6 +1227,8 @@ html[data-theme="dark"] .post{background:#3A4229;color:#FFE566}
   <b>② 보이스피싱 30초 판별기</b>
   <span aria-hidden="true">·</span>
   <a href="https://ori43214322-lab.github.io/Kim/chang23-patrol-dashboard/">③ 순찰·예방 대시보드</a>
+  <span aria-hidden="true">·</span>
+  <a href="https://ori43214322-lab.github.io/Kim/crime-prevention-song/">④ 범죄예방송</a>
 </nav>
 <script>
 if ('serviceWorker' in navigator) {

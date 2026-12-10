@@ -1,5 +1,5 @@
 /* 신창파출소 AI 치안 웹앱 · 오프라인 캐시 */
-const CACHE = 'sinchang-v4';
+const CACHE = 'sinchang-v5';
 const BASE = '/Kim/';
 const PAGES = [
   BASE,
@@ -10,6 +10,8 @@ const PAGES = [
   BASE + 'voice-phishing-checker/index.html',
   BASE + 'chang23-patrol-dashboard/',
   BASE + 'chang23-patrol-dashboard/index.html',
+  BASE + 'crime-prevention-song/',
+  BASE + 'crime-prevention-song/index.html',
   BASE + 'manifest.json',
   BASE + 'icons/icon-192.png',
   BASE + 'icons/icon-512.png',
@@ -40,6 +42,9 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (!url.pathname.startsWith(BASE)) return;
+
+  // 영상(mp4)은 캐시에 넣지 않고 브라우저·통신사 캐시에 맡긴다 (용량 141MB).
+  if (/\.mp4$/i.test(url.pathname)) return;
 
   if (req.mode === 'navigate') {
     event.respondWith(

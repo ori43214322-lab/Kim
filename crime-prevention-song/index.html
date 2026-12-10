@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#E9EBE6">
+<title>범죄예방송 6곡 · 신창파출소</title>
+<meta name="description" content="신창파출소 관리반이 직접 작사·작곡한 범죄예방송 6곡 — 보이스피싱, 학교폭력, 사이버 범죄, 야간 순찰, 어린이 보호구역, 어르신 안부. 카드를 누르면 바로 재생됩니다.">
+<link rel="manifest" href="/Kim/manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="신창파출소">
+<link rel="apple-touch-icon" href="/Kim/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/Kim/icons/favicon-64.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    color-scheme:light;
+    --bg:#E9EBE6;--bg2:#EFF1EC;
+    --panel:#F8F9F6;--panel2:#F2F4EF;
+    --line:#CBD5E1;--line2:#AEB9C6;
+    --ink:#1E293B;--ink2:#3F4B58;--mut:#5B6874;
+    --amber:#C9A75C;--amber-soft:#F2EBD8;--amber-ink:#2A2413;
+    --rose:#B07A6E;--rose-soft:#F1E4DF;
+    --green:#4E8B62;--green-soft:#E4EDE6;
+    --green-deep:#4E7A5F;--green-edge:#3E644C;
+    --red:#B4453F;
+    --shadow:0 1px 2px rgba(30,41,59,.05),0 16px 28px -24px rgba(30,41,59,.62);
+    --body:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    --r:18px;--max:1120px;
+  }
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);
+    font-size:17.5px;line-height:1.68;letter-spacing:-.005em;word-break:keep-all;overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:radial-gradient(rgba(30,41,59,.10) 1.3px,transparent 1.4px);
+    background-size:22px 22px;
+  }
+  h1,h2,h3,h4,p,li,a{word-break:keep-all;overflow-wrap:break-word}
+  h1,h2,h3,h4{font-weight:800;letter-spacing:-.03em;margin:0}
+  .wrap{position:relative;z-index:1;max-width:var(--max);margin:0 auto;padding:0 clamp(16px,4vw,28px) clamp(40px,7vw,72px)}
+
+  /* ── 머리말 ── */
+  header.hero{padding:clamp(26px,5vw,48px) 0 clamp(14px,2.6vw,22px)}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border-radius:999px;
+    background:var(--amber-soft);border:1.5px solid var(--line);color:#7A6330;
+    font-size:13px;font-weight:800;letter-spacing:.01em;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--rose)}
+  h1{font-size:clamp(30px,6vw,50px);line-height:1.16;margin:16px 0 0;color:var(--ink)}
+  h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%,#E0C57B 62%);border-radius:3px;padding:0 3px}
+  .lede{margin:14px 0 0;max-width:60ch;color:var(--ink2);font-size:clamp(16px,2.5vw,18.5px);line-height:1.72}
+  .lede b{color:var(--ink)}
+  .facts{display:flex;flex-wrap:wrap;gap:8px 10px;margin:20px 0 0;padding:0;list-style:none}
+  .facts li{font-size:13.5px;color:var(--mut);background:var(--panel);border:1.5px solid var(--line);border-radius:999px;padding:6px 12px}
+  .facts li b{color:var(--ink);font-weight:700}
+
+  /* ── 전화 바로걸기 ── */
+  .calls{display:grid;grid-template-columns:1fr;gap:10px;margin:22px 0 0}
+  @media (min-width:560px){.calls{grid-template-columns:1fr 1fr}}
+  .calls a{
+    display:flex;align-items:center;gap:12px;min-height:74px;padding:12px 18px;border-radius:14px;
+    text-decoration:none;border:1.5px solid var(--line);background:var(--panel);box-shadow:var(--shadow);
+  }
+  .calls a .big{font-size:clamp(19px,3.2vw,22px);font-weight:800;line-height:1.2;color:var(--ink)}
+  .calls a .sub{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-top:2px}
+  .calls a .glyph{
+    flex:0 0 auto;width:52px;height:52px;border-radius:13px;display:grid;place-items:center;font-size:23px;
+    background:var(--bg2);border:1.5px solid var(--line);
+  }
+  .calls a.n112{border-color:#D2A7A2;background:#F6E5E4}
+  .calls a.n112 .glyph{background:#EBD3D1;border-color:#D2A7A2}
+  .calls a.n112 .big{color:#8E3A35}
+  .calls a.police{border-color:#B9C6B1;background:var(--green-soft)}
+  .calls a.police .glyph{background:#D5E3D8;border-color:#B9C6B1}
+  .calls a.police .big{color:#37624A}
+  .calls a:hover{filter:brightness(1.02)}
+  .calls a:focus-visible{outline:3px solid #8A97A4;outline-offset:3px}
+
+  /* ── 구역 제목 ── */
+  .section-head{
+    display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    margin:clamp(26px,5vw,38px) 0 16px;padding-bottom:10px;border-bottom:1.5px dashed #C9D1DA;
+  }
+  .section-head h2{font-size:17px;color:var(--ink)}
+  .section-head span{font-size:13px;color:var(--mut)}
+
+  /* ── 노래 카드 ── */
+  .songs{display:grid;grid-template-columns:1fr;gap:clamp(16px,2.4vw,22px)}
+  @media (min-width:780px){.songs{grid-template-columns:repeat(2,1fr)}}
+  .song{
+    display:flex;flex-direction:column;background:var(--panel);border:1.5px solid var(--line);
+    border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;
+  }
+  .song .frame{position:relative;background:#2B3540;line-height:0}
+  .song video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#2B3540}
+  .track{
+    position:absolute;top:12px;left:12px;z-index:2;display:flex;align-items:center;gap:7px;
+    padding:5px 11px 5px 9px;border-radius:999px;background:rgba(248,249,246,.94);
+    border:1.5px solid rgba(203,213,225,.9);color:var(--ink);font-size:12.5px;font-weight:800;letter-spacing:.02em;
+  }
+  .track i{font-style:normal;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--amber);color:var(--amber-ink);font-size:11.5px}
+  .len{
+    position:absolute;top:12px;right:12px;z-index:2;padding:5px 10px;border-radius:999px;
+    background:rgba(30,41,59,.72);color:#F1F3EF;font-size:12px;font-weight:700;letter-spacing:.03em;
+  }
+  .song .body{padding:clamp(14px,2.4vw,18px) clamp(15px,2.6vw,20px) clamp(16px,3vw,20px);display:flex;flex-direction:column;gap:0;flex:1}
+  .song h3{font-size:clamp(19px,2.8vw,22px);line-height:1.34;color:var(--ink)}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0;padding:0;list-style:none}
+  .tags li{font-size:12.5px;font-weight:700;color:#4A5563;background:var(--panel2);border:1.5px solid var(--line);border-radius:999px;padding:3px 10px}
+  .song p.topic{margin:10px 0 0;font-size:15.5px;line-height:1.7;color:var(--ink2)}
+  .lyric{
+    margin:12px 0 0;padding:10px 13px;border-radius:11px;background:#F1EEE2;border:1px solid #DCD3BC;
+    font-size:15px;line-height:1.6;color:#4C4634;font-weight:600;
+  }
+  .lyric::before{content:"🎤 ";font-weight:400}
+  .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:14px}
+  .acts button{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:50px;padding:0 16px;
+    font:inherit;font-size:15.5px;font-weight:800;border-radius:12px;cursor:pointer;
+    background:var(--green-deep);color:#F8F9F6;border:1.5px solid var(--green-edge);
+    box-shadow:0 6px 14px -12px rgba(30,41,59,.7);
+  }
+  .acts button.ghost{background:var(--panel);color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+  .acts button:active{transform:translateY(1px)}
+  .acts button:focus-visible{outline:3px solid #8A97A4;outline-offset:3px}
+  .acts .file{margin-left:auto;align-self:center;font-size:12.5px;color:var(--mut);text-decoration:none;border-bottom:1px dotted var(--line2)}
+
+  /* ── 안내 ── */
+  .guide{display:grid;grid-template-columns:1fr;gap:clamp(12px,2vw,16px);margin-top:clamp(26px,5vw,38px)}
+  @media (min-width:820px){.guide{grid-template-columns:repeat(3,1fr)}}
+  .g{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
+  .g h4{font-size:15.5px;color:var(--ink);margin-bottom:8px}
+  .g p{margin:0;font-size:14.5px;line-height:1.72;color:var(--ink2)}
+  .g kbd{font-family:var(--body);font-weight:800;font-size:12.5px;background:var(--amber-soft);border:1.5px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--ink)}
+
+  footer{
+    margin-top:clamp(32px,6vw,52px);padding-top:18px;border-top:1.5px dashed #C9D1DA;
+    display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;
+    font-size:12.5px;color:var(--mut);
+  }
+  footer a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--line2)}
+  footer b{color:var(--ink2)}
+
+  .appnav{
+    margin:26px auto 0;max-width:var(--max);padding:18px clamp(16px,4vw,28px) calc(30px + env(safe-area-inset-bottom));
+    border-top:1.5px dashed #C9D1DA;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;
+    font-size:15px;line-height:1.6;color:var(--mut);
+  }
+  .appnav b{color:var(--ink);font-weight:700;font-size:15px}
+  .appnav a{color:#3A5F86;text-decoration:none;font-weight:600;border-bottom:1px solid var(--line);padding-bottom:1px}
+  .appnav span{color:var(--line2)}
+</style>
+</head>
+<body data-wide>
+
+<div class="wrap">
+  <header class="hero">
+    <span class="eyebrow"><span class="dot" aria-hidden="true"></span>신창파출소 관리반 · 작사·작곡</span>
+    <h1>주민과 함께 부르는<br><em>범죄예방송 6곡</em></h1>
+    <p class="lede">
+      신창파출소 관리반이 직접 만든 노래입니다. 보이스피싱, 학교폭력, 사이버 범죄, 야간 순찰,
+      어린이 보호구역, 어르신 안부 — 여섯 가지 이야기를 노래와 큰 자막으로 담았습니다.
+      <b>카드를 누르면 그 자리에서 바로 재생</b>되고, 소리와 화면은 영상 아래 버튼으로 키울 수 있습니다.
+    </p>
+    <ul class="facts">
+      <li>노래 <b>6곡</b></li>
+      <li>전체 <b>15분 54초</b></li>
+      <li>화질 <b>1280×720</b></li>
+      <li>자막 <b>우리말</b></li>
+    </ul>
+
+    <div class="calls">
+      <a class="n112" href="tel:112">
+        <span class="glyph" aria-hidden="true">🚨</span>
+        <span><span class="big">112 긴급신고</span><span class="sub">범죄·사고는 지금 바로</span></span>
+      </a>
+      <a class="police" href="tel:0222899823">
+        <span class="glyph" aria-hidden="true">☎️</span>
+        <span><span class="big">02-2289-9823</span><span class="sub">신창파출소 · 상담·안내</span></span>
+      </a>
+    </div>
+  </header>
+
+  <div class="section-head">
+    <h2>노래 6곡</h2>
+    <span>영상 아래 ‘크게 보기’를 누르면 전체 화면으로 재생됩니다</span>
+  </div>
+
+  <main class="songs">
+
+    <article class="song">
+      <div class="frame">
+        <span class="track"><i>01</i>사이버·SNS 예방</span>
+        <span class="len">2:11</span>
+        <video controls playsinline preload="metadata"
+               poster="./videos/01-click-once-more.jpg"
+               aria-label="범죄예방송 1번 클릭 전에 한 번 더 — 사이버·SNS 범죄 예방">
+          <source src="./videos/01-click-once-more.mp4" type="video/mp4">
+          이 브라우저에서는 영상을 재생할 수 없습니다.
+        </video>
+      </div>
+      <div class="body">
+        <h3>클릭 전에 한 번 더</h3>
+        <ul class="tags"><li>#사이버범죄</li><li>#개인정보</li><li>#SNS</li></ul>
+        <p class="topic">수상한 DM과 링크 앞에서 한 번 멈추고, 비밀번호와 개인정보를 지키는 법을 랩으로 알려 줍니다.</p>
+        <p class="lyric">수상한 DM no, 비밀번호 lock — 개인정보 지켜내</p>
+        <div class="acts">
+          <button type="button" class="play">▶ 재생</button>
+          <button type="button" class="full ghost">⛶ 크게 보기</button>
+          <a class="file" href="./videos/01-click-once-more.mp4" download>파일 저장</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="song">
+      <div class="frame">
+        <span class="track"><i>02</i>학교폭력 예방</span>
+        <span class="len">2:20</span>
+        <video controls playsinline preload="metadata"
+               poster="./videos/02-friend-on-your-side.jpg"
+               aria-label="범죄예방송 2번 친구야, 너 편이야 — 학교폭력 예방">
+          <source src="./videos/02-friend-on-your-side.mp4" type="video/mp4">
+          이 브라우저에서는 영상을 재생할 수 없습니다.
+        </video>
+      </div>
+      <div class="body">
+        <h3>친구야, 너 편이야</h3>
+        <ul class="tags"><li>#학교폭력</li><li>#친구</li><li>#용기</li></ul>
+        <p class="topic">친구가 힘들어할 때 곁에 있어 주는 말 한마디와, 사이에 끼어들 용기가 얼마나 큰 힘이 되는지 노래합니다.</p>
+        <p class="lyric">친구야, 너 편이야 — 우리가 믿는 게</p>
+        <div class="acts">
+          <button type="button" class="play">▶ 재생</button>
+          <button type="button" class="full ghost">⛶ 크게 보기</button>
+          <a class="file" href="./videos/02-friend-on-your-side.mp4" download>파일 저장</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="song">
+      <div class="frame">
+        <span class="track"><i>03</i>야간 순찰·귀가 안전</span>
+        <span class="len">3:36</span>
+        <video controls playsinline preload="metadata"
+               poster="./videos/03-watch-over-you.jpg"
+               aria-label="범죄예방송 3번 당신 곁을 지켜요 — 야간 순찰과 귀가 안전">
+          <source src="./videos/03-watch-over-you.mp4" type="video/mp4">
+          이 브라우저에서는 영상을 재생할 수 없습니다.
+        </video>
+      </div>
+      <div class="body">
+        <h3>당신 곁을 지켜요</h3>
+        <ul class="tags"><li>#야간순찰</li><li>#귀가안전</li><li>#골목길</li></ul>
+        <p class="topic">어두운 길 끝에서도 혼자 걷지 않도록, 매일 밤 골목을 도는 순찰의 마음을 담았습니다.</p>
+        <p class="lyric">어두운 길 끝에서도 혼자 걷지 않게</p>
+        <div class="acts">
+          <button type="button" class="play">▶ 재생</button>
+          <button type="button" class="full ghost">⛶ 크게 보기</button>
+          <a class="file" href="./videos/03-watch-over-you.mp4" download>파일 저장</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="song">
+      <div class="frame">
+        <span class="track"><i>04</i>보이스피싱 예방</span>
+        <span class="len">0:45</span>
+        <video controls playsinline preload="metadata"
+               poster="./videos/04-stop-phishing.jpg"
+               aria-label="범죄예방송 4번 보이스피싱 속지마세요 — 보이스피싱 예방">
+          <source src="./videos/04-stop-phishing.mp4" type="video/mp4">
+          이 브라우저에서는 영상을 재생할 수 없습니다.
+        </video>
+      </div>
+      <div class="body">
+        <h3>보이스피싱 속지마세요!</h3>
+        <ul class="tags"><li>#보이스피싱</li><li>#검찰사칭</li><li>#45초</li></ul>
+        <p class="topic">검찰·금융감독원을 사칭하는 전화는 끊고 112에 확인하면 끝납니다. 가장 짧은 45초 예방송입니다.</p>
+        <p class="lyric">Stop phishing — 금감원이면 다시 한번 확인</p>
+        <div class="acts">
+          <button type="button" class="play">▶ 재생</button>
+          <button type="button" class="full ghost">⛶ 크게 보기</button>
+          <a class="file" href="./videos/04-stop-phishing.mp4" download>파일 저장</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="song">
+      <div class="frame">
+        <span class="track"><i>05</i>어린이 보호구역</span>
+        <span class="len">4:02</span>
+        <video controls playsinline preload="metadata"
+               poster="./videos/05-sinchang-promise.jpg"
+               aria-label="범죄예방송 5번 신창파출소의 약속 — 어린이 보호구역과 교통안전">
+          <source src="./videos/05-sinchang-promise.mp4" type="video/mp4">
+          이 브라우저에서는 영상을 재생할 수 없습니다.
+        </video>
+      </div>
+      <div class="body">
+        <h3>신창파출소의 약속</h3>
+        <ul class="tags"><li>#어린이보호구역</li><li>#교통안전</li><li>#횡단보도</li></ul>
+        <p class="topic">횡단보도 앞에서 한 번 더 멈추는 약속. 아이들의 안전한 등굣길을 지키는 파출소의 다짐을 노래합니다.</p>
+        <p class="lyric">횡단보도 앞에서는 일단 멈춰</p>
+        <div class="acts">
+          <button type="button" class="play">▶ 재생</button>
+          <button type="button" class="full ghost">⛶ 크게 보기</button>
+          <a class="file" href="./videos/05-sinchang-promise.mp4" download>파일 저장</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="song">
+      <div class="frame">
+        <span class="track"><i>06</i>어르신 안부·찾아가는 순찰</span>
+        <span class="len">2:59</span>
+        <video controls playsinline preload="metadata"
+               poster="./videos/06-hello-smile.jpg"
+               aria-label="범죄예방송 6번 인사 한 번 웃음 한 번 — 어르신 안부와 찾아가는 순찰">
+          <source src="./videos/06-hello-smile.mp4" type="video/mp4">
+          이 브라우저에서는 영상을 재생할 수 없습니다.
+        </video>
+      </div>
+      <div class="body">
+        <h3>인사 한 번 웃음 한 번</h3>
+        <ul class="tags"><li>#어르신안부</li><li>#찾아가는순찰</li><li>#캠페인송</li></ul>
+        <p class="topic">동네 어르신께 건네는 인사 한 번, 웃음 한 번이 가장 좋은 예방 활동입니다. 벤치에 앉아 이야기 나누는 순찰 현장을 담았습니다.</p>
+        <p class="lyric">인사 한 번, 웃음 한 번 — 함께하면 더 안전한 오늘의 거리</p>
+        <div class="acts">
+          <button type="button" class="play">▶ 재생</button>
+          <button type="button" class="full ghost">⛶ 크게 보기</button>
+          <a class="file" href="./videos/06-hello-smile.mp4" download>파일 저장</a>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <div class="guide">
+    <div class="g">
+      <h4>🔊 소리·화면 크게</h4>
+      <p>영상 아래 <kbd>크게 보기</kbd>를 누르면 전체 화면으로 재생됩니다. 소리는 영상 오른쪽 아래 스피커를 끌어 올리거나 휴대폰 옆 음량 버튼으로 키웁니다.</p>
+    </div>
+    <div class="g">
+      <h4>📶 데이터 아끼기</h4>
+      <p>영상은 6곡 모두 합쳐 약 141MB입니다. 와이파이에서 한 번 재생하면 휴대폰에 저장되어 다음부터는 데이터를 적게 씁니다. <kbd>파일 저장</kbd>으로 내려받아 두어도 됩니다.</p>
+    </div>
+    <div class="g">
+      <h4>🚨 긴급할 때는</h4>
+      <p>노래를 듣다가도 위급한 일이 생기면 <kbd>112</kbd>입니다. 파출소 상담은 <kbd>02-2289-9823</kbd>으로 걸면 됩니다.</p>
+    </div>
+  </div>
+
+  <footer>
+    <span>신창파출소(도봉로104길 49-5) · <a href="tel:0222899823">02-2289-9823</a> · 긴급 <a href="tel:112">112</a></span>
+    <span>노래·영상 <b>신창파출소 관리반</b> 작사·작곡 · 2026</span>
+  </footer>
+</div>
+
+<nav class="appnav" aria-label="신창파출소 안전 웹앱">
+  <b>신창파출소</b>
+  <span aria-hidden="true">|</span>
+  <a href="https://ori43214322-lab.github.io/Kim/">메인 포털</a>
+  <span aria-hidden="true">·</span>
+  <a href="https://ori43214322-lab.github.io/Kim/police-civil-helper/">① 생활민원·안전 도우미</a>
+  <span aria-hidden="true">·</span>
+  <a href="https://ori43214322-lab.github.io/Kim/voice-phishing-checker/">② 보이스피싱 30초 판별기</a>
+  <span aria-hidden="true">·</span>
+  <a href="https://ori43214322-lab.github.io/Kim/chang23-patrol-dashboard/">③ 순찰·예방 대시보드</a>
+  <span aria-hidden="true">·</span>
+  <b>④ 범죄예방송</b>
+</nav>
+
+<script>
+(function(){
+  "use strict";
+  var videos = Array.prototype.slice.call(document.querySelectorAll(".song video"));
+
+  // 한 곡이 시작되면 다른 곡은 멈춘다 (휴대폰에서 소리가 겹치지 않게)
+  videos.forEach(function(v){
+    v.addEventListener("play", function(){
+      videos.forEach(function(o){ if (o !== v && !o.paused) { try { o.pause(); } catch (e) {} } });
+    });
+  });
+
+  document.querySelectorAll(".song").forEach(function(card){
+    var v = card.querySelector("video");
+    if (!v) return;
+    var playBtn = card.querySelector(".play");
+    var fullBtn = card.querySelector(".full");
+
+    function toggle(){
+      if (v.paused) {
+        var p = v.play();
+        if (p && p.catch) p.catch(function(){});
+      } else {
+        v.pause();
+      }
+    }
+    function sync(){
+      if (!playBtn) return;
+      playBtn.textContent = v.paused ? "▶ 재생" : "⏸ 멈춤";
+    }
+
+    if (playBtn) playBtn.addEventListener("click", toggle);
+    v.addEventListener("play", sync);
+    v.addEventListener("pause", sync);
+    v.addEventListener("ended", sync);
+
+    if (fullBtn) fullBtn.addEventListener("click", function(){
+      var p = v.play();
+      if (p && p.catch) p.catch(function(){});
+      var box = v;
+      if (box.requestFullscreen) box.requestFullscreen().catch(function(){});
+      else if (box.webkitRequestFullscreen) box.webkitRequestFullscreen();
+      else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+    });
+  });
+
+  if ("scrollRestoration" in history) { try { history.scrollRestoration = "auto"; } catch (e) {} }
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/Kim/sw.js', { scope: '/Kim/' }).catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
