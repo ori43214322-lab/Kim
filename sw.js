@@ -1,5 +1,5 @@
 /* 신창파출소 AI 치안 웹앱 · 오프라인 캐시 */
-const CACHE = 'sinchang-v20';
+const CACHE = 'sinchang-v21';
 const BASE = '/Kim/';
 const PAGES = [
   BASE,
@@ -58,6 +58,18 @@ self.addEventListener('fetch', (event) => {
 
   // 영상(mp4)은 캐시에 넣지 않고 브라우저·통신사 캐시에 맡긴다 (용량 141MB).
   if (/\.mp4$/i.test(url.pathname)) return;
+
+  // 사진은 네트워크 우선: 사진을 갈아 끼운 뒤에도 방문자가 바로 새 사진을 본다(오프라인은 캐시로).
+  if (/\/chief-activities\/photos\//.test(url.pathname)) {
+    event.respondWith(
+      fetch(req, { cache: 'no-cache' }).then((res) => {
+        const copy = res.clone();
+        caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+        return res;
+      }).catch(() => caches.match(req, { ignoreSearch: true }))
+    );
+    return;
+  }
 
   if (req.mode === 'navigate') {
     event.respondWith(
