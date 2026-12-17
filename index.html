@@ -225,7 +225,6 @@
   .app.a2{--accent:var(--cyan)}
   .app.a3{--accent:var(--green)}
   .app.a4{--accent:var(--rose,var(--amber))}
-  .app.a5{--accent:var(--amber)}
   .app.a6{--accent:var(--blue)}
 
   /* ── 카드 상단: 왼쪽 아이콘 + 바로 앞 번호 배지·제목 ── */
@@ -513,9 +512,9 @@ h1 em{color:#1E293B;background:#E7D7A8;border-radius:6px;padding:1px 8px;box-dec
 .app{background:#F8F9F6;border:1.5px solid #CBD5E1;border-radius:16px;box-shadow:var(--shadow)}
 @media (hover:hover){.app:hover{transform:translateY(-2px);box-shadow:0 1px 2px rgba(30,41,59,.06),0 20px 34px -24px rgba(30,41,59,.7)}}
 .app::after{height:6px;opacity:1;border-bottom:0}
-.app.a1{--accent:#D9BE7E}.app.a2{--accent:#96B3D1}.app.a3{--accent:#A6C4AF}.app.a4{--accent:#D3A79B}.app.a5{--accent:#9FBEC8}.app.a6{--accent:#C9B7A6}
+.app.a1{--accent:#D9BE7E}.app.a2{--accent:#96B3D1}.app.a3{--accent:#A6C4AF}.app.a4{--accent:#D3A79B}.app.a6{--accent:#C9B7A6}
 .ico{background:#EFF1EC;border:1.5px solid #CBD5E1;border-radius:12px}
-.app.a1 .ico{background:#F2EBD8}.app.a2 .ico{background:#E3EAF3}.app.a3 .ico{background:#E4EDE6}.app.a4 .ico{background:#F1E4DF}.app.a5 .ico{background:#E2EDEE}.app.a6 .ico{background:#EFEAE3}
+.app.a1 .ico{background:#F2EBD8}.app.a2 .ico{background:#E3EAF3}.app.a3 .ico{background:#E4EDE6}.app.a4 .ico{background:#F1E4DF}.app.a6 .ico{background:#EFEAE3}
 .no{font-family:var(--body);font-weight:700;color:#5B6874}
 .app h3{font-weight:800;color:#1E293B}
 /* ── 01~06 제목 앞 번호 배지 ── */
@@ -528,12 +527,36 @@ h1 em{color:#1E293B;background:#E7D7A8;border-radius:6px;padding:1px 8px;box-dec
 .app p.desc,.feat{color:#3F4B58}
 .feat li::before{background:#8A97A4;opacity:1}
 .app .open{background:#4E7A5F;color:#F8F9F6;border:1.5px solid #3E644C;border-radius:12px;box-shadow:0 8px 16px -12px rgba(30,41,59,.7);font-weight:800}
-.app.a2 .open,.app.a3 .open,.app.a4 .open,.app.a5 .open,.app.a6 .open{background:#4E7A5F;color:#F8F9F6}
+.app.a2 .open,.app.a3 .open,.app.a4 .open,.app.a6 .open{background:#4E7A5F;color:#F8F9F6}
 .app .open:hover{filter:brightness(1.06)}
 .app .open:active{transform:translateY(1px);box-shadow:0 3px 8px -6px rgba(30,41,59,.7)}
 .app .path{font-family:var(--body);font-size:13px;color:#63707D}
-/* ── 05 파출소 릴스 · 06 범죄예방송 — 전체 폭 슬림 가로형 카드 ── */
-:is(.app.a5,.app.a6){
+/* ── 04 활약상 카드 — '바로 열기' 옆 파출소 릴스 보조 칩 ── */
+.app.a4 .app-acts{
+  display:flex;align-items:stretch;gap:8px;
+  margin:auto clamp(16px,3vw,20px) 0;
+}
+.app.a4 .app-acts .open{flex:1 1 auto;min-width:0;margin:0}
+.reels-chip{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:58px;padding:0 13px;border-radius:13px;
+  background:#E2EDEE;border:1.5px solid #A9C2C9;color:#1E293B;
+  font-family:var(--body);font-size:15px;font-weight:800;letter-spacing:-.02em;
+  text-decoration:none;white-space:nowrap;
+  transition:background .16s ease,border-color .16s ease,transform .12s ease;
+}
+.reels-chip .em{font-size:16px;line-height:1}
+.reels-chip .arw{font-size:14px;line-height:1;color:#4A6E7A}
+.reels-chip:hover{background:#D6E6E8;border-color:#8FAEB7}
+.reels-chip:active{transform:translateY(1px)}
+.reels-chip:focus-visible{outline:3px solid #4E7A5F;outline-offset:2px}
+@media (max-width:420px){
+  .app.a4 .app-acts{gap:7px}
+  .reels-chip{font-size:14px;padding:0 11px;gap:4px}
+  .reels-chip .em{font-size:15px}
+}
+/* ── 05 범죄예방송 — 전체 폭 슬림 가로형 카드 ── */
+.app.a6{
   display:grid;
   grid-template-columns:auto minmax(0,1fr);
   grid-template-areas:"ico txt" "btn btn";
@@ -541,47 +564,49 @@ h1 em{color:#1E293B;background:#E7D7A8;border-radius:6px;padding:1px 8px;box-dec
   column-gap:13px;
   padding:14px 16px;
 }
-:is(.app.a5,.app.a6) .ico{grid-area:ico;width:40px;height:40px;font-size:20px;border-radius:12px}
+.app.a6 .ico{grid-area:ico;width:40px;height:40px;font-size:20px;border-radius:12px}
 .slim-txt{grid-area:txt;min-width:0}
 .slim-title{flex:1 1 0%;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
 .slim-title .ttl{flex:0 1 auto}
-:is(.app.a5,.app.a6) h3{margin:0;font-size:18px;line-height:1.35;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}
+.app.a6 h3{margin:0;font-size:18px;line-height:1.35;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}
 .slim-no{
   display:inline-block;margin:0;padding:1px 7px;border-radius:999px;
   background:#E8ECE6;border:1.5px solid #C3CDD8;color:#55616D;
   font-family:var(--body);font-size:12px;font-weight:800;letter-spacing:.02em;line-height:1.5;
 }
-:is(.app.a5,.app.a6) h3 small{display:inline;margin:0;font-size:12.5px;font-weight:700;color:#5B6874;letter-spacing:0}
+.app.a6 h3 small{display:inline;margin:0;font-size:12.5px;font-weight:700;color:#5B6874;letter-spacing:0}
 .slim-path{
   margin:3px 0 0;font-family:var(--mono,var(--body));font-size:11.5px;font-weight:700;
   color:#6B7884;letter-spacing:.01em;
 }
 @media (max-width:620px){
-  :is(.app.a5,.app.a6) h3 small{flex:0 0 100%;margin-top:3px;font-size:12px}
-  :is(.app.a5,.app.a6) .ico{align-self:start;margin-top:-6px}
-  :is(.app.a5,.app.a6){padding:16px 16px 14px}
+  .app.a6 h3{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;align-items:baseline}
+  .app.a6 .slim-title{display:contents}
+  .app.a6 h3 small{grid-column:1 / -1;flex:0 0 auto;margin-top:3px;font-size:12px}
+  .app.a6 .ico{align-self:start;margin-top:-6px}
+  .app.a6{padding:16px 16px 14px}
 }
-:is(.app.a5,.app.a6) p.desc{
+.app.a6 p.desc{
   margin:4px 0 0;font-size:13.5px;line-height:1.5;color:#3F4B58;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
 }
-:is(.app.a5,.app.a6) .open{grid-area:btn;margin:10px 0 0;min-height:42px;padding:0 14px;font-size:14.5px;justify-content:center;gap:8px}
-:is(.app.a5,.app.a6) .open .arw{font-size:15px}
+.app.a6 .open{grid-area:btn;margin:10px 0 0;min-height:42px;padding:0 14px;font-size:14.5px;justify-content:center;gap:8px}
+.app.a6 .open .arw{font-size:15px}
 @media (min-width:820px){
-  :is(.app.a5,.app.a6){
+  .app.a6{
     grid-column:1 / -1;
     grid-template-columns:auto minmax(0,1fr) auto;
     grid-template-areas:"ico txt btn";
     column-gap:16px;
     padding:15px 20px;
   }
-  :is(.app.a5,.app.a6) .ico{width:44px;height:44px;font-size:21px}
-  :is(.app.a5,.app.a6) h3{font-size:17.5px}
-  :is(.app.a5,.app.a6) p.desc{
+  .app.a6 .ico{width:44px;height:44px;font-size:21px}
+  .app.a6 h3{font-size:17.5px}
+  .app.a6 p.desc{
     margin-top:3px;font-size:13.5px;
     display:block;-webkit-line-clamp:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
-  :is(.app.a5,.app.a6) .open{margin:0;min-height:44px;padding:0 18px;font-size:15px;justify-self:end}
+  .app.a6 .open{margin:0;min-height:44px;padding:0 18px;font-size:15px;justify-self:end}
 }
 .g{background:#F8F9F6;border:1.5px solid #CBD5E1;border-radius:16px;box-shadow:var(--shadow)}
 .g p{color:#3F4B58}
@@ -687,7 +712,7 @@ footer a{color:#1E293B;border-bottom-color:#AEB9C6}
   </section>
 
   <div class="section-head">
-    <h2>웹앱 3종 · 활약상 · 파출소 릴스 · 범죄예방송</h2>
+    <h2>웹앱 3종 · 활약상·릴스 · 범죄예방송</h2>
     <span>카드를 누르면 새 화면으로 열립니다</span>
   </div>
 
@@ -743,31 +768,26 @@ footer a{color:#1E293B;border-bottom-color:#AEB9C6}
         <div class="ico" aria-hidden="true">📸</div>
         <h3><span class="card-no">04</span><span class="ttl">파출소장 활약상</span></h3>
       </div>
-      <p class="desc">장려장 수여·격려부터 아동안전지킴이 합동 등하굣길 지도, 야간 합동순찰, 창2동 통장 회의·치안 간담회까지 — 파출소장이 직접 뛴 현장 사진 13컷을 슬라이드로 봅니다.</p>
+      <p class="desc">장려장 수여·격려부터 아동안전지킴이 합동 등하굣길 지도, 야간 합동순찰, 창2동 통장 회의·치안 간담회까지 — 파출소장이 직접 뛴 현장 사진 13컷을 슬라이드로 보고, 같은 현장을 담은 9:16 세로 <b>현장 릴스 1편</b>(아동학대 예방 간담회 · 30초)도 바로 재생합니다.</p>
       <ul class="feat">
         <li>큰 사진 슬라이드 — 쓸어 넘기기·화살표·자동 넘김</li>
         <li>사진별 현장 설명·태그, 썸네일로 바로 찾기</li>
         <li>사진을 누르면 전체 화면 크게 보기, 얼굴은 모자이크</li>
+        <li>현장 릴스 1편 — 창2동 민·관·경 아동학대 예방 간담회 30초 영상</li>
       </ul>
-      <a class="open" href="./chief-activities/">바로 열기 <span class="arw" aria-hidden="true">→</span></a>
-      <p class="path">/chief-activities/</p>
-    </article>
-
-    <article class="app a5">
-      <div class="ico" aria-hidden="true">🎬</div>
-      <div class="slim-txt">
-        <h3><span class="slim-no">05</span><span class="slim-title"><span class="ttl">파출소 릴스</span><small>9:16 세로 · 30초 · 1편 등록</small></span></h3>
-        <p class="desc">창2동 민·관·경 아동학대 예방 간담회 30초 — 위·아래로 넘기거나 썸네일을 눌러 바로 재생합니다.</p>
-        <p class="slim-path">/reels/</p>
+      <div class="app-acts">
+        <a class="open" href="./chief-activities/">바로 열기 <span class="arw" aria-hidden="true">→</span></a>
+        <a class="reels-chip" href="./reels/" aria-label="파출소 릴스 바로 보기 — 현장 숏폼 1편"><span class="em" aria-hidden="true">🎬</span>파출소 릴스<span class="arw" aria-hidden="true">→</span></a>
       </div>
-      <a class="open" href="./reels/">바로 열기 <span class="arw" aria-hidden="true">→</span></a>
+      <p class="path">/chief-activities/ · /reels/</p>
     </article>
 
     <article class="app a6">
       <div class="ico" aria-hidden="true">🎵</div>
       <div class="slim-txt">
-        <h3><span class="slim-no">06</span><span class="slim-title"><span class="ttl">범죄예방송</span><small>신창파출소 1집 · THE PROMISE</small></span></h3>
+        <h3><span class="slim-no">05</span><span class="slim-title"><span class="ttl">범죄예방송</span><small>신창파출소 1집 · THE PROMISE</small></span></h3>
         <p class="desc">관리반 직접 작사·작곡 6트랙 — 노래와 큰 자막으로 익히는 학교안전·사이버·보이스피싱·귀가길 안전송</p>
+        <p class="slim-path">/crime-prevention-song/</p>
       </div>
       <a class="open" href="./crime-prevention-song/">바로 열기 <span class="arw" aria-hidden="true">→</span></a>
     </article>
