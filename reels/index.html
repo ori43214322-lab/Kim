@@ -163,8 +163,10 @@
   }
   .meta{
     position:absolute;left:0;right:0;bottom:0;z-index:3;padding:0 58px clamp(14px,3vw,18px);
-    color:#F7FAFC;
+    color:#F7FAFC;transition:opacity .45s ease;
   }
+  /* 재생이 이어지면 제목·설명·태그는 잠시 접어 영상 자막을 가리지 않습니다(일시정지·화면 누르면 다시 보임) */
+  .meta.off{opacity:0;pointer-events:none}
   .meta h2{font-size:clamp(16px,4vw,18.5px);line-height:1.34;color:#FFFFFF;text-shadow:0 1px 6px rgba(0,0,0,.65)}
   .meta p{margin:5px 0 0;font-size:clamp(12.5px,3.2vw,13.5px);line-height:1.55;color:#DCE6EF;text-shadow:0 1px 6px rgba(0,0,0,.6)}
   .vtags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0;list-style:none}
@@ -423,8 +425,8 @@
       id:"r01",
       src:"media/r01.mp4",
       poster:"media/r01.jpg",
-      title:"아동학대, 함께 막아요 — 창2동 민·관·경 간담회",
-      desc:"신고 38건. 의심만으로도 신고 가능, 신고자는 비밀 보장. 발견하면 112.",
+      title:"아동학대, 함께 막아요",
+      desc:"창2동 민·관·경 간담회 — 신고 38건, 의심만으로도 신고 가능. 발견하면 112.",
       tags:["아동학대예방","창2동","민·관·경"],
       date:"2026-12-17"
     }
@@ -547,8 +549,14 @@
     }
     go(start, true);
 
-    vid.addEventListener("play", setPlayIcon);
-    vid.addEventListener("pause", setPlayIcon);
+    var metaEl = document.querySelector(".meta"), metaTimer = null;
+    function showMeta(on){
+      metaEl.classList.toggle("off", !on);
+      if (on){ clearTimeout(metaTimer); metaTimer = setTimeout(function(){ metaEl.classList.add("off"); }, 2800); }
+      else { clearTimeout(metaTimer); }
+    }
+    vid.addEventListener("play", function(){ setPlayIcon(); showMeta(true); });
+    vid.addEventListener("pause", function(){ setPlayIcon(); showMeta(false); });
     vid.addEventListener("error", function(){
       vNote.hidden = false;
       vNote.textContent = "이 릴스를 불러오지 못했습니다. 잠시 뒤 다시 눌러 주세요.";
