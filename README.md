@@ -10,7 +10,7 @@
 |---|---|---|
 | — | **포털(모아보기)** | https://ori43214322-lab.github.io/Kim/ |
 | 01 | 파출소 3초 생활민원·안전 도우미 | https://ori43214322-lab.github.io/Kim/police-civil-helper/ |
-| 02 | 🎬 파출소 릴스 — 9:16 현장 숏폼 (첫 릴스 준비 중) | https://ori43214322-lab.github.io/Kim/reels/ |
+| 02 | 🎬 파출소 릴스 — 9:16 현장 숏폼 (1편 등록) | https://ori43214322-lab.github.io/Kim/reels/ |
 | 03 | 어르신 보이스피싱·스캠 30초 판별기 | https://ori43214322-lab.github.io/Kim/voice-phishing-checker/ |
 | 04 | 창2·3동 순찰·예방 대시보드 | https://ori43214322-lab.github.io/Kim/chang23-patrol-dashboard/ |
 | 05 | 파출소장 활약상 — 현장 기록 13컷 | https://ori43214322-lab.github.io/Kim/chief-activities/ |
@@ -27,9 +27,9 @@
 ### 02 · 🎬 파출소 릴스 — `reels/`
 신창파출소 현장 치안·안전 숏폼을 9:16 세로 영상으로 보는 릴스 페이지입니다.
 - 위·아래(좌·우)로 넘기기, 목록 썸네일 눌러 바로 재생, 소리 켜고 끄기, 컴퓨터는 ↑↓←→ 키
-- 지금은 **첫 번째 릴스 준비 중** 안내 화면(9:16 프레임)
+- 1편 〈아동학대, 함께 막아요 — 창2동 민·관·경 간담회〉(720×1280, 30초, 4.5MB) 등록
 - `reels/index.html` 안 `REELS = []` 배열에 `{id, src, poster, title, desc, tags, date}`를 한 줄 추가하면
-  준비 중 화면이 사라지고 목록·플레이어가 자동으로 켜집니다.
+  목록·플레이어가 자동으로 늘어납니다. 영상·포스터는 `reels/media/r01.mp4` · `r01.jpg`.
 
 ### 03 · 어르신 보이스피싱·스캠 30초 판별기 — `voice-phishing-checker/`
 어르신이 혼자서도 4문항을 누르면 30초 안에 위험도를 신호등으로 알려 줍니다.
