@@ -507,6 +507,11 @@ h1 em{color:#1E293B;background:#E7D7A8;border-radius:6px;padding:1px 8px;box-dec
 .section-head{border-bottom:1.5px dashed #C9D1DA}
 .section-head h2{font-family:var(--body);font-size:15px;letter-spacing:0;text-transform:none;color:#1E293B;font-weight:800}
 .section-head span{font-family:var(--body);font-size:13px;color:#5B6874}
+@media (max-width:600px){
+  .section-head{flex-wrap:wrap;row-gap:4px}
+  .section-head h2,.section-head span{flex:1 1 100%}
+  .section-head span{font-size:12.5px}
+}
 .apps{gap:clamp(16px,2.4vw,22px)}
 @media (min-width:820px){.apps{grid-template-columns:repeat(2,1fr)}}
 .app{background:#F8F9F6;border:1.5px solid #CBD5E1;border-radius:16px;box-shadow:var(--shadow)}
@@ -712,7 +717,7 @@ footer a{color:#1E293B;border-bottom-color:#AEB9C6}
   </section>
 
   <div class="section-head">
-    <h2>웹앱 3종 · 활약상·릴스 · 범죄예방송</h2>
+    <h2>웹앱 3종 · 활약상 · 범죄예방송</h2>
     <span>카드를 누르면 새 화면으로 열립니다</span>
   </div>
 
