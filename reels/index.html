@@ -82,11 +82,12 @@
     margin:clamp(16px,3.4vw,24px) 0 0;align-items:start;
   }
   @media (min-width:860px){
-    .deck{grid-template-columns:minmax(0,auto) minmax(0,1fr)}
+    .deck{grid-template-columns:minmax(0,356px) minmax(0,1fr)}
   }
   .phone{
     position:relative;
-    width:min(400px,100%,calc((80vh - 24px) * 9 / 16));
+    width:100%;
+    max-width:min(400px,calc((80vh - 20px) * 9 / 16));
     margin:0 auto;
   }
   .screen{
