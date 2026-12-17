@@ -529,6 +529,17 @@ h1 em{color:#1E293B;background:#E7D7A8;border-radius:6px;padding:1px 8px;box-dec
   font-family:var(--body);font-size:12.5px;font-weight:800;letter-spacing:.02em;line-height:1.5;
   font-variant-numeric:tabular-nums;
 }
+/* ── 04 제목 옆 '릴스' 표기 — 제목과 같은 줄에 붙는 작은 칩 ── */
+.ttl-tag{
+  display:inline-block;margin-left:7px;padding:1px 8px 2px;border-radius:999px;
+  vertical-align:.1em;
+  background:#E2EDEE;border:1.5px solid #A9C2C9;color:#1F4A54;
+  font-family:var(--body);font-size:11.5px;font-weight:800;letter-spacing:.02em;
+  line-height:1.5;white-space:nowrap;
+}
+@media (max-width:380px){
+  .ttl-tag{margin-left:5px;padding:0 6px 1px;border-width:1.2px;font-size:10.5px}
+}
 .app p.desc,.feat{color:#3F4B58}
 .feat li::before{background:#8A97A4;opacity:1}
 .app .open{background:#4E7A5F;color:#F8F9F6;border:1.5px solid #3E644C;border-radius:12px;box-shadow:0 8px 16px -12px rgba(30,41,59,.7);font-weight:800}
@@ -771,7 +782,7 @@ footer a{color:#1E293B;border-bottom-color:#AEB9C6}
     <article class="app a4">
       <div class="app-head">
         <div class="ico" aria-hidden="true">📸</div>
-        <h3><span class="card-no">04</span><span class="ttl">파출소장 활약상</span></h3>
+        <h3><span class="card-no">04</span><span class="ttl">파출소장 활약상<span class="ttl-tag">릴스</span></span></h3>
       </div>
       <p class="desc">장려장 수여·격려부터 아동안전지킴이 합동 등하굣길 지도, 야간 합동순찰, 창2동 통장 회의·치안 간담회까지 — 파출소장이 직접 뛴 현장 사진 13컷을 슬라이드로 보고, 같은 현장을 담은 9:16 세로 <b>현장 릴스 1편</b>(아동학대 예방 간담회 · 30초)도 바로 재생합니다.</p>
       <ul class="feat">
