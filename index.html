@@ -529,21 +529,32 @@ h1 em{color:#1E293B;background:#E7D7A8;border-radius:6px;padding:1px 8px;box-dec
   font-family:var(--body);font-size:12.5px;font-weight:800;letter-spacing:.02em;line-height:1.5;
   font-variant-numeric:tabular-nums;
 }
-/* ── 04 제목 옆 '릴스' 표기 — 제목과 같은 줄에 붙는 작은 칩 ── */
+/* ── 04 제목 옆 '파출소 릴스' 링크 — 카드 아래 '파출소 릴스' 버튼과 같은 곳(reels/)으로 바로 이동 ── */
 .ttl-tag{
-  display:inline-block;margin-left:7px;padding:1px 8px 2px;border-radius:999px;
-  vertical-align:.1em;
+  display:inline-flex;align-items:center;gap:5px;
+  margin-left:9px;padding:5px 12px 6px;border-radius:999px;
+  vertical-align:.12em;
   background:#E2EDEE;border:1.5px solid #A9C2C9;color:#1F4A54;
-  font-family:var(--body);font-size:11.5px;font-weight:800;letter-spacing:.02em;
-  line-height:1.5;white-space:nowrap;
+  font-family:var(--body);font-size:14px;font-weight:800;letter-spacing:-.01em;
+  line-height:1.25;white-space:nowrap;text-decoration:none;cursor:pointer;
+  transition:background .16s ease,border-color .16s ease,transform .12s ease;
 }
-@media (max-width:380px){
-  .ttl-tag{margin-left:5px;padding:0 6px 1px;border-width:1.2px;font-size:10.5px}
+.ttl-tag .em{font-size:15px;line-height:1}
+.ttl-tag .arw{font-family:var(--mono,var(--body));font-size:13px;line-height:1;color:#3F6673}
+.ttl-tag:visited{color:#1F4A54}
+.ttl-tag:hover{background:#D6E6E8;border-color:#8FAEB7;color:#163F49}
+.ttl-tag:active{transform:translateY(1px)}
+.ttl-tag:focus-visible{outline:3px solid #4E7A5F;outline-offset:2px}
+@media (max-width:430px){
+  .ttl-tag{font-size:13.5px;padding:5px 11px 6px;margin-left:8px;gap:4px}
+  .ttl-tag .em{font-size:14px}
+  .ttl-tag .arw{font-size:12.5px}
 }
 @media (max-width:345px){
   .app .app-head h3{font-size:16.5px;line-height:1.3}
   .app .app-head h3 .card-no{font-size:11.5px;padding:0 6px}
-  .ttl-tag{margin-left:3px;padding:0 5px 1px;border-width:1.1px;font-size:10px}
+  .ttl-tag{font-size:12.5px;padding:3px 8px 4px;margin-left:6px;gap:3px}
+  .ttl-tag .em{font-size:13px}
 }
 .app p.desc,.feat{color:#3F4B58}
 .feat li::before{background:#8A97A4;opacity:1}
@@ -787,7 +798,7 @@ footer a{color:#1E293B;border-bottom-color:#AEB9C6}
     <article class="app a4">
       <div class="app-head">
         <div class="ico" aria-hidden="true">📸</div>
-        <h3><span class="card-no">04</span><span class="ttl">파출소장 활약상<span class="ttl-tag">릴스</span></span></h3>
+        <h3><span class="card-no">04</span><span class="ttl">파출소장 활약상<a class="ttl-tag" href="./reels/" aria-label="파출소 릴스 바로 보기 — 현장 숏폼 1편"><span class="em" aria-hidden="true">🎬</span>파출소 릴스<span class="arw" aria-hidden="true">→</span></a></span></h3>
       </div>
       <p class="desc">장려장 수여·격려부터 아동안전지킴이 합동 등하굣길 지도, 야간 합동순찰, 창2동 통장 회의·치안 간담회까지 — 파출소장이 직접 뛴 현장 사진 13컷을 슬라이드로 보고, 같은 현장을 담은 9:16 세로 <b>현장 릴스 1편</b>(아동학대 예방 간담회 · 30초)도 바로 재생합니다.</p>
       <ul class="feat">
