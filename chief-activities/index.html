@@ -123,7 +123,7 @@
   .nav.next{right:10px}
   .nav:focus-visible{outline:3px solid #E0C57B;outline-offset:2px}
 
-  .caption{padding:clamp(15px,3vw,22px) clamp(16px,3.4vw,24px) clamp(16px,3vw,22px);border-top:1.5px solid var(--line);background:var(--panel)}
+  .caption{padding:clamp(15px,3vw,22px) clamp(16px,3.4vw,24px) clamp(16px,3vw,22px);border-top:1.5px solid var(--line);background:var(--panel);overflow-anchor:none}
   .cap-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
   .cap-no{font-size:12.5px;font-weight:800;color:#7A6330;background:var(--amber-soft);border:1px solid #DFD0A6;border-radius:8px;padding:2px 9px}
   .caption h2{font-size:clamp(19px,3.4vw,23px);line-height:1.32;color:#1E293B}
@@ -134,7 +134,7 @@
   /* ── 썸네일 ── */
   .thumbs{
     display:grid;grid-auto-flow:column;grid-auto-columns:minmax(84px,1fr);gap:9px;
-    padding:clamp(12px,2.6vw,16px);overflow-x:auto;scrollbar-width:thin;
+    padding:clamp(12px,2.6vw,16px);overflow-x:auto;scrollbar-width:thin;overflow-anchor:none;
     background:var(--panel2);border-top:1.5px solid var(--line);
   }
   .thumb{
@@ -384,7 +384,7 @@
      tags:["파이팅","한마음","신창시장"]}
   ];
 
-  var idx = 0, timer = null, auto = true, front = 'A';
+  var idx = 0, timer = null, auto = true, front = 'A', first = true;
   var imgA = document.getElementById("slideA");
   var imgB = document.getElementById("slideB");
   var curNo = document.getElementById("curNo");
@@ -420,7 +420,48 @@
     });
   }
 
+  // 썸네일은 가로로만 이동 — scrollIntoView()는 세로(페이지)까지 스크롤해 화면이 밀리므로 쓰지 않는다
+  var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  function centerThumb(i, instant){
+    var act = thumbs.children[i];
+    if (!act) return;
+    var tr = thumbs.getBoundingClientRect(), ar = act.getBoundingClientRect();
+    var max = Math.max(0, thumbs.scrollWidth - thumbs.clientWidth);
+    var left = thumbs.scrollLeft + (ar.left - tr.left) - (thumbs.clientWidth - ar.width) / 2;
+    left = Math.min(max, Math.max(0, Math.round(left)));
+    if (Math.abs(left - thumbs.scrollLeft) < 1) return;
+    if (instant || reduceMotion) thumbs.scrollLeft = left;
+    else if (thumbs.scrollTo) thumbs.scrollTo({ left: left, behavior: "smooth" });
+    else thumbs.scrollLeft = left;
+  }
+
+  // 자동 넘김·버튼 넘김 중 페이지 세로 스크롤 위치를 고정.
+  // 사용자가 그 순간 스크롤·관성 이동 중이면 절대 개입하지 않는다(넘기던 화면을 잡아채지 않도록).
+  var lastUserInput = -1e9, lastWinScroll = -1e9;
+  ["touchstart", "touchmove", "wheel", "keydown", "pointerdown"].forEach(function(t){
+    window.addEventListener(t, function(){ lastUserInput = performance.now(); }, { passive: true });
+  });
+  window.addEventListener("scroll", function(){ lastWinScroll = performance.now(); }, { passive: true });
+  function holdScroll(){
+    if (!lb.hidden) return;
+    // 넘김 직전 0.4초 동안 페이지가 멈춰 있었을 때만 관여한다
+    if (performance.now() - lastWinScroll < 400) return;
+    var y = window.scrollY, x = window.scrollX;
+    function restore(){
+      if (!lb.hidden) return;
+      if (performance.now() - lastUserInput < 800) return;
+      if (Math.abs(window.scrollY - y) < 0.5 && Math.abs(window.scrollX - x) < 0.5) return;
+      var de = document.documentElement, prev = de.style.scrollBehavior;
+      de.style.scrollBehavior = "auto";
+      window.scrollTo(x, y);
+      de.style.scrollBehavior = prev;
+    }
+    requestAnimationFrame(restore);
+    setTimeout(restore, 320);
+  }
+
   function render(){
+    holdScroll();
     var s = SLIDES[idx];
     var nextFront = (front === 'A') ? 'B' : 'A';
     var el = (nextFront === 'A') ? imgA : imgB;
@@ -445,10 +486,8 @@
     Array.prototype.forEach.call(thumbs.children, function(el, i){
       el.setAttribute("aria-current", i === idx ? "true" : "false");
     });
-    var act = thumbs.children[idx];
-    if (act && act.scrollIntoView) {
-      act.scrollIntoView({block:"nearest", inline:"center", behavior:"smooth"});
-    }
+    centerThumb(idx, first);
+    first = false;
     if (!lb.hidden) { lbImg.src = s.src; lbImg.alt = s.alt; lbCnt.textContent = (idx+1) + " / " + SLIDES.length; }
     preload(idx);
   }
