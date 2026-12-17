@@ -144,6 +144,7 @@
     font-size:16px;line-height:1;cursor:pointer;backdrop-filter:blur(4px);
   }
   .pnav:hover{background:rgba(10,15,20,.75)}
+  .pnav[hidden]{display:none}
   .pnav.up{top:10px}
   .pnav.down{bottom:10px}
   .pnav:focus-visible,.snd:focus-visible,.bigplay:focus-visible{outline:3px solid #E0C57B;outline-offset:2px}
@@ -423,7 +424,7 @@
       src:"media/r01.mp4",
       poster:"media/r01.jpg",
       title:"아동학대, 함께 막아요 — 창2동 민·관·경 간담회",
-      desc:"지난 1년 신고 38건. 의심만으로도 신고할 수 있고, 신고자는 비밀 보장입니다. 발견하면 바로 112로 연결하세요.",
+      desc:"신고 38건. 의심만으로도 신고 가능, 신고자는 비밀 보장. 발견하면 112.",
       tags:["아동학대예방","창2동","민·관·경"],
       date:"2026-12-17"
     }
@@ -557,6 +558,12 @@
 
     $("prevBtn").addEventListener("click", function(){ go(cur - 1, true); });
     $("nextBtn").addEventListener("click", function(){ go(cur + 1, true); });
+
+    // 릴스가 한 편뿐이면 위·아래 넘김 버튼은 감춥니다(눌러도 바뀌는 것이 없음).
+    if (REELS.length < 2){
+      $("prevBtn").hidden = true;
+      $("nextBtn").hidden = true;
+    }
 
     soundBtn.addEventListener("click", function(){
       muted = !muted;
