@@ -1,4 +1,4 @@
-# 신창파출소 AI 안전 웹앱 3종 · 파출소장 활약상 · 범죄예방송 (1집 THE PROMISE)
+# 신창파출소 AI 안전 포털 · 웹앱 3종 · 파출소 릴스 · 파출소장 활약상 · 범죄예방송 (1집 THE PROMISE)
 
 서울 도봉구 **창2·3동 관할(신창파출소)** 현장 업무를 돕는 단독 실행형 웹앱 3종입니다.
 설치·로그인·서버 없이 브라우저에서 바로 열리며, 세 앱 모두 외부 이미지·폰트·스크립트를 쓰지 않는
@@ -10,10 +10,11 @@
 |---|---|---|
 | — | **포털(모아보기)** | https://ori43214322-lab.github.io/Kim/ |
 | 01 | 파출소 3초 생활민원·안전 도우미 | https://ori43214322-lab.github.io/Kim/police-civil-helper/ |
-| 02 | 어르신 보이스피싱·스캠 30초 판별기 | https://ori43214322-lab.github.io/Kim/voice-phishing-checker/ |
-| 03 | 창2·3동 순찰·예방 대시보드 | https://ori43214322-lab.github.io/Kim/chang23-patrol-dashboard/ |
-| 04 | 파출소장 활약상 — 현장 기록 13컷 | https://ori43214322-lab.github.io/Kim/chief-activities/ |
-| 05 | 범죄예방송 — 신창파출소 1집 《THE PROMISE》 | https://ori43214322-lab.github.io/Kim/crime-prevention-song/ |
+| 02 | 🎬 파출소 릴스 — 9:16 현장 숏폼 (첫 릴스 준비 중) | https://ori43214322-lab.github.io/Kim/reels/ |
+| 03 | 어르신 보이스피싱·스캠 30초 판별기 | https://ori43214322-lab.github.io/Kim/voice-phishing-checker/ |
+| 04 | 창2·3동 순찰·예방 대시보드 | https://ori43214322-lab.github.io/Kim/chang23-patrol-dashboard/ |
+| 05 | 파출소장 활약상 — 현장 기록 13컷 | https://ori43214322-lab.github.io/Kim/chief-activities/ |
+| 06 | 범죄예방송 — 신창파출소 1집 《THE PROMISE》 | https://ori43214322-lab.github.io/Kim/crime-prevention-song/ |
 
 ## 각 앱 소개
 
@@ -23,26 +24,33 @@
 - 창2·3동 자주 묻는 민원 12선, 파출소 자주 받는 질문 8선
 - 현장 통계(자주 찾은 민원 자동 저장), 큰 글씨·다크 모드
 
-### 02 · 어르신 보이스피싱·스캠 30초 판별기 — `voice-phishing-checker/`
+### 02 · 🎬 파출소 릴스 — `reels/`
+신창파출소 현장 치안·안전 숏폼을 9:16 세로 영상으로 보는 릴스 페이지입니다.
+- 위·아래(좌·우)로 넘기기, 목록 썸네일 눌러 바로 재생, 소리 켜고 끄기, 컴퓨터는 ↑↓←→ 키
+- 지금은 **첫 번째 릴스 준비 중** 안내 화면(9:16 프레임)
+- `reels/index.html` 안 `REELS = []` 배열에 `{id, src, poster, title, desc, tags, date}`를 한 줄 추가하면
+  준비 중 화면이 사라지고 목록·플레이어가 자동으로 켜집니다.
+
+### 03 · 어르신 보이스피싱·스캠 30초 판별기 — `voice-phishing-checker/`
 어르신이 혼자서도 4문항을 누르면 30초 안에 위험도를 신호등으로 알려 줍니다.
 - 🔴 고위험 / 🟠 주의 / 🟢 예방 판정 + 위험 신호 근거 표시
 - 상황별 즉시 행동 카드(앱 설치 → 비행기 모드, 송금 → 지급정지, 링크 → 118 신고)
 - 112·1332 상시 노출, 판별 기록은 브라우저(localStorage)에만 저장
 
-### 03 · 창2·3동 순찰·예방 대시보드 — `chang23-patrol-dashboard/`
+### 04 · 창2·3동 순찰·예방 대시보드 — `chang23-patrol-dashboard/`
 날짜·시각에 맞춰 이번 근무에서 볼 곳을 짚어 주는 브리핑 보드입니다.
 - 4×4 계절×시간대 상황판(집중 순찰 포인트·주요 위험·권장 순찰 시간)
 - 창2동 vs 창3동 비교 차트, 우선순위 Top 5, 취약지 8곳 점검 체크리스트 + 현장 메모
 - 입력한 체크·메모는 항목별로 브라우저에 저장
 
-### 04 · 파출소장 활약상 — `chief-activities/`
+### 05 · 파출소장 활약상 — `chief-activities/`
 파출소장이 직접 뛴 현장 기록 13컷입니다. 신창파출소 직원 장려장 수여·격려(2026. 12. 17.), 아동안전지킴이 합동 등하굣길 안전 지도(2026. 12. 16.), 도봉구 기동자율방범대 야간 합동순찰(2026. 12. 15.), 서울신화초등학교 앞 등하굣길 안전 지도(2026. 12. 15.), 창3동 방위협의회 참석, 비 오는 등굣길 서울신화초등학교 앞, 창2동 통장 회의·치안 간담회, 신창시장·창동골목시장 야간 합동순찰.
 - 큰 사진 슬라이드(좌우 화살표·손가락 쓸어 넘기기·6초 자동 넘김 토글), `1 / 13` 배지
 - 사진별 현장 설명·태그, 아래 썸네일 스트립으로 바로 이동, 누르면 전체 화면 라이트박스
-- 상단 112 긴급신고·02-2289-9823 버튼, 하단 앱 이동 링크 ①~⑤
+- 상단 112 긴급신고·02-2289-9823 버튼, 하단 앱 이동 링크 01~06
 - 사진 속 주민·자율방범대원 얼굴은 초상권 보호를 위해 모자이크 처리(원본은 저장소에 넣지 않음)
 
-### 05 · 범죄예방송 — 신창파출소 1집 《THE PROMISE》 — `crime-prevention-song/`
+### 06 · 범죄예방송 — 신창파출소 1집 《THE PROMISE》 — `crime-prevention-song/`
 관리반(김대영)이 작사·작곡한 6트랙 앨범입니다. Chief producer 신창소장 김병석 · SINCE 1990 // RELEASE 2026.
 - Track 01 신창파출소의 약속(학교안전·Main Title, 4:02) · Track 02 클릭 전에 한번 더(사이버 힙합, 2:11)
 - Track 03 사칭전화 확인(보이스피싱 Synth-Pop, 0:45 · 영상 제목 ‘보이스피싱 속지마세요!’) · Track 04 당신곁을 지켜요(귀가길 안전송, 3:36)
@@ -55,6 +63,8 @@
 /
 ├── index.html                    # 3종 포털 (모바일·PC 반응형)
 ├── police-civil-helper/index.html
+├── reels/index.html                        # 파출소 릴스 (9:16 세로 릴스 플레이어)
+├── reels/videos/                           # 릴스 영상·포스터 (영상 추가 시)
 ├── voice-phishing-checker/index.html
 ├── chang23-patrol-dashboard/index.html
 ├── chief-activities/index.html             # 파출소장 활약상 (슬라이드)

@@ -1,11 +1,13 @@
 /* 신창파출소 AI 치안 웹앱 · 오프라인 캐시 */
-const CACHE = 'sinchang-v24';
+const CACHE = 'sinchang-v25';
 const BASE = '/Kim/';
 const PAGES = [
   BASE,
   BASE + 'index.html',
   BASE + 'police-civil-helper/',
   BASE + 'police-civil-helper/index.html',
+  BASE + 'reels/',
+  BASE + 'reels/index.html',
   BASE + 'voice-phishing-checker/',
   BASE + 'voice-phishing-checker/index.html',
   BASE + 'chang23-patrol-dashboard/',
