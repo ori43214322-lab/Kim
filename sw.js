@@ -1,5 +1,5 @@
 /* 신창파출소 AI 치안 웹앱 · 오프라인 캐시 */
-const CACHE = 'sinchang-v39';
+const CACHE = 'sinchang-v40';
 const BASE = '/Kim/';
 const PAGES = [
   BASE,
@@ -33,6 +33,7 @@ const PAGES = [
   BASE + 'chief-activities/photos/15.jpg',
   BASE + 'chief-activities/photos/16.jpg',
   BASE + 'chief-activities/photos/17.jpg',
+  BASE + 'chief-activities/photos/18.jpg',
   BASE + 'qr-main.png',
   BASE + 'manifest.json',
   BASE + 'icons/icon-192.png',
